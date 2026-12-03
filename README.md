@@ -17,4 +17,4 @@ Open `index.html` — a fully self-contained build (images + silent hero film em
 https://www.figma.com/design/NxX4Wh7ipxyZCsQFZz0Yqx/JADY-%E2%80%94-Phase-1
 
 ## Status
-Screen 1 of the customer website (Home). Catalog, product, questionnaire, classification result, cart, checkout, consultations, subscription and profile screens follow in the same style.
+Screen 1 (Home) and Screen 2 (Catalog — live filters, search, sort, animated match bars, add-to-cart) are done. Product, questionnaire, classification result, cart, checkout, consultations, subscription and profile screens follow in the same style.
