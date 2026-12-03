@@ -112,7 +112,8 @@ input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer}
 .sale{position:absolute;top:12px;inset-inline-end:12px;background:var(--gold);color:#231A05;font-size:12px;font-weight:700;padding:6px 11px;border-radius:16px;z-index:2}
 .pbody{padding:16px 18px 18px}
 .pbrand{font-size:12px;color:var(--golddeep);font-weight:700;letter-spacing:.4px}
-.pname{font-size:16.5px;font-weight:700;margin:3px 0 5px;line-height:1.45}
+.pname{font-size:16.5px;font-weight:700;margin:3px 0 5px;line-height:1.45;cursor:pointer}
+.pcard .ph{cursor:pointer}
 .why{font-size:12.8px;color:var(--mut);display:flex;gap:6px;align-items:flex-start;line-height:1.55}
 .why svg{width:14px;height:14px;flex:none;margin-top:2px;stroke:var(--golddeep);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .bar{height:7px;background:var(--emsoft);border-radius:5px;margin:12px 0 4px;overflow:hidden}
@@ -371,7 +372,9 @@ document.getElementById('moreBtn').addEventListener('click',function(){
 });
 /* add to cart with fly animation */
 grid.addEventListener('click',e=>{
-  const btn = e.target.closest('[data-add]'); if(!btn) return;
+  const btn = e.target.closest('[data-add]');
+  if(!btn && (e.target.closest('.ph') || e.target.closest('.pname'))){ location.href='03-product.html'; return; }
+  if(!btn) return;
   const p = PRODUCTS.find(x=>x.id==btn.dataset.add);
   const r = btn.getBoundingClientRect(), c = document.getElementById('cartBtn').getBoundingClientRect();
   const fly = document.createElement('div'); fly.className='fly';
