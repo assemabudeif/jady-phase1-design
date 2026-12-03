@@ -17,4 +17,4 @@ Open `index.html` — a fully self-contained build (images + silent hero film em
 https://www.figma.com/design/NxX4Wh7ipxyZCsQFZz0Yqx/JADY-%E2%80%94-Phase-1
 
 ## Status
-Screens 1–4 are done: Home, Catalog (live filters, search, sort, animated match bars, add-to-cart), Product (gallery, match breakdown, explainer video, price alternatives, sticky buy bar), Auth (login gate before questionnaire & checkout — register/login/forgot with validation cases and auto-return). Next:, questionnaire, classification result, cart, checkout, consultations, subscription and profile screens follow in the same style.
+Screens 1–5 are done: Home, Catalog (live filters, search, sort, animated match bars, add-to-cart), Product (gallery, match breakdown, explainer video, price alternatives, sticky buy bar), Auth (login gate before questionnaire & checkout — register/login/forgot with validation cases and auto-return), Questionnaire (branching flow, advice breaks, optional photo upload, animated analysis). Next:, questionnaire, classification result, cart, checkout, consultations, subscription and profile screens follow in the same style.
