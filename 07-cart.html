@@ -102,6 +102,11 @@ footer a{display:block;font-size:14px;padding:4px 0}
 </header>
 
 <div class="wrap">
+  <div style="background:#fff;border:1.5px dashed var(--gold);border-radius:16px;padding:10px 16px;display:flex;gap:12px;align-items:center;font-size:13px;margin-bottom:20px;flex-wrap:wrap">
+    <b style="color:var(--golddeep)">سيناريو العرض:</b> حالة الزائرة قبل الدفع
+    <button id="demoGuest" style="background:var(--sand);border-radius:14px;padding:7px 15px;font-weight:600;font-size:12.5px;font-family:inherit;cursor:pointer;border:none">زائرة (مش مسجلة) — جرّبي بوابة التسجيل</button>
+    <button onclick="location.reload()" style="background:var(--sand);border-radius:14px;padding:7px 15px;font-weight:600;font-size:12.5px;font-family:inherit;cursor:pointer;border:none">مسجلة (سارة)</button>
+  </div>
   <h1>سلة التسوق</h1>
   <p class="sub" id="countLbl">عندك 3 منتجات في السلة — كلها من ترشيحات تصنيفك.</p>
 
@@ -200,8 +205,14 @@ document.getElementById('promoBtn').addEventListener('click',()=>{
   else { discount=0; m.className='pmsg bad'; m.textContent='الكود ده مش صالح — راجعيه وحاولي تاني'; }
   render();
 });
-document.getElementById('btnCheckout').addEventListener('click',()=>{ location.href='08-checkout.html'; });
+document.getElementById('btnCheckout').addEventListener('click',()=>{ location.href=window.__guest?'04-auth.html?from=checkout':'08-checkout.html'; });
 render();
+</script>
+<script>
+document.getElementById('demoGuest').addEventListener('click',function(){
+  window.__guest=true; this.textContent='وضع الزائرة مفعّل — اضغطي «إتمام الشراء» وشوفي البوابة';
+  const chip=document.querySelector('.userchip'); if(chip) chip.innerHTML='<span class="av">ز</span> زائرة';
+});
 </script>
 </body>
 </html>

@@ -329,5 +329,10 @@ function success(isLogin){
 }
 $('btnContinue').addEventListener('click',()=>{ location.href=RETURN[from].url; });
 </script>
+<script>
+/* return-scenario from the link that brought her here (case 2/3/5) */
+(function(){ const qf=new URLSearchParams(location.search).get('from');
+  if(qf==='checkout'||qf==='quiz'){ const b=document.querySelector('#fromSeg button[data-from="'+qf+'"]'); if(b) b.click(); } })();
+</script>
 </body>
 </html>

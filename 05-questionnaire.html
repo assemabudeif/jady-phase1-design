@@ -170,7 +170,11 @@ nav.main a.on{color:var(--em);font-weight:700}
         <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.1 8.3-7 10-3.9-1.7-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
         خصوصيتك أولوية: مفيش مصطلحات علاجية ولا تشخيص طبي — ده تصنيف تجميلي استشاري بس، وصورتك مش بتتخزن عندنا أبدًا.
       </div>
+      <div id="resumeBox" style="display:none;background:#FDF3DC;border:1px solid #EBD9A8;border-radius:16px;padding:14px 18px;font-size:14px;color:#6B5518;line-height:1.8;margin-bottom:16px;text-align:right">
+        ⏸ <b>جلستك الأخيرة انتهت هنا</b> — إجاباتك محفوظة زي ما هي. كملي من نفس السؤال اللي وقفتي عنده، من غير ما تعيدي من الأول.
+      </div>
       <button class="next" id="btnStart">ابدئي الاستبيان ←</button>
+      <button id="demoResume" style="background:none;border:none;color:var(--golddeep);font-weight:700;font-size:12.5px;font-family:inherit;cursor:pointer;margin-top:10px">سيناريو العرض: الجلسة انتهت وسط الاستبيان (Case 10)</button>
     </div>
   </section>
 
@@ -298,7 +302,9 @@ function ansbar(){
   $('ansbar').innerHTML=chips.map(c=>`<span>${c}</span>`).join('');
 }
 $('warnX').addEventListener('click',()=>$('retakeWarn').style.display='none');
-$('btnStart').addEventListener('click',()=>{ setProgress(0); renderCat(); show('vQ'); });
+let resumeMode=false;
+$('demoResume').addEventListener('click',()=>{ resumeMode=true; $('resumeBox').style.display='block'; $('btnStart').textContent='كملي من السؤال اللي وقفتي عنده ←'; });
+$('btnStart').addEventListener('click',()=>{ if(resumeMode){ state.cat='skin'; state.a2='ترطيب عميق'; state.a3=['حساسية واحمرار']; setProgress(2); renderQ(1); show('vQ'); } else { setProgress(0); renderCat(); show('vQ'); } });
 function renderCat(){
   stepIdx=0; setProgress(0);
   $('qEyebrow').textContent='الخطوة 1 · المجال';
