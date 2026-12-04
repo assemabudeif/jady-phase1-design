@@ -17,4 +17,10 @@ Open `index.html` — a fully self-contained build (images + silent hero film em
 https://www.figma.com/design/NxX4Wh7ipxyZCsQFZz0Yqx/JADY-%E2%80%94-Phase-1
 
 ## Status
-ALL 11 customer screens are done: Home, Catalog (live filters, search, sort, animated match bars, add-to-cart), Product (gallery, match breakdown, explainer video, price alternatives, sticky buy bar), Auth (login gate before questionnaire & checkout — register/login/forgot with validation cases and auto-return), Questionnaire (branching flow, advice breaks, optional photo upload, animated analysis). Next:, questionnaire, classification result, cart, checkout, consultations, subscription and profile screens follow in the same style.
+ALL 14 customer screens are done (AR) + EN storefront (Home/Catalog/Product): Home, Catalog (live filters, search, sort, animated match bars, add-to-cart), Product (gallery, match breakdown, explainer video, price alternatives, sticky buy bar), Auth (login gate before questionnaire & checkout — register/login/forgot with validation cases and auto-return), Questionnaire (branching flow, advice breaks, optional photo upload, animated analysis). Next:, questionnaire, classification result, cart, checkout, consultations, subscription and profile screens follow in the same style.
+
+## Screens (AR)
+01 Home (index) · 02 Catalog · 03 Product · 04 Auth (gate) · 05 Questionnaire · 06 Result · 07 Cart · 08 Checkout (delivery or pickup) · 09 Smart AI Consultations · 10 Subscription · 11 Profile · 12 Favorites · 13 Order Details · 14 Help & Policies
+## EN (LTR)
+01-home-en.html · 02-catalog-en.html · 03-product-en.html — same design system, language toggle AR⇄EN.
+Note: a "consultation" in JADY = the AI consultation (questions → product + alternatives + match %). No human consultations.
