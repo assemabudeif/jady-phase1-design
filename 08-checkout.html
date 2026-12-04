@@ -113,8 +113,16 @@ header{background:rgba(250,246,239,.9);border-bottom:1px solid var(--line)}
   <div id="checkoutMain">
   <div class="layout">
     <div>
+      <!-- fulfilment method -->
+      <section class="panel" style="padding:20px 26px">
+        <h2 style="margin-bottom:14px"><span class="n">✓</span> هتستلمي طلبك إزاي؟</h2>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="opt sel" id="mDeliver" style="flex:1;margin:0;min-width:230px"><span class="rad"></span><span><b>توصيل لحد البيت</b><span>24–48 ساعة لكل الإمارات</span></span></button>
+          <button class="opt" id="mPickup" style="flex:1;margin:0;min-width:230px"><span class="rad"></span><span><b>استلام بنفسك — مجانًا</b><span>من نقطة JADY في دبي (جميرا) · جاهز خلال 4 ساعات</span></span></button>
+        </div>
+      </section>
       <!-- address -->
-      <section class="panel">
+      <section class="panel" id="addrPanel">
         <h2><span class="n">1</span> عنوان التوصيل</h2>
         <div class="grid2">
           <div class="fgroup" id="gName"><label>الاسم بالكامل</label><input id="inName" value="سارة محمد"><div class="errmsg">اكتبي الاسم بالكامل</div></div>
@@ -132,7 +140,7 @@ header{background:rgba(250,246,239,.9);border-bottom:1px solid var(--line)}
       </section>
 
       <!-- delivery -->
-      <section class="panel">
+      <section class="panel" id="shipPanel">
         <h2><span class="n">2</span> طريقة التوصيل</h2>
         <button class="opt sel" data-ship="0"><span class="rad"></span><span><b>توصيل قياسي — 24–48 ساعة</b><span>لأن طلبك فوق 150 درهم</span></span><span class="pr">مجاني</span></button>
         <button class="opt" data-ship="25"><span class="rad"></span><span><b>توصيل سريع — نفس اليوم في دبي</b><span>للطلبات قبل 2 ظهرًا</span></span><span class="pr">25 درهم</span></button>
@@ -202,13 +210,27 @@ $('inCard').addEventListener('input',e=>{ e.target.value=e.target.value.replace(
 $('inExp').addEventListener('input',e=>{ let v=e.target.value.replace(/\D/g,'').slice(0,4); if(v.length>2) v=v.slice(0,2)+'/'+v.slice(2); e.target.value=v; });
 $('inCvv').addEventListener('input',e=>{ e.target.value=e.target.value.replace(/\D/g,'').slice(0,4); });
 function flag(gid,bad){ $(gid).classList.toggle('err',bad); return !bad; }
+/* fulfilment toggle — delivery vs pickup */
+let pickup=false;
+function setMethod(pk){
+  pickup=pk;
+  $('mDeliver').classList.toggle('sel',!pk); $('mPickup').classList.toggle('sel',pk);
+  $('addrPanel').style.opacity=pk?'.45':'1'; $('addrPanel').style.pointerEvents=pk?'none':'auto';
+  $('shipPanel').style.opacity=pk?'.45':'1'; $('shipPanel').style.pointerEvents=pk?'none':'auto';
+  if(pk){ ship=0; totals(); $('sumShip').textContent='استلام — مجاني'; }
+  else { totals(); }
+}
+$('mDeliver').addEventListener('click',()=>setMethod(false));
+$('mPickup').addEventListener('click',()=>setMethod(true));
 /* place order — validation cases */
 $('btnPlace').addEventListener('click',()=>{
   let ok=true;
-  ok=flag('gName', $('inName').value.trim().length<3)&&ok;
+  if(!pickup){
+    ok=flag('gName', $('inName').value.trim().length<3)&&ok;
+    ok=flag('gCity', $('inCity').value.trim().length<2)&&ok;
+    ok=flag('gStreet', $('inStreet').value.trim().length<5)&&ok;
+  }
   ok=flag('gPhone', $('inPhone').value.replace(/\D/g,'').length<9)&&ok;
-  ok=flag('gCity', $('inCity').value.trim().length<2)&&ok;
-  ok=flag('gStreet', $('inStreet').value.trim().length<5)&&ok;
   if(pay==='card'){
     ok=flag('gCard', $('inCard').value.replace(/\D/g,'').length<16)&&ok;
     ok=flag('gExp', $('inExp').value.length<5)&&ok;

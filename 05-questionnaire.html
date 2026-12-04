@@ -196,6 +196,10 @@ nav.main a.on{color:var(--em);font-weight:700}
       <span class="tag">✦ فاصل نصيحة — بناءً على إجاباتك</span>
       <h2 id="advTitle"></h2>
       <p id="advText"></p>
+      <div id="advCls" style="position:relative;z-index:1;margin-top:18px;display:none">
+        <div style="font-size:12px;color:var(--gold2);font-weight:700;margin-bottom:8px">تصنيفك المبدئي لحد دلوقتي (بيتدقق مع باقي الأسئلة):</div>
+        <div id="advChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
       <button class="next" id="btnAdvNext">كملي الاستبيان ←</button>
     </div>
   </section>
@@ -340,6 +344,9 @@ function renderQ3(){
 function renderAdvice(){
   const a=DATA[state.cat].advice;
   $('advTitle').textContent=a[0]; $('advText').textContent=a[1];
+  const chips=[DATA[state.cat].label.replace('العناية بـ',''), state.a2, ...state.a3.slice(0,2)].filter(Boolean);
+  $('advChips').innerHTML=chips.map(c=>`<span style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:14px">${c}</span>`).join('');
+  $('advCls').style.display='block';
   show('vAdvice');
 }
 function renderBudget(){
