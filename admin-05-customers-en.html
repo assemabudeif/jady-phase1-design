@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JADY — Admin | Customers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--em:#0E3B2E;--em2:#14532D;--emsoft:#E7EFEA;--gold:#C9A24B;--gold2:#E9CE8C;--golddeep:#9A7A2E;--ivory:#FAF6EF;--sand:#F3EAD8;--ink:#14211B;--mut:#7A7268;--line:#EAE1CE;--red:#C0392B;--rad:18px;--sh:0 14px 34px -18px rgba(14,59,46,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--ivory);color:var(--ink)}
+h1,h2,h3{font-family:'Amiri',serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+aside{background:var(--em);color:#C9D4CC;padding:24px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{font-family:'Amiri',serif;font-size:29px;font-weight:700;color:#fff;padding:0 10px 4px}
+.logo i{color:var(--gold);font-style:normal}
+.role{font-size:11.5px;color:#8FA398;padding:0 10px 20px}
+aside nav{display:grid;gap:3px}
+aside nav a{display:flex;gap:11px;align-items:center;font-size:14px;font-weight:600;padding:11px 13px;border-radius:13px;transition:.25s}
+aside nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+aside nav a.on{background:var(--gold);color:#231A05}
+aside nav a .ic{width:21px;text-align:center}
+aside nav a .bdg{margin-left:auto;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:9px}
+aside nav a.on .bdg{background:#231A05;color:var(--gold2)}
+.grp{font-size:10.5px;color:#8FA398;font-weight:700;letter-spacing:.6px;padding:16px 13px 6px}
+.who{margin-top:auto;background:rgba(255,255,255,.07);border-radius:15px;padding:13px 15px;display:flex;gap:11px;align-items:center}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#231A05;display:grid;place-items:center;font-weight:700}
+.who b{color:#fff;font-size:13.5px;display:block}
+.who span{font-size:11px;color:#8FA398}
+main{padding:26px 30px 60px;min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.topbar h1{font-size:26px;color:var(--em)}
+.topbar .cnt{font-size:12.5px;color:var(--mut)}
+.tbtn{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 19px;font-size:13px;font-weight:700;color:var(--em)}
+.tbtn.gold{background:var(--gold);border-color:var(--gold);color:#231A05;margin-left:auto}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:22px;margin-bottom:18px;animation:vin .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.panel h2{font-size:17px;color:var(--em);margin-bottom:5px}
+.panel .psub{font-size:12px;color:var(--mut);margin-bottom:16px;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:9px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px dashed var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.st{font-size:11px;font-weight:700;padding:4px 11px;border-radius:10px;white-space:nowrap}
+.st.ship{background:#EAF2FB;color:#2B5EA7}.st.prep{background:#FDF3DC;color:#8A6D1F}.st.done{background:#EAF6EC;color:#1E7A34}.st.new{background:#F3E8FB;color:#7B3FA0}.st.pick{background:#E7EFEA;color:var(--em)}
+.tgl{position:relative;width:44px;height:24px;flex:none;display:inline-block}
+.tgl input{display:none}
+.tgl i{position:absolute;inset:0;background:#DDD3BC;border-radius:14px;transition:.3s;cursor:pointer}
+.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.3s}
+.tgl input:checked + i{background:var(--em)}
+.tgl input:checked + i::after{transform:translateX(20px)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:var(--em);color:#fff;padding:13px 24px;border-radius:24px;font-size:13.5px;font-weight:600;box-shadow:var(--sh);z-index:99;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.toast.show{transform:translate(-50%,0)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgroup label{display:block;font-size:12.5px;font-weight:600;margin-bottom:7px}
+.fgroup input,.fgroup select,.fgroup textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;font-family:inherit;font-size:13.5px;outline:none;background:#fff}
+.fgroup textarea{resize:vertical;min-height:86px;line-height:1.75}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.12)}
+.full{grid-column:1/-1}
+.hint{font-size:11px;color:var(--mut);margin-top:5px;line-height:1.6}
+.note{background:#FDF3DC;border:1px solid #EBD9A8;border-radius:14px;padding:13px 17px;font-size:12.5px;color:#6B5518;line-height:1.8;margin-bottom:18px}
+.oknote{background:var(--emsoft);border-radius:14px;padding:13px 17px;font-size:12.5px;color:var(--em);line-height:1.8;margin-bottom:18px}
+@media(max-width:1000px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">JADY<i>.</i></div>
+    <div class="role">Admin panel</div><div style="padding:0 10px 14px"><a href="admin-05-customers.html" style="font-size:11px;font-weight:700;color:var(--gold2);background:rgba(255,255,255,.08);padding:6px 12px;border-radius:10px;display:inline-block">عربي · AR</a></div>
+    <nav><a href="admin-01-dashboard-en.html"><span class="ic">▦</span> Dashboard </a><a href="admin-04-orders-en.html"><span class="ic">🧾</span> Orders <span class="bdg">3</span></a><a href="admin-02-products-en.html"><span class="ic">🧴</span> Products </a><a href="admin-05-customers-en.html" class="on"><span class="ic">👥</span> Customers </a><a href="admin-06-discounts-en.html"><span class="ic">🏷</span> Offers & Promo Codes </a><a href="admin-07-subscriptions-en.html"><span class="ic">✦</span> Subscriptions </a><div class="grp">AI Management</div><a href="admin-08-ai-en.html"><span class="ic">🧠</span> AI Data & Classifications </a><a href="admin-09-publish-en.html"><span class="ic">🚀</span> Publish & Versions <span class="bdg">Draft</span></a><div class="grp">Website</div><a href="admin-10-content-en.html"><span class="ic">🖼</span> Content & Pages </a><a href="admin-11-settings-en.html"><span class="ic">⚙</span> Settings </a></nav>
+    <div class="who"><span class="av">A</span><div><b>Ahmed — System admin</b><span>admin@jady.ae</span></div></div>
+  </aside>
+  <main>
+    <div class="topbar"><h1>Customers</h1>
+      <div style="display:flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 15px;flex:1;min-width:230px">🔍<input id="q" placeholder="Search by name, email, or city…" style="border:none;outline:none;font-family:inherit;font-size:13.5px;background:none;flex:1"></div>
+      <span style="font-size:12.5px;color:var(--mut)">1,284 registered customers</span></div>
+    <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start">
+      <section class="panel" style="padding:8px 22px"><table>
+        <thead><tr><th>Customer</th><th>City</th><th>Current classification</th><th>Orders</th><th>Total spent</th><th>Plan</th></tr></thead>
+        <tbody id="rows"><tr data-sel="0" class="sel" style="cursor:pointer">
+      <td><div style="display:flex;gap:11px;align-items:center"><span style="width:38px;height:38px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px">S</span><div><b>Sara Mohamed</b><div style="font-size:11px;color:var(--mut)">sara@mail.com</div></div></div></td>
+      <td>Dubai</td><td style="max-width:210px">Combination, sensitive skin — deep hydration</td><td><b>3</b></td><td><b>625 AED</b></td>
+      <td><span style="font-size:11px;font-weight:700;padding:4px 11px;border-radius:10px;background:var(--sand);color:var(--golddeep)">Free</span></td></tr><tr data-sel="1" class="" style="cursor:pointer">
+      <td><div style="display:flex;gap:11px;align-items:center"><span style="width:38px;height:38px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px">M</span><div><b>Mariam Khaled</b><div style="font-size:11px;color:var(--mut)">mariam@mail.ae</div></div></div></td>
+      <td>Abu Dhabi</td><td style="max-width:210px">Curly dry hair — frizz control</td><td><b>5</b></td><td><b>1120 AED</b></td>
+      <td><span style="font-size:11px;font-weight:700;padding:4px 11px;border-radius:10px;background:var(--em);color:#fff">JD Premium</span></td></tr><tr data-sel="2" class="" style="cursor:pointer">
+      <td><div style="display:flex;gap:11px;align-items:center"><span style="width:38px;height:38px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px">N</span><div><b>Noura Salem</b><div style="font-size:11px;color:var(--mut)">noura@mail.com</div></div></div></td>
+      <td>Sharjah</td><td style="max-width:210px">Goal: energy & immunity</td><td><b>2</b></td><td><b>536 AED</b></td>
+      <td><span style="font-size:11px;font-weight:700;padding:4px 11px;border-radius:10px;background:var(--sand);color:var(--golddeep)">Free</span></td></tr><tr data-sel="3" class="" style="cursor:pointer">
+      <td><div style="display:flex;gap:11px;align-items:center"><span style="width:38px;height:38px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px">H</span><div><b>Hind Omar</b><div style="font-size:11px;color:var(--mut)">hind@mail.ae</div></div></div></td>
+      <td>Dubai</td><td style="max-width:210px">Dry skin — hydration & nourishment</td><td><b>7</b></td><td><b>1890 AED</b></td>
+      <td><span style="font-size:11px;font-weight:700;padding:4px 11px;border-radius:10px;background:var(--em);color:#fff">JD Premium</span></td></tr><tr data-sel="4" class="" style="cursor:pointer">
+      <td><div style="display:flex;gap:11px;align-items:center"><span style="width:38px;height:38px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px">L</span><div><b>Latifa Rashid</b><div style="font-size:11px;color:var(--mut)">latifa@mail.com</div></div></div></td>
+      <td>Ajman</td><td style="max-width:210px">Normal skin — glow</td><td><b>1</b></td><td><b>230 AED</b></td>
+      <td><span style="font-size:11px;font-weight:700;padding:4px 11px;border-radius:10px;background:#EAF2FB;color:#2B5EA7">JD Plus</span></td></tr></tbody></table></section>
+      <aside class="panel" style="position:sticky;top:20px" id="detail"></aside>
+    </div></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+</script><script>
+const C=[["Sara Mohamed", "sara@mail.com", "Dubai", "Combination, sensitive skin \u2014 deep hydration", ["Combination", "Sensitive", "Deep hydration"], 3, 625, "free", "3 of 3 free available", "+971 50 123 4567", "November 2026"], ["Mariam Khaled", "mariam@mail.ae", "Abu Dhabi", "Curly dry hair \u2014 frizz control", ["Curly", "Dry", "Frizz"], 5, 1120, "prem", "2 consultations this month", "+971 55 987 2210", "October 2026"], ["Noura Salem", "noura@mail.com", "Sharjah", "Goal: energy & immunity", ["Energy", "Immunity"], 2, 536, "free", "2 of 3 free available", "", "November 2026"], ["Hind Omar", "hind@mail.ae", "Dubai", "Dry skin \u2014 hydration & nourishment", ["Dry", "Hydration"], 7, 1890, "prem", "1 consultation this month", "+971 56 210 4477", "September 2026"], ["Latifa Rashid", "latifa@mail.com", "Ajman", "Normal skin \u2014 glow", ["Normal", "Glow"], 1, 230, "plus", "1 consultation this month", "+971 50 332 7810", "December 2026"]];
+let sel=0;
+function detail(){const c=C[sel];
+document.getElementById('detail').innerHTML=`
+<h2>${c[0]}</h2><div class="psub">${c[1]} · ${c[2]} · member since ${c[10]}</div>
+${c[9]?`<div style="font-size:12.5px;padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between"><b>📱 ${c[9]}</b><span style="color:var(--mut);font-size:11.5px">Verified mobile in profile</span></div>`:`<div style="background:#FDF3DC;border:1px solid #EBD9A8;border-radius:12px;padding:11px 14px;font-size:12px;color:#6B5518;line-height:1.7;margin-bottom:14px">⚠ <b>Mobile missing from her profile</b> — she will be asked to complete it at checkout or her first consultation (login scenario, case 9).</div>`}
+<div style="background:linear-gradient(135deg,var(--em),var(--em2));border-radius:15px;color:#fff;padding:16px 18px;margin-bottom:14px"><b style="font-size:14.5px;display:block;margin-bottom:3px">Current classification (Level 1)</b><span style="font-size:11.5px;color:#D9E4DC;line-height:1.7;display:block">${c[3]}</span><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px">${c[4].map(x=>`<span style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:10.5px;font-weight:600;padding:5px 11px;border-radius:11px">${x}</span>`).join('')}</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">
+<div style="background:var(--ivory);border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center"><b style="font-size:17px;color:var(--em);display:block">${c[5]}</b><span style="font-size:10.5px;color:var(--mut)">orders</span></div>
+<div style="background:var(--ivory);border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center"><b style="font-size:17px;color:var(--em);display:block">${c[6]}</b><span style="font-size:10.5px;color:var(--mut)">AED total</span></div>
+<div style="background:var(--ivory);border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center"><b style="font-size:17px;color:var(--em);display:block">${c[7]==='free'?'—':'Active'}</b><span style="font-size:10.5px;color:var(--mut)">subscription</span></div></div>
+<div style="font-size:12.5px;padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between"><b>Smart consultations</b><span style="color:var(--mut);font-size:11.5px">${c[8]}</span></div>
+<div style="font-size:12.5px;padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between"><b>Last activity</b><span style="color:var(--mut);font-size:11.5px">Order JD-2026-10482 · today</span></div>
+<div style="font-size:12.5px;padding:9px 0;display:flex;justify-content:space-between"><b>Consultation photos</b><span style="color:var(--mut);font-size:11.5px">Never stored — deleted after assessment</span></div>`}
+document.getElementById('rows').addEventListener('click',e=>{const tr=e.target.closest('[data-sel]');if(tr){sel=+tr.dataset.sel;document.querySelectorAll('#rows tr').forEach(x=>x.style.background='');tr.style.background='var(--emsoft)';detail()}});
+document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#rows tr').forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none')});
+detail();
+</script>
+</body>
+</html>

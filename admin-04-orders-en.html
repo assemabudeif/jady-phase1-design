@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JADY — Admin | Orders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--em:#0E3B2E;--em2:#14532D;--emsoft:#E7EFEA;--gold:#C9A24B;--gold2:#E9CE8C;--golddeep:#9A7A2E;--ivory:#FAF6EF;--sand:#F3EAD8;--ink:#14211B;--mut:#7A7268;--line:#EAE1CE;--red:#C0392B;--rad:18px;--sh:0 14px 34px -18px rgba(14,59,46,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--ivory);color:var(--ink)}
+h1,h2,h3{font-family:'Amiri',serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+aside{background:var(--em);color:#C9D4CC;padding:24px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{font-family:'Amiri',serif;font-size:29px;font-weight:700;color:#fff;padding:0 10px 4px}
+.logo i{color:var(--gold);font-style:normal}
+.role{font-size:11.5px;color:#8FA398;padding:0 10px 20px}
+aside nav{display:grid;gap:3px}
+aside nav a{display:flex;gap:11px;align-items:center;font-size:14px;font-weight:600;padding:11px 13px;border-radius:13px;transition:.25s}
+aside nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+aside nav a.on{background:var(--gold);color:#231A05}
+aside nav a .ic{width:21px;text-align:center}
+aside nav a .bdg{margin-left:auto;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:9px}
+aside nav a.on .bdg{background:#231A05;color:var(--gold2)}
+.grp{font-size:10.5px;color:#8FA398;font-weight:700;letter-spacing:.6px;padding:16px 13px 6px}
+.who{margin-top:auto;background:rgba(255,255,255,.07);border-radius:15px;padding:13px 15px;display:flex;gap:11px;align-items:center}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#231A05;display:grid;place-items:center;font-weight:700}
+.who b{color:#fff;font-size:13.5px;display:block}
+.who span{font-size:11px;color:#8FA398}
+main{padding:26px 30px 60px;min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.topbar h1{font-size:26px;color:var(--em)}
+.topbar .cnt{font-size:12.5px;color:var(--mut)}
+.tbtn{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 19px;font-size:13px;font-weight:700;color:var(--em)}
+.tbtn.gold{background:var(--gold);border-color:var(--gold);color:#231A05;margin-left:auto}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:22px;margin-bottom:18px;animation:vin .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.panel h2{font-size:17px;color:var(--em);margin-bottom:5px}
+.panel .psub{font-size:12px;color:var(--mut);margin-bottom:16px;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:9px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px dashed var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.st{font-size:11px;font-weight:700;padding:4px 11px;border-radius:10px;white-space:nowrap}
+.st.ship{background:#EAF2FB;color:#2B5EA7}.st.prep{background:#FDF3DC;color:#8A6D1F}.st.done{background:#EAF6EC;color:#1E7A34}.st.new{background:#F3E8FB;color:#7B3FA0}.st.pick{background:#E7EFEA;color:var(--em)}
+.tgl{position:relative;width:44px;height:24px;flex:none;display:inline-block}
+.tgl input{display:none}
+.tgl i{position:absolute;inset:0;background:#DDD3BC;border-radius:14px;transition:.3s;cursor:pointer}
+.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.3s}
+.tgl input:checked + i{background:var(--em)}
+.tgl input:checked + i::after{transform:translateX(20px)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:var(--em);color:#fff;padding:13px 24px;border-radius:24px;font-size:13.5px;font-weight:600;box-shadow:var(--sh);z-index:99;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.toast.show{transform:translate(-50%,0)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgroup label{display:block;font-size:12.5px;font-weight:600;margin-bottom:7px}
+.fgroup input,.fgroup select,.fgroup textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;font-family:inherit;font-size:13.5px;outline:none;background:#fff}
+.fgroup textarea{resize:vertical;min-height:86px;line-height:1.75}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.12)}
+.full{grid-column:1/-1}
+.hint{font-size:11px;color:var(--mut);margin-top:5px;line-height:1.6}
+.note{background:#FDF3DC;border:1px solid #EBD9A8;border-radius:14px;padding:13px 17px;font-size:12.5px;color:#6B5518;line-height:1.8;margin-bottom:18px}
+.oknote{background:var(--emsoft);border-radius:14px;padding:13px 17px;font-size:12.5px;color:var(--em);line-height:1.8;margin-bottom:18px}
+@media(max-width:1000px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">JADY<i>.</i></div>
+    <div class="role">Admin panel</div><div style="padding:0 10px 14px"><a href="admin-04-orders.html" style="font-size:11px;font-weight:700;color:var(--gold2);background:rgba(255,255,255,.08);padding:6px 12px;border-radius:10px;display:inline-block">عربي · AR</a></div>
+    <nav><a href="admin-01-dashboard-en.html"><span class="ic">▦</span> Dashboard </a><a href="admin-04-orders-en.html" class="on"><span class="ic">🧾</span> Orders <span class="bdg">3</span></a><a href="admin-02-products-en.html"><span class="ic">🧴</span> Products </a><a href="admin-05-customers-en.html"><span class="ic">👥</span> Customers </a><a href="admin-06-discounts-en.html"><span class="ic">🏷</span> Offers & Promo Codes </a><a href="admin-07-subscriptions-en.html"><span class="ic">✦</span> Subscriptions </a><div class="grp">AI Management</div><a href="admin-08-ai-en.html"><span class="ic">🧠</span> AI Data & Classifications </a><a href="admin-09-publish-en.html"><span class="ic">🚀</span> Publish & Versions <span class="bdg">Draft</span></a><div class="grp">Website</div><a href="admin-10-content-en.html"><span class="ic">🖼</span> Content & Pages </a><a href="admin-11-settings-en.html"><span class="ic">⚙</span> Settings </a></nav>
+    <div class="who"><span class="av">A</span><div><b>Ahmed — System admin</b><span>admin@jady.ae</span></div></div>
+  </aside>
+  <main>
+    <div class="topbar"><h1>Orders</h1><span style="font-size:12.5px;color:var(--mut)">Click any order to view and manage it from the side panel</span></div>
+    <div id="tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
+      <button class="on" data-f="all" style="background:var(--em);color:#fff;border:1px solid var(--em);padding:10px 18px;border-radius:15px;font-size:13px;font-weight:600">All <span style="background:var(--gold);color:#231A05;font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px">8</span></button>
+      <button data-f="new" style="background:#fff;border:1px solid var(--line);padding:10px 18px;border-radius:15px;font-size:13px;font-weight:600;color:var(--mut)">New <span style="background:var(--sand);color:var(--golddeep);font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px">2</span></button>
+      <button data-f="prep" style="background:#fff;border:1px solid var(--line);padding:10px 18px;border-radius:15px;font-size:13px;font-weight:600;color:var(--mut)">Preparing <span style="background:var(--sand);color:var(--golddeep);font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px">2</span></button>
+      <button data-f="ship" style="background:#fff;border:1px solid var(--line);padding:10px 18px;border-radius:15px;font-size:13px;font-weight:600;color:var(--mut)">Out for delivery <span style="background:var(--sand);color:var(--golddeep);font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px">2</span></button>
+      <button data-f="pick" style="background:#fff;border:1px solid var(--line);padding:10px 18px;border-radius:15px;font-size:13px;font-weight:600;color:var(--mut)">Pickup <span style="background:var(--sand);color:var(--golddeep);font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px">1</span></button>
+      <button data-f="done" style="background:#fff;border:1px solid var(--line);padding:10px 18px;border-radius:15px;font-size:13px;font-weight:600;color:var(--mut)">Delivered <span style="background:var(--sand);color:var(--golddeep);font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px">1</span></button>
+    </div>
+    <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start">
+      <section class="panel" style="padding:8px 22px"><table>
+        <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead>
+        <tbody id="rows"><tr data-sel="0" data-st="ship" class="sel" style="cursor:pointer">
+      <td><b>JD-2026-10482</b></td><td>Sara Mohamed<br><span style="font-size:11px;color:var(--mut)">Dubai</span></td>
+      <td>3 items</td><td><b>284 AED</b></td><td>Card •••• 4242</td>
+      <td><span class="st ship">Out for delivery</span></td></tr><tr data-sel="1" data-st="new" class="" style="cursor:pointer">
+      <td><b>JD-2026-10481</b></td><td>Mariam Khaled<br><span style="font-size:11px;color:var(--mut)">Abu Dhabi</span></td>
+      <td>2 items</td><td><b>196 AED</b></td><td>Apple Pay</td>
+      <td><span class="st new">New</span></td></tr><tr data-sel="2" data-st="prep" class="" style="cursor:pointer">
+      <td><b>JD-2026-10480</b></td><td>Noura Salem<br><span style="font-size:11px;color:var(--mut)">Sharjah</span></td>
+      <td>3 items</td><td><b>340 AED</b></td><td>Cash on delivery</td>
+      <td><span class="st prep">Preparing</span></td></tr><tr data-sel="3" data-st="pick" class="" style="cursor:pointer">
+      <td><b>JD-2026-10477</b></td><td>Reem Fouad<br><span style="font-size:11px;color:var(--mut)">Dubai</span></td>
+      <td>1 items</td><td><b>110 AED</b></td><td>Card •••• 3320</td>
+      <td><span class="st pick">Awaiting pickup</span></td></tr><tr data-sel="4" data-st="done" class="" style="cursor:pointer">
+      <td><b>JD-2026-10479</b></td><td>Hind Omar<br><span style="font-size:11px;color:var(--mut)">Dubai</span></td>
+      <td>1 items</td><td><b>145 AED</b></td><td>Card •••• 8810</td>
+      <td><span class="st done">Delivered</span></td></tr></tbody></table></section>
+      <aside class="panel" style="position:sticky;top:20px" id="detail"></aside>
+    </div></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+</script><script>
+const ST={"new": ["New", "new"], "prep": ["Preparing", "prep"], "ship": ["Out for delivery", "ship"], "pick": ["Awaiting pickup", "pick"], "done": ["Delivered", "done"]}; const NEXT={new:['Confirm & start preparing','prep'],prep:['Hand to courier','ship'],ship:['Confirm delivery to customer','done'],pick:['Confirm customer pickup','done'],done:[null,null]};
+const O=[["JD-2026-10482", "Sara Mohamed", "Dubai", 284, "Card \u2022\u2022\u2022\u2022 4242", "ship", [["Deep Hydration Serum", 1, 145, "product-serum.webp"], ["Foaming Pore Cleanser", 1, 75, "product-cleanser.webp"], ["Lightweight Sunscreen SPF50", 1, 95, "product-sunscreen.webp"]], 0, 31, "Al Barsha 1, Al Noor Tower, Apt 1204", "+971 50 123 4567", "Delivery"], ["JD-2026-10481", "Mariam Khaled", "Abu Dhabi", 196, "Apple Pay", "new", [["Moroccan Argan Hair Oil", 1, 110, "product-hairoil.webp"], ["Energy & Immunity Vitamins", 1, 120, "product-vitamins.webp"]], 25, 59, "Corniche, Al Salam Tower, Apt 803", "+971 55 987 2210", "Express delivery"], ["JD-2026-10480", "Noura Salem", "Sharjah", 340, "Cash on delivery", "prep", [["Rich Night Moisturiser", 2, 132, "product-serum.webp"], ["Soothing Rose Toner", 1, 58, "product-cleanser.webp"]], 18, 0, "Al Majaz 2, Al Khaleej Building, Apt 55", "+971 52 340 8891", "Delivery"], ["JD-2026-10477", "Reem Fouad", "Dubai", 110, "Card \u2022\u2022\u2022\u2022 3320", "pick", [["Moroccan Argan Hair Oil", 1, 110, "product-hairoil.webp"]], 0, 0, "JADY point \u2014 Jumeirah, Dubai", "+971 50 765 0093", "Self pickup"], ["JD-2026-10479", "Hind Omar", "Dubai", 145, "Card \u2022\u2022\u2022\u2022 8810", "done", [["Deep Hydration Serum", 1, 145, "product-serum.webp"]], 0, 0, "Jumeirah 1, Villa 12", "+971 56 210 4477", "Delivery"]];
+let filter='all', sel=0;
+function render(){document.querySelectorAll('#rows tr').forEach(tr=>{const ok=filter==='all'||tr.dataset.st===filter;tr.style.display=ok?'':'none';tr.style.background=+tr.dataset.sel===sel?'var(--emsoft)':''});detail()}
+function detail(){const o=O[sel];if(!o){document.getElementById('detail').innerHTML='';return}
+const nx=NEXT[o[5]];
+document.getElementById('detail').innerHTML=`
+<h2>${o[0]}</h2><div class="psub">${o[1]} · ${o[2]} · ${o[10]}</div>
+${o[6].map(x=>`<div style="display:flex;gap:11px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px"><img src="../assets/${x[3]}" style="width:44px;height:44px;border-radius:11px;object-fit:cover" alt=""><span style="flex:1;font-weight:600">${x[0]}<span style="display:block;font-size:11px;color:var(--mut);font-weight:400">× ${x[1]}</span></span><b>${x[2]*x[1]} AED</b></div>`).join('')}
+<div style="height:8px"></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;color:#3D4A43"><span>Subtotal</span><b>${o[3]-o[7]+o[8]} AED</b></div>
+${o[8]?`<div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;color:var(--em);font-weight:700"><span>Code discount</span><b>− ${o[8]} AED</b></div>`:''}
+<div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;color:#3D4A43"><span>Shipping</span><b>${o[7]===0?'Free':o[7]+' AED'}</b></div>
+<div style="display:flex;justify-content:space-between;border-top:1.5px dashed var(--line);margin-top:8px;padding-top:12px;font-size:15.5px;font-weight:700;color:var(--em)"><span>Total (${o[4]})</span><span>${o[3]} AED</span></div>
+<div style="font-size:12.5px;line-height:1.8;color:#3D4A43;background:var(--ivory);border:1px solid var(--line);border-radius:13px;padding:12px 15px;margin:14px 0"><b style="color:var(--em);display:block">Address & contact</b>${o[9]}<br>📱 ${o[11]}</div>
+<div style="display:grid;gap:9px">
+${nx[0]?`<button id="btnNext" style="background:var(--em);color:#fff;border-radius:14px;padding:12px;font-size:13px;font-weight:700">${nx[0]} ←</button>`:'<div style="text-align:center;font-size:13px;color:#1E7A34;font-weight:700;padding:8px">✓ Order complete</div>'}
+<button onclick="toast('Opened a shipping-label print job (demo)')">🖨 Print shipping label</button></div>`;
+const b=document.getElementById('btnNext');
+if(b) b.addEventListener('click',()=>{o[5]=nx[1];toast(`Status of ${o[0]} updated to “${ST[o[5]][0]}” — the customer got a notification`);render()})}
+document.getElementById('rows').addEventListener('click',e=>{const tr=e.target.closest('[data-sel]');if(tr){sel=+tr.dataset.sel;render()}});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>{x.classList.remove('on');x.style.background='#fff';x.style.color='var(--mut)';x.style.borderColor='var(--line)'});b.classList.add('on');b.style.background='var(--em)';b.style.color='#fff';b.style.borderColor='var(--em)';filter=b.dataset.f;render()});
+render();
+</script>
+</body>
+</html>
