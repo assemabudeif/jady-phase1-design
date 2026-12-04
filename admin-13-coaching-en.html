@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JADY — Admin | Coaching Messages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--em:#0E3B2E;--em2:#14532D;--emsoft:#E7EFEA;--gold:#C9A24B;--gold2:#E9CE8C;--golddeep:#9A7A2E;--ivory:#FAF6EF;--sand:#F3EAD8;--ink:#14211B;--mut:#7A7268;--line:#EAE1CE;--red:#C0392B;--rad:18px;--sh:0 14px 34px -18px rgba(14,59,46,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--ivory);color:var(--ink)}
+h1,h2,h3{font-family:'Amiri',serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+aside{background:var(--em);color:#C9D4CC;padding:24px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{font-family:'Amiri',serif;font-size:29px;font-weight:700;color:#fff;padding:0 10px 4px}
+.logo i{color:var(--gold);font-style:normal}
+.role{font-size:11.5px;color:#8FA398;padding:0 10px 20px}
+aside nav{display:grid;gap:3px}
+aside nav a{display:flex;gap:11px;align-items:center;font-size:14px;font-weight:600;padding:11px 13px;border-radius:13px;transition:.25s}
+aside nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+aside nav a.on{background:var(--gold);color:#231A05}
+aside nav a .ic{width:21px;text-align:center}
+aside nav a .bdg{margin-left:auto;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:9px}
+aside nav a.on .bdg{background:#231A05;color:var(--gold2)}
+.grp{font-size:10.5px;color:#8FA398;font-weight:700;letter-spacing:.6px;padding:16px 13px 6px}
+.who{margin-top:auto;background:rgba(255,255,255,.07);border-radius:15px;padding:13px 15px;display:flex;gap:11px;align-items:center}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#231A05;display:grid;place-items:center;font-weight:700}
+.who b{color:#fff;font-size:13.5px;display:block}
+.who span{font-size:11px;color:#8FA398}
+main{padding:26px 30px 60px;min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.topbar h1{font-size:26px;color:var(--em)}
+.topbar .cnt{font-size:12.5px;color:var(--mut)}
+.tbtn{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 19px;font-size:13px;font-weight:700;color:var(--em)}
+.tbtn.gold{background:var(--gold);border-color:var(--gold);color:#231A05;margin-left:auto}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:22px;margin-bottom:18px;animation:vin .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.panel h2{font-size:17px;color:var(--em);margin-bottom:5px}
+.panel .psub{font-size:12px;color:var(--mut);margin-bottom:16px;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:9px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px dashed var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.st{font-size:11px;font-weight:700;padding:4px 11px;border-radius:10px;white-space:nowrap}
+.st.ship{background:#EAF2FB;color:#2B5EA7}.st.prep{background:#FDF3DC;color:#8A6D1F}.st.done{background:#EAF6EC;color:#1E7A34}.st.new{background:#F3E8FB;color:#7B3FA0}.st.pick{background:#E7EFEA;color:var(--em)}
+.tgl{position:relative;width:44px;height:24px;flex:none;display:inline-block}
+.tgl input{display:none}
+.tgl i{position:absolute;inset:0;background:#DDD3BC;border-radius:14px;transition:.3s;cursor:pointer}
+.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.3s}
+.tgl input:checked + i{background:var(--em)}
+.tgl input:checked + i::after{transform:translateX(20px)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:var(--em);color:#fff;padding:13px 24px;border-radius:24px;font-size:13.5px;font-weight:600;box-shadow:var(--sh);z-index:99;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.toast.show{transform:translate(-50%,0)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgroup label{display:block;font-size:12.5px;font-weight:600;margin-bottom:7px}
+.fgroup input,.fgroup select,.fgroup textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;font-family:inherit;font-size:13.5px;outline:none;background:#fff}
+.fgroup textarea{resize:vertical;min-height:86px;line-height:1.75}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.12)}
+.full{grid-column:1/-1}
+.hint{font-size:11px;color:var(--mut);margin-top:5px;line-height:1.6}
+.note{background:#FDF3DC;border:1px solid #EBD9A8;border-radius:14px;padding:13px 17px;font-size:12.5px;color:#6B5518;line-height:1.8;margin-bottom:18px}
+.oknote{background:var(--emsoft);border-radius:14px;padding:13px 17px;font-size:12.5px;color:var(--em);line-height:1.8;margin-bottom:18px}
+@media(max-width:1000px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">JADY<i>.</i></div>
+    <div class="role">Admin panel</div><div style="padding:0 10px 14px"><a href="admin-13-coaching.html" style="font-size:11px;font-weight:700;color:var(--gold2);background:rgba(255,255,255,.08);padding:6px 12px;border-radius:10px;display:inline-block">عربي · AR</a></div>
+    <nav><a href="admin-01-dashboard-en.html"><span class="ic">▦</span> Dashboard </a><a href="admin-04-orders-en.html"><span class="ic">🧾</span> Orders <span class="bdg">3</span></a><a href="admin-02-products-en.html"><span class="ic">🧴</span> Products </a><a href="admin-05-customers-en.html"><span class="ic">👥</span> Customers </a><a href="admin-06-discounts-en.html"><span class="ic">🏷</span> Offers & Promo Codes </a><a href="admin-07-subscriptions-en.html"><span class="ic">✦</span> Subscriptions </a><a href="admin-12-loyalty-en.html"><span class="ic">🎁</span> Loyalty & Points </a><a href="admin-13-coaching-en.html" class="on"><span class="ic">💌</span> Coaching Messages </a><div class="grp">AI Management</div><a href="admin-08-ai-en.html"><span class="ic">🧠</span> AI Data & Classifications </a><a href="admin-09-publish-en.html"><span class="ic">🚀</span> Publish & Versions <span class="bdg">Draft</span></a><div class="grp">Website</div><a href="admin-10-content-en.html"><span class="ic">🖼</span> Content & Pages </a><a href="admin-11-settings-en.html"><span class="ic">⚙</span> Settings </a></nav>
+    <div class="who"><span class="av">A</span><div><b>Ahmed — System admin</b><span>admin@jady.ae</span></div></div>
+  </aside>
+  <main>
+    <div class="topbar"><h1>💌 Coaching Messages (Life Coaching)</h1><span style="font-size:12.5px;color:var(--mut)">Automated messages built on her classification — delivered by notification, opened inside the platform</span></div>
+    <div class="note">⚠ <b>Fixed wording rule:</b> encouragement, support and routine only — no word may imply treatment or psychology (e.g. “psychiatrist” or “depression treatment”). The system reviews every template before saving and automatically rejects therapeutic wording.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px">
+      <div class="panel" style="margin:0;padding:19px"><div style="font-size:12.5px;color:var(--mut)">Messages sent this week</div><div style="font-size:26px;font-weight:700;color:var(--em);margin:7px 0 2px">2,314</div><div style="font-size:11.5px;color:#1E7A34;font-weight:700">▲ 9% vs last week</div></div>
+      <div class="panel" style="margin:0;padding:19px"><div style="font-size:12.5px;color:var(--mut)">Open rate from notification</div><div style="font-size:26px;font-weight:700;color:var(--em);margin:7px 0 2px">61%</div><div style="font-size:11.5px;color:var(--mut)">Target 55% — above target</div></div>
+      <div class="panel" style="margin:0;padding:19px"><div style="font-size:12.5px;color:var(--mut)">Active templates</div><div style="font-size:26px;font-weight:700;color:var(--em);margin:7px 0 2px">14</div><div style="font-size:11.5px;color:var(--mut)">Across 3 tracks</div></div>
+    </div>
+    <section class="panel"><h2>Message patterns per track (Category)</h2>
+      <div class="psub">Each track has its own count and pattern, as agreed in the meeting — a customer receives only her current classification’s pattern.</div>
+      <table><thead><tr><th>Track</th><th>Weekly pattern</th><th>Message types</th><th>Active templates</th></tr></thead><tbody>
+        <tr><td><b>Skin track</b></td><td>3 messages / week</td><td>Routine encouragement · seasonal tip · classification message</td><td>6</td></tr>
+        <tr><td><b>Hair track</b></td><td>2 messages / week</td><td>Routine encouragement · care reminder</td><td>4</td></tr>
+        <tr><td><b>Vitamins track</b></td><td>2 messages / week</td><td>Consistency reminder · lifestyle tip</td><td>4</td></tr>
+      </tbody></table>
+    </section>
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start">
+      <section class="panel"><h2>Template library — skin track</h2>
+        <div style="border:1.5px solid var(--line);border-radius:15px;padding:15px 17px;margin-bottom:12px"><div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:7px"><b style="font-size:14px">🌤 “Your routine wins with consistency”</b><span style="font-size:10.5px;font-weight:700;background:var(--emsoft);color:var(--em);padding:3px 10px;border-radius:9px">Routine encouragement</span><span style="font-size:10.5px;font-weight:700;background:#EAF6EC;color:#1E7A34;padding:3px 10px;border-radius:9px">Active</span></div><p style="font-size:12.5px;color:var(--mut);line-height:1.85">Two weeks of sticking to your morning and evening routine shows on your skin’s hydration — keep going, and let how your skin feels be your measure.</p></div>
+        <div style="border:1.5px solid var(--line);border-radius:15px;padding:15px 17px;margin-bottom:12px"><div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:7px"><b style="font-size:14px">💧 “The weather is drying — add a hydration layer”</b><span style="font-size:10.5px;font-weight:700;background:var(--emsoft);color:var(--em);padding:3px 10px;border-radius:9px">Seasonal tip</span><span style="font-size:10.5px;font-weight:700;background:#EAF6EC;color:#1E7A34;padding:3px 10px;border-radius:9px">Active</span></div><p style="font-size:12.5px;color:var(--mut);line-height:1.85">As the weather changes, an extra moisturiser layer at night keeps combination skin soft without extra grease.</p></div>
+        <div style="border:1.5px solid var(--line);border-radius:15px;padding:15px 17px;margin-bottom:12px"><div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:7px"><b style="font-size:14px">✦ “Your classification says: your skin loves simplicity”</b><span style="font-size:10.5px;font-weight:700;background:var(--emsoft);color:var(--em);padding:3px 10px;border-radius:9px">Classification message</span><span style="font-size:10.5px;font-weight:700;background:#EAF6EC;color:#1E7A34;padding:3px 10px;border-radius:9px">Active</span></div><p style="font-size:12.5px;color:var(--mut);line-height:1.85">A short, steady routine serves sensitive skin better than many changing products — your current products work well together.</p></div>
+        <div class="fgrid" style="margin-top:6px">
+          <div class="fgroup"><label>New template title</label><input placeholder="e.g. “One small step today”"></div>
+          <div class="fgroup"><label>Message type</label><select><option>Routine encouragement</option><option>Seasonal tip</option><option>Classification message</option><option>Consistency reminder</option></select></div>
+          <div class="fgroup full"><label>Message text</label><textarea placeholder="Write a short encouraging message — no therapeutic wording"></textarea></div>
+        </div>
+        <button class="saveBtn" style="background:var(--em);color:#fff;font-weight:700;font-size:13.5px;padding:12px 28px;border-radius:15px;margin-top:12px">+ Add template to library</button><span class="savedMsg" style="color:#1E7A34;font-size:12.5px;font-weight:700;display:none;margin-left:10px">✓ Added and active in the track pattern</span>
+      </section>
+      <div>
+        <section class="panel"><h2>Automated sending rules</h2>
+          <div style="font-size:13px;line-height:2.1">
+            🔔 <b>On classification:</b> first message 24h after the result<br>
+            🛍 <b>After purchase:</b> a routine-encouragement message tied to the product<br>
+            📅 <b>Weekly:</b> per track pattern (skin 3 · hair 2 · vitamins 2)<br>
+            🎁 <b>With points bonus:</b> a small celebration message on routine completion
+          </div>
+          <div style="background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:12px;margin-top:15px;max-width:400px">
+            <span style="width:38px;height:38px;flex:none;border-radius:11px;background:var(--em);color:#fff;display:grid;place-items:center;font-family:'Amiri',serif;font-weight:700">J</span>
+            <div style="font-size:12px;line-height:1.75"><b style="display:block;font-size:12.5px">JADY · now</b>A new coaching message arrived: “Your routine wins with consistency” 💌</div>
+          </div>
+          <div class="hint" style="margin-top:10px">A preview of the notification exactly as the customer sees it before opening the message inside the platform.</div>
+        </section>
+        <section class="panel"><h2>Latest sends</h2>
+          <div style="font-size:12.5px;line-height:2.1">
+            “Your routine wins with consistency” — sent to 412 skin customers · today 9:00<br>
+            “The weather is drying” — sent to 380 customers · yesterday<br>
+            “Your hair loves steadiness” — sent to 156 hair customers · Monday
+          </div>
+        </section>
+      </div>
+    </div></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+</script><script>
+document.querySelectorAll('.saveBtn').forEach(b=>b.addEventListener('click',()=>{const m=b.parentElement.querySelector('.savedMsg');if(m){m.style.display='inline';setTimeout(()=>m.style.display='none',2600)}toast('Saved — live in the store now')}));
+</script>
+</body>
+</html>

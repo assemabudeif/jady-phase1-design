@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JADY — الولاء والنقاط | لوحة الإدارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0E3B2E;--em2:#14532D;--emsoft:#E7EFEA;--gold:#C9A24B;--gold2:#E9CE8C;--golddeep:#9A7A2E;--ivory:#FAF6EF;--sand:#F3EAD8;--ink:#14211B;--mut:#7A7268;--line:#EAE1CE;--red:#C0392B;--rad:18px;--sh:0 14px 34px -18px rgba(14,59,46,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--ivory);color:var(--ink)}
+h1,h2,h3{font-family:'Amiri',serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+aside{background:var(--em);color:#C9D4CC;padding:24px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{font-family:'Amiri',serif;font-size:29px;font-weight:700;color:#fff;padding:0 10px 4px}
+.logo i{color:var(--gold);font-style:normal}
+.role{font-size:11.5px;color:#8FA398;padding:0 10px 20px}
+aside nav{display:grid;gap:3px}
+aside nav a{display:flex;gap:11px;align-items:center;font-size:14px;font-weight:600;padding:11px 13px;border-radius:13px;transition:.25s}
+aside nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+aside nav a.on{background:var(--gold);color:#231A05}
+aside nav a .ic{width:21px;text-align:center}
+aside nav a .bdg{margin-inline-start:auto;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:9px}
+aside nav a.on .bdg{background:#231A05;color:var(--gold2)}
+.grp{font-size:10.5px;color:#8FA398;font-weight:700;letter-spacing:.6px;padding:16px 13px 6px}
+.who{margin-top:auto;background:rgba(255,255,255,.07);border-radius:15px;padding:13px 15px;display:flex;gap:11px;align-items:center}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#231A05;display:grid;place-items:center;font-weight:700}
+.who b{color:#fff;font-size:13.5px;display:block}
+.who span{font-size:11px;color:#8FA398}
+main{padding:26px 30px 60px;min-width:0;max-width:1060px}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.topbar h1{font-size:26px;color:var(--em)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:22px;margin-bottom:18px;animation:vin .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.panel h2{font-size:17px;color:var(--em);margin-bottom:5px}
+.panel .psub{font-size:12px;color:var(--mut);margin-bottom:16px;line-height:1.7}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgroup label{display:block;font-size:12.5px;font-weight:600;margin-bottom:7px}
+.fgroup input,.fgroup select{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;font-family:inherit;font-size:13.5px;outline:none;background:#fff}
+.fgroup input:focus,.fgroup select:focus{border-color:var(--gold)}
+.fgroup .hint{font-size:11px;color:var(--mut);margin-top:5px;line-height:1.6}
+.full{grid-column:1/-1}
+.tglrow{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.tglrow:last-child{border:none}
+.tglrow .tx{flex:1}
+.tglrow b{display:block}
+.tglrow span{font-size:11.5px;color:var(--mut);line-height:1.6;display:block}
+.tgl{position:relative;width:44px;height:24px;flex:none}
+.tgl input{display:none}
+.tgl i{position:absolute;inset:0;background:#DDD3BC;border-radius:14px;transition:.3s;cursor:pointer}
+.tgl i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.3s}
+.tgl input:checked + i{background:var(--em)}
+.tgl input:checked + i::after{transform:translateX(-20px)}
+.save{background:var(--em);color:#fff;font-weight:700;font-size:13.5px;padding:12px 28px;border-radius:15px;transition:.3s}
+.save:hover{background:var(--gold);color:#231A05}
+.savedmsg{color:#1E7A34;font-size:12.5px;font-weight:700;display:none;margin-inline-start:10px}
+.secnote{background:var(--emsoft);border-radius:14px;padding:14px 17px;font-size:12.5px;color:var(--em);line-height:1.85}
+.team{display:grid;gap:0}
+.tm{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.tm:last-child{border:none}
+.tm .av{width:36px;height:36px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.tm b{display:block}
+.tm span{font-size:11.5px;color:var(--mut)}
+.tm .role2{margin-inline-start:auto;font-size:11px;font-weight:700;background:var(--sand);color:var(--golddeep);padding:5px 12px;border-radius:10px}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.fgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">JADY<i>.</i></div>
+    <div class="role">لوحة تحكم الإدارة</div><div style="padding:0 10px 14px"><a href="admin-12-loyalty-en.html" style="font-size:11px;font-weight:700;color:var(--gold2);background:rgba(255,255,255,.08);padding:6px 12px;border-radius:10px;display:inline-block">English · EN</a></div>
+    <nav>
+      <a href="admin-01-dashboard.html"><span class="ic">▦</span> الرئيسية</a>
+      <a href="admin-04-orders.html"><span class="ic">🧾</span> الطلبات <span class="bdg">3</span></a>
+      <a href="admin-02-products.html"><span class="ic">🧴</span> المنتجات</a>
+      <a href="admin-05-customers.html"><span class="ic">👥</span> العميلات</a>
+      <a href="admin-06-discounts.html"><span class="ic">🏷</span> العروض وأكواد الخصم</a>
+      <a href="admin-07-subscriptions.html"><span class="ic">✦</span> الاشتراكات</a>
+      <a href="admin-12-loyalty.html" class="on"><span class="ic">🎁</span> الولاء والنقاط</a>
+      <a href="admin-13-coaching.html"><span class="ic">💌</span> الرسائل التحفيزية</a>
+      <div class="grp">إدارة الذكاء الاصطناعي</div>
+      <a href="admin-08-ai.html"><span class="ic">🧠</span> بيانات الـ AI والتصنيفات</a>
+      <a href="admin-09-publish.html"><span class="ic">🚀</span> النشر والإصدارات <span class="bdg">مسودة</span></a>
+      <div class="grp">الموقع</div>
+      <a href="admin-10-content.html"><span class="ic">🖼</span> المحتوى والصفحات</a>
+      <a href="admin-11-settings.html"><span class="ic">⚙</span> الإعدادات</a>
+    </nav>
+    <div class="who"><span class="av">أ</span><div><b>أحمد — مدير النظام</b><span>admin@jady.ae</span></div></div>
+  </aside>
+
+  <main>
+    <div class="topbar"><h1>🎁 الولاء والنقاط</h1><span style="font-size:12.5px;color:var(--mut)">برنامج الاحتفاظ بالعميلات: نقاط على المشتريات تُستبدل بمنتجات أو خصومات — كل قواعده من هنا</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px">
+      <div class="panel" style="margin:0;padding:19px"><div style="font-size:12.5px;color:var(--mut)">نقاط مُصدرة (الشهر ده)</div><div style="font-size:26px;font-weight:700;color:var(--em);margin:7px 0 2px">48,210</div><div style="font-size:11.5px;color:#1E7A34;font-weight:700">▲ 14% عن الشهر اللي فات</div></div>
+      <div class="panel" style="margin:0;padding:19px"><div style="font-size:12.5px;color:var(--mut)">نقاط مُستبدلة</div><div style="font-size:26px;font-weight:700;color:var(--em);margin:7px 0 2px">19,640</div><div style="font-size:11.5px;color:var(--mut)">= 1,964 درهم خصومات</div></div>
+      <div class="panel" style="margin:0;padding:19px"><div style="font-size:12.5px;color:var(--mut)">عضوات عندهم رصيد نشط</div><div style="font-size:26px;font-weight:700;color:var(--em);margin:7px 0 2px">863</div><div style="font-size:11.5px;color:var(--mut)">من 1,284 عميلة مسجلة</div></div>
+      <div class="panel" style="margin:0;padding:19px"><div style="font-size:12.5px;color:var(--mut)">قيمة الالتزام المفتوح</div><div style="font-size:26px;font-weight:700;color:var(--em);margin:7px 0 2px">6,120 درهم</div><div style="font-size:11.5px;color:var(--mut)">رصيد نقاط غير مستخدم × قيمتها</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start">
+      <section class="panel"><h2>قواعد البرنامج</h2>
+        <div class="psub">أي تعديل هنا بينعكس على صفحة «نقاطي» عند العميلات فورًا.</div>
+        <div class="fgrid">
+          <div class="fgroup"><label>معدل الكسب</label><input value="نقطة لكل 5 دراهم شراء"><div class="hint">بتتضاف بعد تسليم الطلب مش عند الدفع</div></div>
+          <div class="fgroup"><label>قيمة النقطة عند الاستبدال</label><input value="100 نقطة = 10 دراهم"><div class="hint">خصم مباشر أو منتجات مختارة من صفحة المكافآت</div></div>
+          <div class="fgroup"><label>الحد الأدنى للاستبدال</label><input type="number" value="100"><div class="hint">بوحدة النقاط</div></div>
+          <div class="fgroup"><label>صلاحية النقاط</label><input value="12 شهر من تاريخ الكسب"></div>
+          <div class="fgroup"><label>نقاط ترحيبية عند التسجيل</label><input type="number" value="50"></div>
+          <div class="fgroup"><label>بونص إكمال الروتين الأسبوعي</label><input type="number" value="20"><div class="hint">بيشجع الاستمرارية — بيتربط برسائل التحفيز</div></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px dashed var(--line);margin-top:6px;font-size:13.5px"><div style="flex:1"><b>كسب نقاط على الطلبات المخفضة أصلًا</b><span style="font-size:11.5px;color:var(--mut);line-height:1.6;display:block">مفعّل — النقاط بتتحسب على قيمة ما بعد الخصم</span></div><label class="tgl"><input type="checkbox" checked><i></i></label></div>
+        <button class="saveBtn" style="background:var(--em);color:#fff;font-weight:700;font-size:13.5px;padding:12px 28px;border-radius:15px;margin-top:12px">حفظ قواعد الولاء</button><span class="savedMsg" style="color:#1E7A34;font-size:12.5px;font-weight:700;display:none;margin-inline-start:10px">✓ اتحفظت — ظاهرة عند العميلات دلوقتي</span>
+      </section>
+      <div>
+        <section class="panel"><h2>خصومات خاصة حسب التصنيف</h2>
+          <div class="psub">عروض ولاء بتظهر للعميلة في صفحة نقاطها ورسائلها.</div>
+          <div style="display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13px"><div style="flex:1"><b>مختلطة حساسة — ترطيب عميق</b><span style="font-size:11.5px;color:var(--mut);display:block">15% إضافية على منتجات الترطيب · حتى 15 ديسمبر</span></div><span class="st done">شغال</span></div>
+          <div style="display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13px"><div style="flex:1"><b>كيرلي جاف — تحكم هيشان</b><span style="font-size:11.5px;color:var(--mut);display:block">استبدال زيت الأرغان بـ 900 نقطة بدل 1,100</span></div><span class="st done">شغال</span></div>
+          <div style="display:flex;gap:11px;align-items:center;padding:11px 0;font-size:13px"><div style="flex:1"><b>هدف: طاقة ومناعة</b><span style="font-size:11.5px;color:var(--mut);display:block">نقاط مضاعفة على الفيتامينات · يبدأ 10 ديسمبر</span></div><span class="st prep">قريبًا</span></div>
+          <button style="background:var(--sand);color:var(--golddeep);font-weight:700;font-size:13px;padding:11px 22px;border-radius:14px;margin-top:13px" onclick="toast('بيتفتح معالج عرض جديد: اختاري تصنيف ← نسبة/منتج ← فترة (ديمو)')">+ عرض ولاء جديد</button>
+        </section>
+        <section class="panel"><h2>أحدث حركات النقاط</h2>
+          <div style="font-size:12.5px;line-height:2.1">
+            سارة محمد — كسبت 28 نقطة (طلب 10482) · النهاردة<br>
+            مريم خالد — استبدلت 200 نقطة بقسيمة · النهاردة<br>
+            هند عمر — بونص روتين +20 · إمبارح<br>
+            نورة سالم — كسبت 34 نقطة (طلب 10475) · إمبارح
+          </div>
+        </section>
+      </div>
+    </div></main>
+</div>
+
+<script>
+document.getElementById('btnSave').addEventListener('click',()=>{
+  const m=document.getElementById('savedMsg'); m.style.display='inline'; setTimeout(()=>m.style.display='none',2600);
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+<script>
+document.querySelectorAll('.saveBtn').forEach(b=>b.addEventListener('click',()=>{const m=b.parentElement.querySelector('.savedMsg');if(m){m.style.display='inline';setTimeout(()=>m.style.display='none',2600)}toast('اتحفظ — ظاهر في المتجر دلوقتي')}));
+</script>
+</body>
+</html>
