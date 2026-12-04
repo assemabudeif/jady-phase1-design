@@ -167,6 +167,9 @@ footer a{display:block;font-size:14px;padding:4px 0}
       <div class="srow"><span>Subtotal</span><b>315 AED</b></div>
       <div class="srow disc"><span>Discount JADY10 (10%)</span><b>− 31 AED</b></div>
       <div class="srow"><span>Shipping</span><b id="sumShip">Free</b></div>
+      <div class="srow" id="ptsRow" style="display:none;color:var(--em);font-weight:700"><span>Loyalty points (340 pts)</span><b>− 34 AED</b></div>
+      <label style="display:flex;gap:9px;align-items:center;font-size:12.5px;padding:9px 0;cursor:pointer"><input type="checkbox" id="ptsChk" style="accent-color:var(--em);width:16px;height:16px"> 🎁 Use my points (340 points = 34 AED)</label>
+      <div style="font-size:11.5px;color:var(--mut);margin-bottom:6px">And you will earn <b style="color:var(--em)">56 new points</b> from this order after delivery</div>
       <div class="srow tot"><span>Total due</span><span id="sumTot">284 AED</span></div>
       <button class="place" id="btnPlace">Place order · <span id="placeAmt">284</span> AED</button>
       <div class="secure">🔒 Encrypted, secure payment. Your data is stored on servers inside the UAE.</div>
@@ -196,11 +199,14 @@ footer a{display:block;font-size:14px;padding:4px 0}
 <script>
 const $=id=>document.getElementById(id);
 let ship=0, payMethod='card';
+let ptsOn=false;
 function totals(){
-  const tot=315-31+ship;
+  const tot=315-31+ship-(ptsOn?34:0);
+  $('ptsRow').style.display=ptsOn?'flex':'none';
   $('sumShip').textContent=ship===0?'Free':ship+' AED';
   $('sumTot').textContent=tot+' AED'; $('placeAmt').textContent=tot;
 }
+document.getElementById('ptsChk').addEventListener('change',e=>{ ptsOn=e.target.checked; totals(); });
 document.querySelectorAll('[data-ship]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-ship]').forEach(x=>x.classList.remove('sel')); b.classList.add('sel');
   ship=+b.dataset.ship; totals();

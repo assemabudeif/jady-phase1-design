@@ -126,6 +126,9 @@ footer a{display:block;font-size:14px;padding:4px 0}
       <div class="srow"><span>Subtotal</span><b id="sumSub">0 AED</b></div>
       <div class="srow disc" id="discRow" style="display:none"><span>Discount (JADY10 · 10%)</span><b id="sumDisc">− 0 AED</b></div>
       <div class="srow"><span>Shipping</span><b id="sumShip">—</b></div>
+      <div class="srow" id="ptsRow" style="display:none;color:var(--em);font-weight:700"><span>Loyalty points discount (340 pts)</span><b>− 34 AED</b></div>
+      <button id="ptsBtn" style="width:100%;background:var(--emsoft);color:var(--em);font-weight:700;font-size:13px;padding:11px;border-radius:14px;margin:4px 0 8px;border:none;cursor:pointer;font-family:inherit">🎁 Use my points: 34 AED off</button>
+      <div style="font-size:11.5px;color:var(--mut);margin-bottom:10px">🎁 And you will earn <b id="earnPts" style="color:var(--em)">0</b> new points from this order after delivery · <a href="15-loyalty-en.html" style="color:var(--golddeep);font-weight:700">My points</a></div>
       <div class="srow tot"><span>Total</span><span id="sumTot">0 AED</span></div>
       <button class="checkout" id="btnCheckout">Checkout →</button>
       <div class="secure">🔒 Secure checkout · Visa · Apple Pay · Cash on delivery</div>
@@ -170,6 +173,7 @@ function render(){
   $('layout').style.display=empty?'none':'grid';
   $('empty').style.display=empty?'block':'none';
 }
+let ptsUsed=0;
 function totals(){
   const sub=items.reduce((s,it)=>s+it.p*it.q,0);
   const disc=Math.round(sub*discount);
@@ -178,7 +182,8 @@ function totals(){
   $('discRow').style.display=discount?'flex':'none';
   $('sumDisc').textContent='− '+disc+' AED';
   $('sumShip').textContent=sub===0?'—':(ship===0?'Free':ship+' AED');
-  $('sumTot').textContent=(sub-disc+ship)+' AED';
+  $('sumTot').textContent=(sub-disc+ship-ptsUsed)+' AED';
+  $('earnPts').textContent=Math.floor(sub/5);
   const eff=sub-disc;
   $('shipFill').style.width=Math.min(100,eff/150*100)+'%';
   $('shipLbl').innerHTML=eff>=150?'🎉 <b>You unlocked FREE shipping</b> — your order is over AED 150.':'Add <b>'+(150-eff)+' AED</b> more to unlock <b>free shipping</b> (orders over AED 150).';
@@ -189,6 +194,7 @@ $('items').addEventListener('click',e=>{
   if(dec){ const it=items[+dec.dataset.dec]; it.q--; if(it.q<=0) items.splice(+dec.dataset.dec,1); render(); }
   if(rm){ const i=+rm.dataset.rm; $('it'+i).classList.add('out'); setTimeout(()=>{ items.splice(i,1); render(); },360); }
 });
+$('ptsBtn').addEventListener('click',()=>{ ptsUsed=ptsUsed?0:34; $('ptsRow').style.display=ptsUsed?'flex':'none'; $('ptsBtn').textContent=ptsUsed?'✓ Points applied — tap to remove':'🎁 Use my points: 34 AED off'; totals(); });
 $('promoBtn').addEventListener('click',()=>{
   const v=$('promoIn').value.trim().toUpperCase(), msg=$('promoMsg');
   if(v==='JADY10'){ discount=0.10; msg.className='pmsg ok'; msg.textContent='✓ Code applied — 10% off your order.'; }
