@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JADY — لوحة التحكم | العميلات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0E3B2E;--em2:#14532D;--emsoft:#E7EFEA;--gold:#C9A24B;--gold2:#E9CE8C;--golddeep:#9A7A2E;--ivory:#FAF6EF;--sand:#F3EAD8;--ink:#14211B;--mut:#7A7268;--line:#EAE1CE;--red:#C0392B;--rad:18px;--sh:0 14px 34px -18px rgba(14,59,46,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--ivory);color:var(--ink)}
+h1,h2,h3{font-family:'Amiri',serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+aside{background:var(--em);color:#C9D4CC;padding:24px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{font-family:'Amiri',serif;font-size:29px;font-weight:700;color:#fff;padding:0 10px 4px}
+.logo i{color:var(--gold);font-style:normal}
+.role{font-size:11.5px;color:#8FA398;padding:0 10px 20px}
+aside nav{display:grid;gap:3px}
+aside nav a{display:flex;gap:11px;align-items:center;font-size:14px;font-weight:600;padding:11px 13px;border-radius:13px;transition:.25s}
+aside nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+aside nav a.on{background:var(--gold);color:#231A05}
+aside nav a .ic{width:21px;text-align:center}
+aside nav a .bdg{margin-inline-start:auto;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:9px}
+aside nav a.on .bdg{background:#231A05;color:var(--gold2)}
+.grp{font-size:10.5px;color:#8FA398;font-weight:700;letter-spacing:.6px;padding:16px 13px 6px}
+.who{margin-top:auto;background:rgba(255,255,255,.07);border-radius:15px;padding:13px 15px;display:flex;gap:11px;align-items:center}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#231A05;display:grid;place-items:center;font-weight:700}
+.who b{color:#fff;font-size:13.5px;display:block}
+.who span{font-size:11px;color:#8FA398}
+main{padding:26px 30px 60px;min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.topbar h1{font-size:26px;color:var(--em)}
+.search{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 15px;flex:1;min-width:230px}
+.search input{border:none;outline:none;font-family:inherit;font-size:13.5px;background:none;flex:1}
+.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:8px 22px;animation:vin .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:right;color:var(--mut);font-weight:600;font-size:12px;padding:13px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px dashed var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr{cursor:pointer;transition:.2s}
+tbody tr:hover{background:#FDFBF6}
+tbody tr.sel{background:var(--emsoft)}
+.cust{display:flex;gap:11px;align-items:center}
+.cust .av{width:38px;height:38px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.cust b{display:block;font-size:13.5px}
+.cust span{font-size:11px;color:var(--mut)}
+.plan{font-size:11px;font-weight:700;padding:4px 11px;border-radius:10px}
+.plan.free{background:var(--sand);color:var(--golddeep)}
+.plan.prem{background:var(--em);color:#fff}
+.plan.plus{background:#EAF2FB;color:#2B5EA7}
+.detail{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:22px;position:sticky;top:20px;animation:vin .5s}
+.detail h2{font-size:18px;color:var(--em);margin-bottom:3px}
+.detail .sub{font-size:12px;color:var(--mut);margin-bottom:15px;line-height:1.7}
+.clsbox{background:linear-gradient(135deg,var(--em),var(--em2));border-radius:15px;color:#fff;padding:16px 18px;margin-bottom:14px}
+.clsbox b{font-size:14.5px;display:block;margin-bottom:3px}
+.clsbox span{font-size:11.5px;color:#D9E4DC;line-height:1.7;display:block}
+.clsbox .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.clsbox .chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:10.5px;font-weight:600;padding:5px 11px;border-radius:11px}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat3 div{background:var(--ivory);border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}
+.stat3 b{font-size:17px;color:var(--em);display:block}
+.stat3 span{font-size:10.5px;color:var(--mut)}
+.mini{font-size:12.5px;padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px}
+.mini:last-child{border:none}
+.mini span{color:var(--mut);font-size:11.5px}
+.warnph{background:#FDF3DC;border:1px solid #EBD9A8;border-radius:12px;padding:11px 14px;font-size:12px;color:#6B5518;line-height:1.7;margin-bottom:14px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.detail{position:static}}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">JADY<i>.</i></div>
+    <div class="role">لوحة تحكم الإدارة</div>
+    <nav>
+      <a href="admin-01-dashboard.html"><span class="ic">▦</span> الرئيسية</a>
+      <a href="admin-04-orders.html"><span class="ic">🧾</span> الطلبات <span class="bdg">3</span></a>
+      <a href="admin-02-products.html"><span class="ic">🧴</span> المنتجات</a>
+      <a href="admin-05-customers.html" class="on"><span class="ic">👥</span> العميلات</a>
+      <a href="admin-06-discounts.html"><span class="ic">🏷</span> العروض وأكواد الخصم</a>
+      <a href="admin-07-subscriptions.html"><span class="ic">✦</span> الاشتراكات</a>
+      <div class="grp">إدارة الذكاء الاصطناعي</div>
+      <a href="admin-08-ai.html"><span class="ic">🧠</span> بيانات الـ AI والتصنيفات</a>
+      <a href="admin-09-publish.html"><span class="ic">🚀</span> النشر والإصدارات <span class="bdg">مسودة</span></a>
+      <div class="grp">الموقع</div>
+      <a href="admin-10-content.html"><span class="ic">🖼</span> المحتوى والصفحات</a>
+      <a href="admin-11-settings.html"><span class="ic">⚙</span> الإعدادات</a>
+    </nav>
+    <div class="who"><span class="av">أ</span><div><b>أحمد — مدير النظام</b><span>admin@jady.ae</span></div></div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <h1>العميلات</h1>
+      <div class="search">🔍<input id="q" placeholder="دوري بالاسم، الإيميل، أو المدينة…"></div>
+      <span style="font-size:12.5px;color:var(--mut)">1,284 عميلة مسجلة</span>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <table>
+          <thead><tr><th>العميلة</th><th>المدينة</th><th>التصنيف الحالي</th><th>الطلبات</th><th>إجمالي الشراء</th><th>الباقة</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+      <aside class="detail" id="detail"></aside>
+    </div>
+  </main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const C=[
+ {n:'سارة محمد',e:'sara@mail.com',city:'دبي',cls:'بشرة مختلطة حساسة — ترطيب عميق',chips:['مختلطة','حساسة','ترطيب عميق'],orders:3,spent:625,plan:'free',cons:'3 من 3 مجانية متاحة',phone:'+971 50 123 4567',joined:'نوفمبر 2026'},
+ {n:'مريم خالد',e:'mariam@mail.ae',city:'أبوظبي',cls:'شعر كيرلي جاف — تحكم في الهيشان',chips:['كيرلي','جاف','هيشان'],orders:5,spent:1120,plan:'prem',cons:'استشارتان هذا الشهر',phone:'+971 55 987 2210',joined:'أكتوبر 2026'},
+ {n:'نورة سالم',e:'noura@mail.com',city:'الشارقة',cls:'هدف: طاقة ومناعة',chips:['طاقة','مناعة'],orders:2,spent:536,plan:'free',cons:'2 من 3 مجانية متاحة',phone:'',joined:'نوفمبر 2026'},
+ {n:'هند عمر',e:'hind@mail.ae',city:'دبي',cls:'بشرة جافة — ترطيب وتغذية',chips:['جافة','ترطيب'],orders:7,spent:1890,plan:'prem',cons:'استشارة واحدة هذا الشهر',phone:'+971 56 210 4477',joined:'سبتمبر 2026'},
+ {n:'لطيفة راشد',e:'latifa@mail.com',city:'عجمان',cls:'بشرة عادية — إشراق',chips:['عادية','إشراق'],orders:1,spent:230,plan:'plus',cons:'استشارة هذا الشهر',phone:'+971 50 332 7810',joined:'ديسمبر 2026'}
+];
+let sel=0;
+function render(){
+  const q=$('q').value.trim();
+  const list=C.map((c,i)=>({...c,i})).filter(c=>!q||c.n.includes(q)||c.e.includes(q)||c.city.includes(q));
+  $('rows').innerHTML=list.map(c=>`
+  <tr data-sel="${c.i}" class="${c.i===sel?'sel':''}">
+    <td><div class="cust"><span class="av">${c.n[0]}</span><div><b>${c.n}</b><span>${c.e}</span></div></div></td>
+    <td>${c.city}</td><td style="max-width:210px">${c.cls}</td><td><b>${c.orders}</b></td><td><b>${c.spent} درهم</b></td>
+    <td><span class="plan ${c.plan}">${c.plan==='free'?'مجانية':c.plan==='prem'?'JD Premium':'JD Plus'}</span></td>
+  </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--mut);padding:26px">لا توجد نتائج مطابقة</td></tr>';
+  detail();
+}
+function detail(){
+  const c=C[sel];
+  $('detail').innerHTML=`
+    <h2>${c.n}</h2>
+    <div class="sub">${c.e} · ${c.city} · عضوة من ${c.joined}</div>
+    ${c.phone?`<div class="mini"><b>📱 ${c.phone}</b><span>موبايل موثّق في البروفايل</span></div>`:`<div class="warnph">⚠ <b>الموبايل ناقص في بروفايلها</b> — هيظهر لها طلب إكماله عند الدفع أو أول محاولة استشارة (سيناريو التسجيل، حالة 9).</div>`}
+    <div class="clsbox"><b>التصنيف الحالي (Level 1)</b><span>${c.cls}</span><div class="chips">${c.chips.map(x=>`<span>${x}</span>`).join('')}</div></div>
+    <div class="stat3"><div><b>${c.orders}</b><span>طلب</span></div><div><b>${c.spent}</b><span>درهم إجمالي</span></div><div><b>${c.plan==='free'?'—':'نشطة'}</b><span>حالة الاشتراك</span></div></div>
+    <div class="mini"><b>الاستشارات الذكية</b><span>${c.cons}</span></div>
+    <div class="mini"><b>آخر نشاط</b><span>طلب JD-2026-10482 · النهاردة</span></div>
+    <div class="mini"><b>صور الاستشارات</b><span>لا تُحفظ — بتتمسح بعد التقييم دائمًا</span></div>`;
+}
+$('rows').addEventListener('click',e=>{ const tr=e.target.closest('[data-sel]'); if(tr){ sel=+tr.dataset.sel; render(); } });
+$('q').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>

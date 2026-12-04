@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JADY — لوحة التحكم | الرئيسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0E3B2E;--em2:#14532D;--emsoft:#E7EFEA;--gold:#C9A24B;--gold2:#E9CE8C;--golddeep:#9A7A2E;--ivory:#FAF6EF;--sand:#F3EAD8;--ink:#14211B;--mut:#7A7268;--line:#EAE1CE;--red:#C0392B;--rad:18px;--sh:0 14px 34px -18px rgba(14,59,46,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--ivory);color:var(--ink)}
+h1,h2,h3{font-family:'Amiri',serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+aside{background:var(--em);color:#C9D4CC;padding:24px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{font-family:'Amiri',serif;font-size:29px;font-weight:700;color:#fff;padding:0 10px 4px}
+.logo i{color:var(--gold);font-style:normal}
+.role{font-size:11.5px;color:#8FA398;padding:0 10px 20px}
+aside nav{display:grid;gap:3px}
+aside nav a{display:flex;gap:11px;align-items:center;font-size:14px;font-weight:600;padding:11px 13px;border-radius:13px;transition:.25s}
+aside nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+aside nav a.on{background:var(--gold);color:#231A05}
+aside nav a .ic{width:21px;text-align:center}
+aside nav a .bdg{margin-inline-start:auto;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:9px}
+aside nav a.on .bdg{background:#231A05;color:var(--gold2)}
+.grp{font-size:10.5px;color:#8FA398;font-weight:700;letter-spacing:.6px;padding:16px 13px 6px}
+.who{margin-top:auto;background:rgba(255,255,255,.07);border-radius:15px;padding:13px 15px;display:flex;gap:11px;align-items:center}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#231A05;display:grid;place-items:center;font-weight:700}
+.who b{color:#fff;font-size:13.5px;display:block}
+.who span{font-size:11px;color:#8FA398}
+main{padding:26px 30px 60px;min-width:0}
+.topbar{display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.topbar h1{font-size:27px;color:var(--em)}
+.topbar .date{font-size:12.5px;color:var(--mut)}
+.search{margin-inline-start:auto;display:flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:15px;padding:9px 15px;min-width:250px}
+.search input{border:none;outline:none;font-family:inherit;font-size:13.5px;background:none;flex:1}
+.tbtn{background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px 17px;font-size:13px;font-weight:700;color:var(--em)}
+.tbtn.gold{background:var(--gold);border-color:var(--gold);color:#231A05}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:20px;animation:vin .5s cubic-bezier(.2,.8,.3,1) both;transition:.3s}
+.kpi:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.kpi .lb{font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.kpi .lb .ic{width:34px;height:34px;border-radius:11px;background:var(--emsoft);display:grid;place-items:center;font-size:16px}
+.kpi .vl{font-size:27px;font-weight:700;color:var(--em);margin:8px 0 3px}
+.kpi .dl{font-size:11.5px;font-weight:700}
+.up{color:#1E7A34}.down{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:22px;animation:vin .55s cubic-bezier(.2,.8,.3,1) both}
+.panel h2{font-size:18px;color:var(--em);margin-bottom:4px}
+.panel .psub{font-size:12px;color:var(--mut);margin-bottom:16px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:170px;padding-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;max-width:44px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,var(--gold),var(--golddeep));height:0;transition:height 1.1s cubic-bezier(.2,.8,.3,1)}
+.bar span{font-size:11px;color:var(--mut)}
+.bar b{font-size:11px;color:var(--em)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:right;color:var(--mut);font-weight:600;font-size:12px;padding:9px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px dashed var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.st{font-size:11px;font-weight:700;padding:4px 11px;border-radius:10px;white-space:nowrap}
+.st.ship{background:#EAF2FB;color:#2B5EA7}.st.prep{background:#FDF3DC;color:#8A6D1F}.st.done{background:#EAF6EC;color:#1E7A34}.st.new{background:#F3E8FB;color:#7B3FA0}
+.alert{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.65}
+.alert:last-child{border:none}
+.alert .ic{width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:16px}
+.alert b{display:block;font-size:13px}
+.alert span{font-size:11.5px;color:var(--mut)}
+.aidraft{background:linear-gradient(135deg,var(--em),var(--em2));border-radius:var(--rad);padding:22px;color:#fff;position:relative;overflow:hidden;margin-bottom:20px}
+.aidraft::after{content:"";position:absolute;inset:0;background:radial-gradient(380px 180px at 92% -10%,rgba(233,206,140,.3),transparent 65%)}
+.aidraft .in{position:relative;z-index:1;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.aidraft h2{font-size:19px}
+.aidraft p{font-size:13px;color:#D9E4DC;line-height:1.75;max-width:600px;margin-top:4px}
+.aidraft .go{margin-inline-start:auto;background:var(--gold);color:#231A05;font-weight:700;font-size:13.5px;padding:12px 24px;border-radius:19px;white-space:nowrap}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">JADY<i>.</i></div>
+    <div class="role">لوحة تحكم الإدارة</div>
+    <nav>
+      <a href="admin-01-dashboard.html" class="on"><span class="ic">▦</span> الرئيسية</a>
+      <a href="admin-04-orders.html"><span class="ic">🧾</span> الطلبات <span class="bdg">3</span></a>
+      <a href="admin-02-products.html"><span class="ic">🧴</span> المنتجات</a>
+      <a href="admin-05-customers.html"><span class="ic">👥</span> العميلات</a>
+      <a href="admin-06-discounts.html"><span class="ic">🏷</span> العروض وأكواد الخصم</a>
+      <a href="admin-07-subscriptions.html"><span class="ic">✦</span> الاشتراكات</a>
+      <div class="grp">إدارة الذكاء الاصطناعي</div>
+      <a href="admin-08-ai.html"><span class="ic">🧠</span> بيانات الـ AI والتصنيفات</a>
+      <a href="admin-09-publish.html"><span class="ic">🚀</span> النشر والإصدارات <span class="bdg">مسودة</span></a>
+      <div class="grp">الموقع</div>
+      <a href="admin-10-content.html"><span class="ic">🖼</span> المحتوى والصفحات</a>
+      <a href="admin-11-settings.html"><span class="ic">⚙</span> الإعدادات</a>
+    </nav>
+    <div class="who"><span class="av">أ</span><div><b>أحمد — مدير النظام</b><span>admin@jady.ae</span></div></div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div><h1>صباح الخير، أحمد</h1><div class="date">الخميس 4 ديسمبر 2026 · كل الأرقام بتتحدث لحظيًا من المتجر</div></div>
+      <div class="search">🔍<input placeholder="دوري في الطلبات، المنتجات، العميلات…"></div>
+      <button class="tbtn" onclick="location.href='index.html'">معاينة المتجر ↗</button>
+      <button class="tbtn gold" onclick="location.href='admin-03-product-edit.html'">+ منتج جديد</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lb">مبيعات اليوم <span class="ic">💰</span></div><div class="vl"><span data-count="4280">0</span> درهم</div><div class="dl up">▲ 12% عن أمس</div></div>
+      <div class="kpi" style="animation-delay:.07s"><div class="lb">طلبات جديدة <span class="ic">🧾</span></div><div class="vl"><span data-count="37">0</span></div><div class="dl up">▲ 5 عن أمس · 3 بانتظار التجهيز</div></div>
+      <div class="kpi" style="animation-delay:.14s"><div class="lb">استشارات ذكية اليوم <span class="ic">🧠</span></div><div class="vl"><span data-count="112">0</span></div><div class="dl up">▲ 18% · أكتر تصنيف: بشرة مختلطة حساسة</div></div>
+      <div class="kpi" style="animation-delay:.21s"><div class="lb">عميلات جدد <span class="ic">👥</span></div><div class="vl"><span data-count="26">0</span></div><div class="dl down">▼ 2 عن أمس</div></div>
+    </div>
+
+    <section class="aidraft">
+      <div class="in">
+        <div>
+          <h2>🧠 عندك مسودة AI بانتظار المراجعة</h2>
+          <p>مسودة «تصنيفات v13» فيها 4 تعديلات (سؤال جديد في مسار الشعر + تعديل وزن الحساسية) — لسه مش منشورة، والمتجر شغال بالإصدار v12. راجعيها وانشريها لما تجهز.</p>
+        </div>
+        <a class="go" href="admin-09-publish.html">مراجعة المسودة والنشر ←</a>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <section class="panel">
+        <h2>مبيعات آخر 7 أيام</h2>
+        <div class="psub">بالدرهم الإماراتي</div>
+        <div class="bars" id="bars"></div>
+      </section>
+      <section class="panel">
+        <h2>تنبيهات محتاجة انتباه</h2>
+        <div class="psub">المخزون والنظام</div>
+        <div class="alert"><span class="ic" style="background:#FDECEA">📦</span><div><b>مخزون منخفض: سيروم الترطيب العميق</b><span>فاضل 6 قطع بس — معدل البيع يخلصه في يومين</span></div></div>
+        <div class="alert"><span class="ic" style="background:#FDF3DC">🎬</span><div><b>منتج من غير فيديو شرح</b><span>«زيت الأرغان» لسه من غير فيديو 30–60 ثانية</span></div></div>
+        <div class="alert"><span class="ic" style="background:#EAF6EC">✦</span><div><b>كود JADY10 قرب يخلص</b><span>اتستخدم 412 من 500 مرة — ينتهي 31 ديسمبر</span></div></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>أحدث الطلبات</h2>
+      <div class="psub">آخر 5 طلبات وصلت المتجر</div>
+      <table>
+        <tr><th>الطلب</th><th>العميلة</th><th>الإجمالي</th><th>الدفع</th><th>الحالة</th><th></th></tr>
+        <tr><td><b>JD-2026-10482</b></td><td>سارة محمد · دبي</td><td>284 درهم</td><td>بطاقة •••• 4242</td><td><span class="st ship">في الطريق</span></td><td><a href="admin-04-orders.html" style="color:var(--golddeep);font-weight:700">التفاصيل</a></td></tr>
+        <tr><td><b>JD-2026-10481</b></td><td>مريم خالد · أبوظبي</td><td>196 درهم</td><td>Apple Pay</td><td><span class="st new">جديد</span></td><td><a href="admin-04-orders.html" style="color:var(--golddeep);font-weight:700">التفاصيل</a></td></tr>
+        <tr><td><b>JD-2026-10480</b></td><td>نورة سالم · الشارقة</td><td>340 درهم</td><td>عند الاستلام</td><td><span class="st prep">بيتجهز</span></td><td><a href="admin-04-orders.html" style="color:var(--golddeep);font-weight:700">التفاصيل</a></td></tr>
+        <tr><td><b>JD-2026-10479</b></td><td>هند عمر · دبي</td><td>145 درهم</td><td>بطاقة •••• 8810</td><td><span class="st done">اتسلم</span></td><td><a href="admin-04-orders.html" style="color:var(--golddeep);font-weight:700">التفاصيل</a></td></tr>
+        <tr><td><b>JD-2026-10478</b></td><td>لطيفة راشد · عجمان</td><td>230 درهم</td><td>Apple Pay</td><td><span class="st done">اتسلم</span></td><td><a href="admin-04-orders.html" style="color:var(--golddeep);font-weight:700">التفاصيل</a></td></tr>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const to=+el.dataset.count, t0=performance.now();
+  (function tick(t){ const p=Math.min(1,(t-t0)/1100); el.textContent=Math.round(to*p).toLocaleString('en-US'); if(p<1) requestAnimationFrame(tick); })(t0);
+});
+const DAYS=[['السبت',3200],['الأحد',2850],['الاثنين',3600],['الثلاثاء',3100],['الأربعاء',3950],['الخميس',4280],['الجمعة',2950]];
+const max=Math.max(...DAYS.map(d=>d[1]));
+document.getElementById('bars').innerHTML=DAYS.map(d=>`<div class="bar"><b>${d[1].toLocaleString('en-US')}</b><i data-h="${Math.round(d[1]/max*100)}"></i><span>${d[0]}</span></div>`).join('');
+setTimeout(()=>document.querySelectorAll('.bar i').forEach((b,i)=>setTimeout(()=>b.style.height=b.dataset.h+'%',i*90)),250);
+</script>
+</body>
+</html>
