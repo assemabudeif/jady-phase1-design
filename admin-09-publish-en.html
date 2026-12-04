@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JADY — Admin | Publish & Versions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--em:#0E3B2E;--em2:#14532D;--emsoft:#E7EFEA;--gold:#C9A24B;--gold2:#E9CE8C;--golddeep:#9A7A2E;--ivory:#FAF6EF;--sand:#F3EAD8;--ink:#14211B;--mut:#7A7268;--line:#EAE1CE;--red:#C0392B;--rad:18px;--sh:0 14px 34px -18px rgba(14,59,46,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--ivory);color:var(--ink)}
+h1,h2,h3{font-family:'Amiri',serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+aside{background:var(--em);color:#C9D4CC;padding:24px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{font-family:'Amiri',serif;font-size:29px;font-weight:700;color:#fff;padding:0 10px 4px}
+.logo i{color:var(--gold);font-style:normal}
+.role{font-size:11.5px;color:#8FA398;padding:0 10px 20px}
+aside nav{display:grid;gap:3px}
+aside nav a{display:flex;gap:11px;align-items:center;font-size:14px;font-weight:600;padding:11px 13px;border-radius:13px;transition:.25s}
+aside nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+aside nav a.on{background:var(--gold);color:#231A05}
+aside nav a .ic{width:21px;text-align:center}
+aside nav a .bdg{margin-left:auto;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:9px}
+aside nav a.on .bdg{background:#231A05;color:var(--gold2)}
+.grp{font-size:10.5px;color:#8FA398;font-weight:700;letter-spacing:.6px;padding:16px 13px 6px}
+.who{margin-top:auto;background:rgba(255,255,255,.07);border-radius:15px;padding:13px 15px;display:flex;gap:11px;align-items:center}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#231A05;display:grid;place-items:center;font-weight:700}
+.who b{color:#fff;font-size:13.5px;display:block}
+.who span{font-size:11px;color:#8FA398}
+main{padding:26px 30px 60px;min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.topbar h1{font-size:26px;color:var(--em)}
+.topbar .cnt{font-size:12.5px;color:var(--mut)}
+.tbtn{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 19px;font-size:13px;font-weight:700;color:var(--em)}
+.tbtn.gold{background:var(--gold);border-color:var(--gold);color:#231A05;margin-left:auto}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:22px;margin-bottom:18px;animation:vin .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.panel h2{font-size:17px;color:var(--em);margin-bottom:5px}
+.panel .psub{font-size:12px;color:var(--mut);margin-bottom:16px;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:9px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px dashed var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.st{font-size:11px;font-weight:700;padding:4px 11px;border-radius:10px;white-space:nowrap}
+.st.ship{background:#EAF2FB;color:#2B5EA7}.st.prep{background:#FDF3DC;color:#8A6D1F}.st.done{background:#EAF6EC;color:#1E7A34}.st.new{background:#F3E8FB;color:#7B3FA0}.st.pick{background:#E7EFEA;color:var(--em)}
+.tgl{position:relative;width:44px;height:24px;flex:none;display:inline-block}
+.tgl input{display:none}
+.tgl i{position:absolute;inset:0;background:#DDD3BC;border-radius:14px;transition:.3s;cursor:pointer}
+.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.3s}
+.tgl input:checked + i{background:var(--em)}
+.tgl input:checked + i::after{transform:translateX(20px)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:var(--em);color:#fff;padding:13px 24px;border-radius:24px;font-size:13.5px;font-weight:600;box-shadow:var(--sh);z-index:99;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.toast.show{transform:translate(-50%,0)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgroup label{display:block;font-size:12.5px;font-weight:600;margin-bottom:7px}
+.fgroup input,.fgroup select,.fgroup textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;font-family:inherit;font-size:13.5px;outline:none;background:#fff}
+.fgroup textarea{resize:vertical;min-height:86px;line-height:1.75}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.12)}
+.full{grid-column:1/-1}
+.hint{font-size:11px;color:var(--mut);margin-top:5px;line-height:1.6}
+.note{background:#FDF3DC;border:1px solid #EBD9A8;border-radius:14px;padding:13px 17px;font-size:12.5px;color:#6B5518;line-height:1.8;margin-bottom:18px}
+.oknote{background:var(--emsoft);border-radius:14px;padding:13px 17px;font-size:12.5px;color:var(--em);line-height:1.8;margin-bottom:18px}
+@media(max-width:1000px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">JADY<i>.</i></div>
+    <div class="role">Admin panel</div><div style="padding:0 10px 14px"><a href="admin-09-publish.html" style="font-size:11px;font-weight:700;color:var(--gold2);background:rgba(255,255,255,.08);padding:6px 12px;border-radius:10px;display:inline-block">عربي · AR</a></div>
+    <nav><a href="admin-01-dashboard-en.html"><span class="ic">▦</span> Dashboard </a><a href="admin-04-orders-en.html"><span class="ic">🧾</span> Orders <span class="bdg">3</span></a><a href="admin-02-products-en.html"><span class="ic">🧴</span> Products </a><a href="admin-05-customers-en.html"><span class="ic">👥</span> Customers </a><a href="admin-06-discounts-en.html"><span class="ic">🏷</span> Offers & Promo Codes </a><a href="admin-07-subscriptions-en.html"><span class="ic">✦</span> Subscriptions </a><div class="grp">AI Management</div><a href="admin-08-ai-en.html"><span class="ic">🧠</span> AI Data & Classifications </a><a href="admin-09-publish-en.html" class="on"><span class="ic">🚀</span> Publish & Versions <span class="bdg">Draft</span></a><div class="grp">Website</div><a href="admin-10-content-en.html"><span class="ic">🖼</span> Content & Pages </a><a href="admin-11-settings-en.html"><span class="ic">⚙</span> Settings </a></nav>
+    <div class="who"><span class="av">A</span><div><b>Ahmed — System admin</b><span>admin@jady.ae</span></div></div>
+  </aside>
+  <main>
+    <div class="topbar"><h1>🚀 Publish & Versions — AI data</h1></div>
+    <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start">
+      <div>
+        <section class="panel"><h2>Review draft v13 before publishing</h2>
+          <div class="psub">The store currently runs <b>v12</b>. These changes are in the draft only — they affect no customer until you publish them here.</div>
+          <div style="display:grid;gap:10px">
+            <div style="display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;font-size:13px;line-height:1.7"><span style="font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:9px;flex:none;margin-top:2px;background:#EAF6EC;color:#1E7A34">Added</span><div><b>New question in the hair track: “Does your hair react to heat?”</b><span style="color:var(--mut);font-size:12px;display:block">Feeds the heat-damage protection dimension · safe (draft)</span></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;font-size:13px;line-height:1.7"><span style="font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:9px;flex:none;margin-top:2px;background:#FDF3DC;color:#8A6D1F">Changed</span><div><b>“Sensitivity fit” weight in the match %</b><span style="color:var(--mut);font-size:12px;display:block"><span style="color:var(--red);text-decoration:line-through">15%</span> → <span style="color:#1E7A34;font-weight:700">20%</span> · budget weight <span style="color:var(--red);text-decoration:line-through">20%</span> → <span style="color:#1E7A34;font-weight:700">15%</span> (total still 100%)</span></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;font-size:13px;line-height:1.7"><span style="font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:9px;flex:none;margin-top:2px;background:#EAF6EC;color:#1E7A34">Added</span><div><b>Link rule: “Dry — hydration & nourishment” → Rich Night Moisturiser</b><span style="color:var(--mut);font-size:12px;display:block">Max 89%</span></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;font-size:13px;line-height:1.7"><span style="font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:9px;flex:none;margin-top:2px;background:#FDECEA;color:var(--red)">Removed</span><div><b>Option “recurring breakouts” from Q3 — skin track</b><span style="color:var(--mut);font-size:12px;display:block">Removed after the client team’s terminology review (staying away from anything close to therapeutic wording)</span></div></div>
+          </div>
+          <div style="display:flex;gap:11px;align-items:center;margin-top:17px;flex-wrap:wrap">
+            <button id="btnPublish" style="background:var(--gold);color:#231A05;font-size:14.5px;font-weight:700;padding:13px 30px;border-radius:16px">Publish v13 to the store →</button>
+            <button id="btnDiscard" style="color:var(--red);font-weight:700;font-size:13px">Discard the whole draft</button>
+          </div>
+          <div id="pubMsg" style="display:none;background:#EAF6EC;color:#1E7A34;font-weight:700;font-size:13.5px;border-radius:13px;padding:12px 17px;margin-top:14px;line-height:1.7">✓ v13 is published — the store and consultations run on it now, and the publish is logged in the audit trail. You can roll back to v12 anytime from “Version history”.</div>
+        </section>
+        <section class="panel"><h2>Audit log</h2><div class="psub">Who changed what and when — on AI data and publishing.</div>
+          <div style="display:grid">
+            <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.7"><span style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--emsoft);color:var(--em);display:grid;place-items:center;font-weight:700;font-size:12px">A</span><div><b>Ahmed</b> changed the “sensitivity fit” weight 15% → 20% in the draft<span style="display:block;color:var(--mut);font-size:11px">Today · 11:42 AM · from the match-weights screen</span></div></div>
+            <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.7"><span style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--emsoft);color:var(--em);display:grid;place-items:center;font-weight:700;font-size:12px">A</span><div><b>Ahmed</b> added the heat question to the hair track in the draft<span style="display:block;color:var(--mut);font-size:11px">Today · 11:15 AM</span></div></div>
+            <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.7"><span style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--emsoft);color:var(--em);display:grid;place-items:center;font-weight:700;font-size:12px">S</span><div><b>Sara (client team)</b> removed the “recurring breakouts” option from Q3<span style="display:block;color:var(--mut);font-size:11px">Yesterday · 4:03 PM · terminology review</span></div></div>
+            <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.7"><span style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--emsoft);color:var(--em);display:grid;place-items:center;font-weight:700;font-size:12px">A</span><div><b>Ahmed</b> published version v12<span style="display:block;color:var(--mut);font-size:11px">28 November 2026 · 9:20 AM · 6 changes</span></div></div>
+            <div style="display:flex;gap:12px;padding:11px 0;font-size:12.5px;line-height:1.7"><span style="width:32px;height:32px;flex:none;border-radius:50%;background:var(--emsoft);color:var(--em);display:grid;place-items:center;font-weight:700;font-size:12px">S</span><div><b>Sara (client team)</b> delivered the updated Level 1 classification data<span style="display:block;color:var(--mut);font-size:11px">25 November 2026 · core classifications file</span></div></div>
+          </div>
+        </section>
+      </div>
+      <section class="panel"><h2>Version history</h2>
+        <div class="psub">Every published version of the AI data — roll back to any version in one click.</div>
+        <div style="display:flex;gap:13px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:13px;align-items:center"><span style="background:var(--em);color:#fff;font-weight:700;font-size:12px;padding:5px 13px;border-radius:11px;white-space:nowrap">v13</span><div><b>Draft — not published yet</b><span style="font-size:11.5px;color:var(--mut);display:block">4 changes · last edit today</span></div></div>
+        <div style="display:flex;gap:13px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:13px;align-items:center"><span style="background:#DDD3BC;color:#5C5340;font-weight:700;font-size:12px;padding:5px 13px;border-radius:11px;white-space:nowrap">v12</span><div><b>New weights + curly-hair classification</b><span style="font-size:11.5px;color:var(--mut);display:block">Published by Ahmed · 28 November 2026</span></div><span style="margin-left:auto;background:#EAF6EC;color:#1E7A34;font-size:11px;font-weight:700;padding:5px 12px;border-radius:10px;white-space:nowrap">● Currently published</span></div>
+        <div style="display:flex;gap:13px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:13px;align-items:center"><span style="background:#DDD3BC;color:#5C5340;font-weight:700;font-size:12px;padding:5px 13px;border-radius:11px;white-space:nowrap">v11</span><div><b>Vitamins track added</b><span style="font-size:11.5px;color:var(--mut);display:block">Published by Ahmed · 14 November 2026</span></div><button data-rb="v11" style="margin-left:auto;color:var(--golddeep);font-weight:700;font-size:12.5px;white-space:nowrap">Restore version</button></div>
+        <div style="display:flex;gap:13px;padding:13px 0;font-size:13px;align-items:center"><span style="background:#DDD3BC;color:#5C5340;font-weight:700;font-size:12px;padding:5px 13px;border-radius:11px;white-space:nowrap">v10</span><div><b>First release — core Level 1 data</b><span style="font-size:11.5px;color:var(--mut);display:block">Published by Ahmed · 2 November 2026</span></div><button data-rb="v10" style="margin-left:auto;color:var(--golddeep);font-weight:700;font-size:12.5px;white-space:nowrap">Restore version</button></div>
+      </section>
+    </div></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+</script><script>
+document.getElementById('btnPublish').addEventListener('click',function(){this.disabled=true;this.textContent='Publishing…';
+setTimeout(()=>{this.textContent='✓ v13 published';document.getElementById('pubMsg').style.display='block';toast('v13 is now the published version in the store')},900)});
+document.getElementById('btnDiscard').addEventListener('click',function(){if(this.dataset.done)return;this.dataset.done='1';
+this.textContent='Are you sure? Click again to discard the draft permanently';
+this.addEventListener('click',()=>toast('Draft v13 discarded — the store stayed on v12 as it was'))});
+document.querySelectorAll('[data-rb]').forEach(b=>b.addEventListener('click',()=>toast(`Restoring ${b.dataset.rb} creates a new draft with its content — you publish it from this same screen after review`)));
+</script>
+</body>
+</html>

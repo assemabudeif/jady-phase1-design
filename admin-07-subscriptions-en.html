@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JADY — Admin | Subscriptions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--em:#0E3B2E;--em2:#14532D;--emsoft:#E7EFEA;--gold:#C9A24B;--gold2:#E9CE8C;--golddeep:#9A7A2E;--ivory:#FAF6EF;--sand:#F3EAD8;--ink:#14211B;--mut:#7A7268;--line:#EAE1CE;--red:#C0392B;--rad:18px;--sh:0 14px 34px -18px rgba(14,59,46,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--ivory);color:var(--ink)}
+h1,h2,h3{font-family:'Amiri',serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+aside{background:var(--em);color:#C9D4CC;padding:24px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{font-family:'Amiri',serif;font-size:29px;font-weight:700;color:#fff;padding:0 10px 4px}
+.logo i{color:var(--gold);font-style:normal}
+.role{font-size:11.5px;color:#8FA398;padding:0 10px 20px}
+aside nav{display:grid;gap:3px}
+aside nav a{display:flex;gap:11px;align-items:center;font-size:14px;font-weight:600;padding:11px 13px;border-radius:13px;transition:.25s}
+aside nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+aside nav a.on{background:var(--gold);color:#231A05}
+aside nav a .ic{width:21px;text-align:center}
+aside nav a .bdg{margin-left:auto;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:9px}
+aside nav a.on .bdg{background:#231A05;color:var(--gold2)}
+.grp{font-size:10.5px;color:#8FA398;font-weight:700;letter-spacing:.6px;padding:16px 13px 6px}
+.who{margin-top:auto;background:rgba(255,255,255,.07);border-radius:15px;padding:13px 15px;display:flex;gap:11px;align-items:center}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#231A05;display:grid;place-items:center;font-weight:700}
+.who b{color:#fff;font-size:13.5px;display:block}
+.who span{font-size:11px;color:#8FA398}
+main{padding:26px 30px 60px;min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.topbar h1{font-size:26px;color:var(--em)}
+.topbar .cnt{font-size:12.5px;color:var(--mut)}
+.tbtn{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 19px;font-size:13px;font-weight:700;color:var(--em)}
+.tbtn.gold{background:var(--gold);border-color:var(--gold);color:#231A05;margin-left:auto}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:22px;margin-bottom:18px;animation:vin .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.panel h2{font-size:17px;color:var(--em);margin-bottom:5px}
+.panel .psub{font-size:12px;color:var(--mut);margin-bottom:16px;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:9px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px dashed var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.st{font-size:11px;font-weight:700;padding:4px 11px;border-radius:10px;white-space:nowrap}
+.st.ship{background:#EAF2FB;color:#2B5EA7}.st.prep{background:#FDF3DC;color:#8A6D1F}.st.done{background:#EAF6EC;color:#1E7A34}.st.new{background:#F3E8FB;color:#7B3FA0}.st.pick{background:#E7EFEA;color:var(--em)}
+.tgl{position:relative;width:44px;height:24px;flex:none;display:inline-block}
+.tgl input{display:none}
+.tgl i{position:absolute;inset:0;background:#DDD3BC;border-radius:14px;transition:.3s;cursor:pointer}
+.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.3s}
+.tgl input:checked + i{background:var(--em)}
+.tgl input:checked + i::after{transform:translateX(20px)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:var(--em);color:#fff;padding:13px 24px;border-radius:24px;font-size:13.5px;font-weight:600;box-shadow:var(--sh);z-index:99;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.toast.show{transform:translate(-50%,0)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgroup label{display:block;font-size:12.5px;font-weight:600;margin-bottom:7px}
+.fgroup input,.fgroup select,.fgroup textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;font-family:inherit;font-size:13.5px;outline:none;background:#fff}
+.fgroup textarea{resize:vertical;min-height:86px;line-height:1.75}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.12)}
+.full{grid-column:1/-1}
+.hint{font-size:11px;color:var(--mut);margin-top:5px;line-height:1.6}
+.note{background:#FDF3DC;border:1px solid #EBD9A8;border-radius:14px;padding:13px 17px;font-size:12.5px;color:#6B5518;line-height:1.8;margin-bottom:18px}
+.oknote{background:var(--emsoft);border-radius:14px;padding:13px 17px;font-size:12.5px;color:var(--em);line-height:1.8;margin-bottom:18px}
+@media(max-width:1000px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">JADY<i>.</i></div>
+    <div class="role">Admin panel</div><div style="padding:0 10px 14px"><a href="admin-07-subscriptions.html" style="font-size:11px;font-weight:700;color:var(--gold2);background:rgba(255,255,255,.08);padding:6px 12px;border-radius:10px;display:inline-block">عربي · AR</a></div>
+    <nav><a href="admin-01-dashboard-en.html"><span class="ic">▦</span> Dashboard </a><a href="admin-04-orders-en.html"><span class="ic">🧾</span> Orders <span class="bdg">3</span></a><a href="admin-02-products-en.html"><span class="ic">🧴</span> Products </a><a href="admin-05-customers-en.html"><span class="ic">👥</span> Customers </a><a href="admin-06-discounts-en.html"><span class="ic">🏷</span> Offers & Promo Codes </a><a href="admin-07-subscriptions-en.html" class="on"><span class="ic">✦</span> Subscriptions </a><div class="grp">AI Management</div><a href="admin-08-ai-en.html"><span class="ic">🧠</span> AI Data & Classifications </a><a href="admin-09-publish-en.html"><span class="ic">🚀</span> Publish & Versions <span class="bdg">Draft</span></a><div class="grp">Website</div><a href="admin-10-content-en.html"><span class="ic">🖼</span> Content & Pages </a><a href="admin-11-settings-en.html"><span class="ic">⚙</span> Settings </a></nav>
+    <div class="who"><span class="av">A</span><div><b>Ahmed — System admin</b><span>admin@jady.ae</span></div></div>
+  </aside>
+  <main>
+    <div class="topbar"><h1>Subscriptions</h1><span style="font-size:12.5px;color:var(--mut)">Plan names, prices and benefits edit from here — the final name is still the client’s call, and the design is ready for any name</span></div>
+    <div class="note">⚠ Reminder: finalising the plan name and price is a client decision (from the plan’s “on the client” list). The prices shown here are the current design prices and change from the panel anytime.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px">
+      <div class="panel" style="margin:0;padding:19px"><div style="font-size:12.5px;color:var(--mut)">Active subscribers</div><div style="font-size:26px;font-weight:700;color:var(--em);margin:7px 0 2px">342</div><div style="font-size:11.5px;color:#1E7A34;font-weight:700">▲ 28 this month</div></div>
+      <div class="panel" style="margin:0;padding:19px"><div style="font-size:12.5px;color:var(--mut)">Monthly subscription revenue</div><div style="font-size:26px;font-weight:700;color:var(--em);margin:7px 0 2px">31,480 AED</div><div style="font-size:11.5px;color:#1E7A34;font-weight:700">▲ 9% vs last month</div></div>
+      <div class="panel" style="margin:0;padding:19px"><div style="font-size:12.5px;color:var(--mut)">Churn rate</div><div style="font-size:26px;font-weight:700;color:var(--em);margin:7px 0 2px">2.1%</div><div style="font-size:11.5px;color:#1E7A34;font-weight:700">Below the 3% target</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px"><article class="panel" style="margin:0;">
+        <span style="font-size:11px;font-weight:700;background:var(--sand);color:var(--golddeep);padding:5px 12px;border-radius:10px;display:inline-block;margin-bottom:11px">Light start</span>
+        <h3 style="font-size:20px;">JD Plus</h3>
+        <div style="display:flex;gap:8px;align-items:center;margin:13px 0"><input type="number" value="49" data-price style="width:92px;border:1.5px solid var(--line);border-radius:11px;padding:8px 11px;font-family:inherit;font-size:17px;font-weight:700;color:var(--em);outline:none;text-align:center;"><span style="font-size:12px;color:var(--mut)">AED / month · yearly = monthly × 10</span></div>
+        <ul style="list-style:none;display:grid;gap:9px;font-size:12.5px;margin-bottom:16px"><li style="display:flex;gap:8px;line-height:1.6">✓ 1 free smart consultation monthly</li><li style="display:flex;gap:8px;line-height:1.6">✓ Free delivery over 100 AED</li><li style="display:flex;gap:8px;line-height:1.6">✓ 5% off your classification products</li></ul>
+        <div style="font-size:12px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px">118 active subscribers</div>
+        <button class="saveBtn" style="margin-top:12px;width:100%;background:var(--em);color:#fff;font-weight:700;font-size:13px;padding:11px;border-radius:14px">Save plan price</button>
+      </article><article class="panel" style="margin:0;background:linear-gradient(165deg,var(--em),var(--em2));color:#fff;border-color:var(--em)">
+        <span style="font-size:11px;font-weight:700;background:var(--gold);color:#231A05;padding:5px 12px;border-radius:10px;display:inline-block;margin-bottom:11px">Most chosen ✦</span>
+        <h3 style="font-size:20px;color:#fff">JD Premium</h3>
+        <div style="display:flex;gap:8px;align-items:center;margin:13px 0"><input type="number" value="99" data-price style="width:92px;border:1.5px solid var(--line);border-radius:11px;padding:8px 11px;font-family:inherit;font-size:17px;font-weight:700;color:#fff;outline:none;text-align:center;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)"><span style="font-size:12px;color:#D9E4DC">AED / month · yearly = monthly × 10</span></div>
+        <ul style="list-style:none;display:grid;gap:9px;font-size:12.5px;margin-bottom:16px"><li style="display:flex;gap:8px;line-height:1.6">✓ 2 free smart consultations monthly</li><li style="display:flex;gap:8px;line-height:1.6">✓ Always-free delivery</li><li style="display:flex;gap:8px;line-height:1.6">✓ 10% off your classification products</li><li style="display:flex;gap:8px;line-height:1.6">✓ Priority consultations + monthly routine box</li></ul>
+        <div style="font-size:12px;color:#D9E4DC;border-top:1px dashed var(--line);padding-top:12px">171 active subscribers</div>
+        <button class="saveBtn" style="margin-top:12px;width:100%;background:var(--gold);color:#231A05;font-weight:700;font-size:13px;padding:11px;border-radius:14px">Save plan price</button>
+      </article><article class="panel" style="margin:0;">
+        <span style="font-size:11px;font-weight:700;background:var(--sand);color:var(--golddeep);padding:5px 12px;border-radius:10px;display:inline-block;margin-bottom:11px">Everything</span>
+        <h3 style="font-size:20px;">JD Pro</h3>
+        <div style="display:flex;gap:8px;align-items:center;margin:13px 0"><input type="number" value="149" data-price style="width:92px;border:1.5px solid var(--line);border-radius:11px;padding:8px 11px;font-family:inherit;font-size:17px;font-weight:700;color:var(--em);outline:none;text-align:center;"><span style="font-size:12px;color:var(--mut)">AED / month · yearly = monthly × 10</span></div>
+        <ul style="list-style:none;display:grid;gap:9px;font-size:12.5px;margin-bottom:16px"><li style="display:flex;gap:8px;line-height:1.6">✓ Unlimited smart consultations</li><li style="display:flex;gap:8px;line-height:1.6">✓ Free express delivery</li><li style="display:flex;gap:8px;line-height:1.6">✓ 15% off your classification products</li><li style="display:flex;gap:8px;line-height:1.6">✓ Luxury samples with every order</li></ul>
+        <div style="font-size:12px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px">53 active subscribers</div>
+        <button class="saveBtn" style="margin-top:12px;width:100%;background:var(--em);color:#fff;font-weight:700;font-size:13px;padding:11px;border-radius:14px">Save plan price</button>
+      </article></div>
+    <section class="panel" style="margin:0"><h2>Latest subscriptions</h2>
+      <table><thead><tr><th>Customer</th><th>Plan</th><th>Started</th><th>Next renewal</th><th>Status</th></tr></thead><tbody>
+        <tr><td><b>Mariam Khaled</b> · Abu Dhabi</td><td>JD Premium</td><td>1 December 2026</td><td>1 January 2027</td><td><span class="st done">Active</span></td></tr>
+        <tr><td><b>Hind Omar</b> · Dubai</td><td>JD Premium</td><td>18 November 2026</td><td>18 December 2026</td><td><span class="st done">Active</span></td></tr>
+        <tr><td><b>Latifa Rashid</b> · Ajman</td><td>JD Plus</td><td>2 December 2026</td><td>2 January 2027</td><td><span class="st done">Active</span></td></tr>
+        <tr><td><b>Shama Ali</b> · Dubai</td><td>JD Pro</td><td>9 November 2026</td><td>—</td><td><span class="st new" style="background:#FDECEA;color:var(--red)">Cancelled — ends 9 December</span></td></tr>
+        <tr><td><b>Amna Youssef</b> · Sharjah</td><td>JD Plus</td><td>25 October 2026</td><td>25 December 2026</td><td><span class="st prep">Paused</span></td></tr>
+      </tbody></table></section></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+</script><script>
+document.querySelectorAll('.saveBtn').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('article'),name=card.querySelector('h3').textContent,price=card.querySelector('[data-price]').value;
+toast(`Saved ${name} price: ${price} AED — shown on the store subscription page (yearly becomes ${price*10} AED)`)}));
+</script>
+</body>
+</html>
