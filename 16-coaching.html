@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JADY — رسائلي التحفيزية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--em:#0E3B2E;--em2:#14532D;--emsoft:#E7EFEA;--gold:#C9A24B;--gold2:#E9CE8C;--golddeep:#9A7A2E;--ivory:#FAF6EF;--sand:#F3EAD8;--ink:#14211B;--mut:#7A7268;--line:#EAE1CE;--red:#C0392B;--rad:22px;--sh:0 20px 44px -20px rgba(14,59,46,.3)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--ivory);color:var(--ink)}
+h1,h2,h3{font-family:'Amiri',serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.topbar{background:var(--em);color:#F0E7CE;font-size:12.5px;text-align:center;padding:8px 12px}
+header{background:rgba(250,246,239,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)}
+.hwrap{max-width:1320px;margin:auto;display:flex;align-items:center;gap:26px;padding:14px 28px}
+.logo{font-family:'Amiri',serif;font-size:30px;font-weight:700;color:var(--em)}
+.logo i{color:var(--gold);font-style:normal}
+nav.main{display:flex;gap:26px;margin-inline-start:12px}
+nav.main a{font-size:15px;font-weight:500}
+.langbtn{background:#fff;border:1.5px solid var(--em);color:var(--em);font-weight:700;font-size:13px;padding:9px 16px;border-radius:22px;margin-inline-start:auto}
+.wrap{max-width:1200px;margin:auto;padding:30px 28px 70px;display:grid;grid-template-columns:290px 1fr;gap:26px;align-items:start}
+.side{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:24px;position:sticky;top:100px}
+.who{display:flex;gap:13px;align-items:center;padding-bottom:18px;border-bottom:1px dashed var(--line);margin-bottom:14px}
+.who .av{width:54px;height:54px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700}
+.who b{font-size:16px;display:block}
+.who span{font-size:12.5px;color:var(--mut)}
+.side a{display:flex;gap:11px;align-items:center;padding:12px 14px;border-radius:14px;font-size:14.5px;font-weight:600;color:#3D4A43;transition:.25s}
+.side a:hover{background:var(--sand)}
+.side a.on{background:var(--em);color:#fff}
+.side a .bdg{margin-inline-start:auto;background:var(--gold);color:#231A05;font-size:11px;font-weight:700;padding:3px 9px;border-radius:10px}
+.side a.logout{color:var(--red)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:26px;margin-bottom:20px;animation:vin .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.panel h2{font-size:21px;color:var(--em);margin-bottom:6px}
+.panel .sub{font-size:13.5px;color:var(--mut);margin-bottom:18px;line-height:1.8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#231A05;font-size:14px;font-weight:700;padding:13px 28px;border-radius:23px;transition:.3s}
+.btn:hover{background:var(--em);color:#fff}
+.btn.em{background:var(--em);color:#fff}
+.btn.em:hover{background:var(--gold);color:#231A05}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:start;color:var(--mut);font-weight:600;font-size:12.5px;padding:9px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px dashed var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.toast{position:fixed;bottom:26px;inset-inline-start:50%;transform:translate(50%,80px);background:var(--em);color:#fff;padding:13px 24px;border-radius:24px;font-size:13.5px;font-weight:600;box-shadow:var(--sh);z-index:99;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+[dir=ltr] .toast{transform:translate(-50%,80px)}
+.toast.show{transform:translate(50%,0)}
+[dir=ltr] .toast.show{transform:translate(-50%,0)}
+footer{background:var(--em);color:#C9D4CC}
+.fwrap{max-width:1320px;margin:auto;padding:44px 28px 26px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+footer h4{color:#fff;font-family:'Amiri',serif;font-size:19px;margin-bottom:12px}
+footer a{display:block;font-size:14px;padding:4px 0}
+.copy{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:16px;font-size:12.5px;color:#8FA398}
+@media(max-width:920px){.wrap{grid-template-columns:1fr}.side{position:static}nav.main{display:none}.fwrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">✦ توصيل فاخر داخل كل الإمارات · أول 3 استشارات مجانًا · دفع آمن ✦</div>
+<header><div class="hwrap">
+  <a class="logo" href="index.html">JADY<i>.</i></a>
+  <nav class="main"><a href="index.html">الرئيسية</a><a href="02-catalog.html">المتجر</a><a href="05-questionnaire.html">الاستبيان</a><a href="09-consultations.html">الاستشارات</a><a href="10-subscription.html">الاشتراك</a></nav>
+  <button class="langbtn" onclick="location.href='16-coaching-en.html'">EN</button>
+</div></header>
+<div class="wrap">
+  <aside class="side">
+    <div class="who"><span class="av">س</span><div><b>سارة محمد</b><span>sara@mail.com · دبي</span></div></div>
+    <a href="11-profile.html" class="">حسابي وتصنيفي</a><a href="11-profile.html" class="">طلباتي<span class=bdg>2 نشط</span></a><a href="09-consultations.html" class="">استشاراتي<span class=bdg>3 مجانية</span></a><a href="10-subscription.html" class="">اشتراكي</a><a href="06-result.html" class="">ترشيحاتي</a><a href="15-loyalty.html" class="">نقاطي وولائي<span class=bdg>340</span></a><a href="16-coaching.html" class="on">رسائلي التحفيزية<span class=bdg>2 جديدة</span></a><a href="12-favorites.html" class="">المفضلة</a>
+    <a href="index.html" class="logout">تسجيل الخروج</a>
+  </aside>
+  <div>
+    <section class="panel" style="background:linear-gradient(130deg,var(--em),var(--em2));border:none;color:#fff">
+      <span style="font-size:12px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:13px;display:inline-block">💌 رسائل JADY التحفيزية</span>
+      <h2 style="color:#fff;font-size:26px;margin:14px 0 8px">رسائل مبنية على تصنيفك — توصلك في وقتها</h2>
+      <p style="font-size:13.5px;color:#D9E4DC;line-height:1.9;max-width:640px">بناءً على تصنيفك «بشرة مختلطة حساسة — ترطيب عميق»، JADY بيبعتلك رسائل تشجيع ونصائح روتين خفيفة بنمط مسار البشرة (3 رسائل أسبوعيًا). الرسالة بتوصلك بإشعار، وبتتفتح هنا في أي وقت. تشجيع وروتين — من غير أي كلام علاجي.</p>
+    </section>
+    <div style="max-width:430px;margin:0 auto 20px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px 17px;display:flex;gap:13px;box-shadow:var(--sh);animation:vin .5s cubic-bezier(.2,.8,.3,1)">
+      <span style="width:42px;height:42px;flex:none;border-radius:12px;background:var(--em);color:#fff;display:grid;place-items:center;font-family:'Amiri',serif;font-weight:700;font-size:17px">J</span>
+      <div style="font-size:12.5px;line-height:1.75"><b style="display:block;font-size:13px">JADY · الآن</b>وصلتك رسالة تحفيزية جديدة: «روتينك بيكسب مع الاستمرارية» — افتحيها من رسائلك 💌</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+      <h2 style="font-family:'Amiri',serif;font-size:21px;color:var(--em)">رسائلك</h2>
+      <span style="font-size:12px;color:var(--mut)" id="unreadLbl">2 غير مقروءة</span>
+      <button id="btnRead" style="margin-inline-start:auto;color:var(--golddeep);font-weight:700;font-size:13px">تعليم الكل كمقروء</button>
+    </div>
+    <article style="border:1.5px solid var(--gold);background:#FFFCF3;border-radius:19px;padding:20px 22px;margin-bottom:14px" data-msg>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:9px"><span style="font-size:19px">🌤</span><b style="font-size:15.5px;color:var(--em)">روتينك بيكسب مع الاستمرارية</b><span style="background:var(--gold);color:#231A05;font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:9px">جديدة</span><span style="margin-inline-start:auto;font-size:11.5px;color:var(--mut)">النهاردة · 9:00 صباحًا</span></div>
+      <p style="font-size:13.5px;line-height:1.95;color:#3D4A43">أسبوعين من الالتزام بروتين الصباح والمساء بيبان أثرهم على ترطيب بشرتك — كمّلي، وخلّي قياسك هو إحساسك ببشرتك مش الميزان اليومي للتغيّر.</p>
+      <div style="font-size:11.5px;color:var(--golddeep);font-weight:700;margin-top:10px">بشرة · رسالة تشجيع روتين</div>
+    </article><article style="border:1.5px solid var(--gold);background:#FFFCF3;border-radius:19px;padding:20px 22px;margin-bottom:14px" data-msg>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:9px"><span style="font-size:19px">💧</span><b style="font-size:15.5px;color:var(--em)">الجو بيجفف — زوّدي طبقة الترطيب</b><span style="background:var(--gold);color:#231A05;font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:9px">جديدة</span><span style="margin-inline-start:auto;font-size:11.5px;color:var(--mut)">أمس · 8:30 مساءً</span></div>
+      <p style="font-size:13.5px;line-height:1.95;color:#3D4A43">مع تغيّر الجو الأسبوع ده، طبقة مرطب إضافية بالليل هتحافظ على نعومة بشرتك المختلطة من غير ما تزود الدهنية. خطوة صغيرة، فرق كبير.</p>
+      <div style="font-size:11.5px;color:var(--golddeep);font-weight:700;margin-top:10px">بشرة · نصيحة موسمية</div>
+    </article><article style="border:1.5px solid var(--line);background:#fff;border-radius:19px;padding:20px 22px;margin-bottom:14px" data-msg>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:9px"><span style="font-size:19px">✦</span><b style="font-size:15.5px;color:var(--em)">تصنيفك بيقول: بشرتك بتحب البساطة</b><span style="margin-inline-start:auto;font-size:11.5px;color:var(--mut)">الاثنين · 10:15 صباحًا</span></div>
+      <p style="font-size:13.5px;line-height:1.95;color:#3D4A43">المنتجات الكتير في نفس الوقت بتتعب البشرة الحساسة — روتين قصير وثابت أنفع ليكي من عشرة منتجات متغيرة. منتجاتك الحالية متناسقة مع بعضها.</p>
+      <div style="font-size:11.5px;color:var(--golddeep);font-weight:700;margin-top:10px">بشرة · رسالة تصنيف</div>
+    </article><article style="border:1.5px solid var(--line);background:#fff;border-radius:19px;padding:20px 22px;margin-bottom:14px" data-msg>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:9px"><span style="font-size:19px">🌙</span><b style="font-size:15.5px;color:var(--em)">نومك جزء من روتينك</b><span style="margin-inline-start:auto;font-size:11.5px;color:var(--mut)">السبت · 9:45 مساءً</span></div>
+      <p style="font-size:13.5px;line-height:1.95;color:#3D4A43">ليلة نوم هادية بتنعكس على بشرتك تاني يوم أكتر من أي منتج — جرّبي تبعدي عن الشاشات قبل النوم بساعة الأسبوع ده ولاحظي الفرق.</p>
+      <div style="font-size:11.5px;color:var(--golddeep);font-weight:700;margin-top:10px">نمط حياة · تشجيع</div>
+    </article>
+    <section class="panel"><h2>إعدادات الرسائل</h2>
+      <div style="display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px"><div style="flex:1"><b>استلام إشعارات الرسائل الجديدة</b><span style="font-size:12px;color:var(--mut);line-height:1.7;display:block">إشعار خفيف أول ما توصلك رسالة — من غير إزعاج</span></div><label style="position:relative;width:46px;height:26px;flex:none"><input type="checkbox" checked id="notifTgl" style="display:none"><i style="position:absolute;inset:0;background:var(--em);border-radius:14px;cursor:pointer"></i></label></div>
+      <div style="display:flex;gap:12px;align-items:center;padding:11px 0;font-size:14px"><div style="flex:1"><b>نمط مسارك الحالي</b><span style="font-size:12px;color:var(--mut);line-height:1.7;display:block">مسار البشرة: 3 رسائل أسبوعيًا (تشجيع روتين + نصيحة موسمية + رسالة تصنيف) — بيتظبط تلقائيًا لو تصنيفك اتغير</span></div></div>
+    </section></div>
+</div>
+<footer><div class="fwrap">
+  <div><h4>JADY.</h4><p style="font-size:13.5px;line-height:1.9">منصة استشارية للعناية بالبشرة والشعر والفيتامينات — تصنيف دقيق وترشيحات حيادية.</p></div>
+  <div><h4>روابط سريعة</h4><a href="02-catalog.html">المتجر</a><a href="09-consultations.html">الاستشارات الذكية</a><a href="15-loyalty.html">نقاطي وولائي</a><a href="16-coaching.html">رسائلي التحفيزية</a></div>
+  <div><h4>المساعدة</h4><a href="14-help.html">الأسئلة والسياسات</a><a href="14-help.html">support@jady.ae</a></div>
+</div><div class="copy">© 2026 JADY — Rakan Pharma · UAE</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+</script><script>
+document.getElementById('btnRead').addEventListener('click',()=>{document.querySelectorAll('[data-msg]').forEach(m=>{m.style.borderColor='var(--line)';m.style.background='#fff';const b=m.querySelector('span[style*="background:var(--gold)"]');if(b)b.remove()});
+document.getElementById('unreadLbl').textContent='كله مقروء ✓';toast('اتعلمت كل الرسائل كمقروءة')});
+document.getElementById('notifTgl').addEventListener('change',e=>toast(e.target.checked?'إشعارات الرسائل مفعّلة':'إشعارات الرسائل متوقفة — الرسائل هتفضل توصلك هنا'));
+</script>
+</body>
+</html>
