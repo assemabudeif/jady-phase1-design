@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>JADY Admin — النشر والإصدارات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0E3B2E;--em2:#14532D;--emsoft:#E7EFEA;--gold:#C9A24B;--gold2:#E9CE8C;--golddeep:#9A7A2E;--ivory:#FAF6EF;--sand:#F3EAD8;--ink:#14211B;--mut:#7A7268;--line:#EAE1CE;--red:#C0392B;--sh:0 14px 34px -18px rgba(14,59,46,.3)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:#E9E2D2;color:var(--ink)}
+h1,h2,h3{font-family:'Amiri',serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.phone{max-width:430px;margin:0 auto;background:var(--ivory);min-height:100vh;position:relative;box-shadow:0 0 60px rgba(14,59,46,.25);padding-bottom:86px;overflow-x:hidden}
+.top{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:blur(12px);display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.logo{font-family:'Amiri',serif;font-size:24px;font-weight:700;color:var(--em)}
+.logo i{color:var(--gold);font-style:normal}
+.top .sp{flex:1}
+.tgl{font-size:11.5px;font-weight:700;color:var(--em);background:#fff;border:1px solid var(--line);padding:7px 13px;border-radius:13px}
+.cartb{position:relative;width:40px;height:40px;border-radius:13px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:17px}
+.cartb b{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--gold);color:#231A05;font-size:10px;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:60;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px -18px rgba(14,59,46,.35)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--mut);padding:5px 0;border-radius:13px}
+.tabs a .ic{font-size:19px;line-height:1}
+.tabs a.on{color:var(--em)}
+.tabs a.on .ic{background:var(--emsoft);border-radius:11px;padding:4px 13px}
+.tabs a.mid .ic{background:var(--gold);color:#231A05;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:20px;margin-top:-20px;box-shadow:0 10px 22px -8px rgba(201,162,75,.8);border:3px solid var(--ivory)}
+main{padding:16px 16px 8px;animation:vin .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes vin{from{opacity:0;transform:translateY(12px)}}
+.hero{border-radius:22px;overflow:hidden;position:relative;background:var(--em);color:#fff;margin-bottom:16px}
+.hero .ph{height:210px}
+.hero .ph img{opacity:.92}
+.hero .tx{padding:18px;background:linear-gradient(180deg,var(--em),var(--em2))}
+.hero h1{font-size:24px;line-height:1.45;margin-bottom:7px}
+.hero p{font-size:12.5px;color:#D9E4DC;line-height:1.8;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#231A05;font-size:13.5px;font-weight:700;padding:13px 22px;border-radius:17px;transition:.25s;width:auto}
+.btn.full{width:100%}
+.btn.em{background:var(--em);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--em)}
+.btn:active{transform:scale(.97)}
+.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:17px;margin-bottom:14px}
+.card h2{font-size:17px;color:var(--em);margin-bottom:5px}
+.card .sub{font-size:11.5px;color:var(--mut);line-height:1.7;margin-bottom:12px}
+.secT{display:flex;align-items:baseline;margin:20px 2px 12px}
+.secT h2{font-size:18px;color:var(--em)}
+.secT a{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--golddeep)}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cat{border-radius:17px;overflow:hidden;position:relative;height:118px;color:#fff}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,35,27,.78))}
+.cat b{position:absolute;bottom:9px;inset-inline-start:11px;z-index:1;font-size:12.5px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;position:relative}
+.prod .im{height:128px}
+.prod .bd{padding:11px 12px 13px}
+.prod .br{font-size:10px;color:var(--golddeep);font-weight:700}
+.prod h3{font-family:'IBM Plex Sans Arabic';font-size:12.5px;font-weight:700;line-height:1.55;min-height:38px;margin:2px 0 5px}
+.prod .pr{font-size:14px;font-weight:700;color:var(--em)}
+.prod .pr s{font-size:11px;color:var(--mut);font-weight:400}
+.match{position:absolute;top:9px;inset-inline-start:9px;background:rgba(14,59,46,.93);color:var(--gold2);font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:9px;z-index:2}
+.addb{width:100%;margin-top:9px;background:var(--em);color:#fff;font-size:12px;font-weight:700;padding:9px;border-radius:12px}
+.chiprow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chiprow::-webkit-scrollbar{display:none}
+.chip{flex:none;background:#fff;border:1px solid var(--line);padding:9px 15px;border-radius:14px;font-size:12px;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--em);color:#fff;border-color:var(--em)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none;background:#fff}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.err{display:none;font-size:11px;color:var(--red);margin-top:5px;font-weight:600}
+.toast{position:fixed;bottom:100px;left:50%;transform:translate(-50%,80px);background:var(--em);color:#fff;padding:12px 22px;border-radius:22px;font-size:13px;font-weight:600;z-index:99;transition:transform .5s cubic-bezier(.2,1.4,.4,1);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.st{font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:9px;white-space:nowrap}
+.st.ship{background:#EAF2FB;color:#2B5EA7}.st.prep{background:#FDF3DC;color:#8A6D1F}.st.done{background:#EAF6EC;color:#1E7A34}.st.new{background:#F3E8FB;color:#7B3FA0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px}
+.kpi .lb{font-size:11px;color:var(--mut)}
+.kpi .vl{font-size:21px;font-weight:700;color:var(--em);margin:5px 0 2px}
+.kpi .dl{font-size:10.5px;font-weight:700}
+.up{color:#1E7A34}.down{color:var(--red)}
+.mrow{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px;font-size:13px}
+.mrow img{width:46px;height:46px;border-radius:12px;object-fit:cover}
+.mrow .g{flex:1;min-width:0}
+.mrow b{display:block;font-size:13px}
+.mrow span{font-size:11px;color:var(--mut);line-height:1.6;display:block}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:15px;padding:4px;gap:4px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1;white-space:nowrap;padding:9px 12px;border-radius:12px;font-size:12px;font-weight:700;color:var(--mut)}
+.seg button.on{background:var(--em);color:#fff}
+.note{background:#FDF3DC;border:1px solid #EBD9A8;border-radius:14px;padding:12px 15px;font-size:12px;color:#6B5518;line-height:1.8;margin-bottom:14px}
+.oknote{background:var(--emsoft);border-radius:14px;padding:12px 15px;font-size:12px;color:var(--em);line-height:1.8;margin-bottom:14px}
+.prog{height:8px;background:#EAE1CE;border-radius:5px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--gold));border-radius:5px;transition:width .8s cubic-bezier(.2,.8,.3,1)}
+.opt{display:flex;gap:11px;align-items:center;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px;font-size:14px;font-weight:600;margin-bottom:10px;transition:.2s}
+.opt.sel{border-color:var(--gold);background:#FFFBEE;box-shadow:0 8px 20px -12px rgba(201,162,75,.6)}
+.stepdots{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.stepdots i{width:8px;height:8px;border-radius:50%;background:#DDD3BC;transition:.3s}
+.stepdots i.on{background:var(--gold);width:24px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header class="top"><a class="logo" href="m-admin-01-dashboard.html">JADY<i>.</i></a><span style="font-size:11px;color:var(--mut);font-weight:700">لوحة الإدارة</span><span class="sp"></span>
+  <a class="tgl" href="m-01-home.html">المتجر ↗</a></header>
+  <main>
+    <h1 style="font-size:21px;color:var(--em);margin:4px 2px 4px">🚀 النشر والإصدارات</h1>
+    <p style="font-size:11.5px;color:var(--mut);margin:0 2px 14px">المتجر شغال بـ v12 — المسودة v13 مش هتأثر على حد إلا بعد النشر من هنا</p>
+    <div class="card"><h2 style="font-size:15px">مراجعة المسودة v13</h2>
+      <p style="font-size:12.5px;line-height:2.05">
+      <span style="color:#1E7A34;font-weight:700">+ إضافة:</span> سؤال الحرارة في مسار الشعر<br>
+      <span style="color:#8A6D1F;font-weight:700">~ تعديل:</span> وزن الحساسية 15% ← 20% (المجموع 100%)<br>
+      <span style="color:#1E7A34;font-weight:700">+ إضافة:</span> قاعدة ربط: جافة ← كريم ليلي (89%)<br>
+      <span style="color:var(--red);font-weight:700">− حذف:</span> اختيار «حبوب متكررة» — مراجعة مصطلحات</p>
+      <button class="btn full" id="btnPub" style="margin-top:8px">نشر v13 في المتجر ←</button>
+      <p id="pubOk" style="display:none;color:#1E7A34;font-weight:700;font-size:12.5px;margin-top:11px;text-align:center">✓ اتنشر v13 — واتسجل في سجل التدقيق</p></div>
+    <div class="card"><h2 style="font-size:15px">سجل الإصدارات</h2>
+      <p style="font-size:12.5px;line-height:2.05"><b>v13</b> — مسودة (4 تعديلات)<br><b>v12</b> — <span style="color:#1E7A34;font-weight:700">المنشور حاليًا ●</span> · 28 نوفمبر<br><b>v11</b> — إضافة مسار الفيتامينات · <a href="#" onclick="toast('الاسترجاع بيعمل مسودة بنفس المحتوى — بتنشر بعد المراجعة');return false" style="color:var(--golddeep);font-weight:700">استرجاع</a><br><b>v10</b> — أول إصدار Level 1 · <a href="#" onclick="toast('الاسترجاع بيعمل مسودة بنفس المحتوى — بتنشر بعد المراجعة');return false" style="color:var(--golddeep);font-weight:700">استرجاع</a></p></div>
+    <div class="card"><h2 style="font-size:15px">سجل التدقيق</h2>
+      <p style="font-size:12.5px;line-height:2.05">أحمد عدّل وزن الحساسية — النهاردة 11:42<br>أحمد ضاف سؤال الحرارة — النهاردة 11:15<br>سارة (فريق العميل) حذفت «حبوب متكررة» — إمبارح<br>أحمد نشر v12 — 28 نوفمبر</p></div></main>
+  <nav class="tabs"><a href="m-admin-01-dashboard.html" class=""><span class="ic">▦</span>الرئيسية</a><a href="m-admin-04-orders.html" class=""><span class="ic">🧾</span>الطلبات</a><a href="m-admin-02-products.html" class=""><span class="ic">🧴</span>المنتجات</a><a href="m-admin-08-ai.html" class="on mid"><span class="ic">🧠</span>الـ AI</a><a href="m-admin-12-more.html" class=""><span class="ic">☰</span>المزيد</a></nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+</script>
+<script>
+document.getElementById('btnPub').addEventListener('click',function(){this.disabled=true;this.textContent='بيتنشر…';setTimeout(()=>{this.textContent='✓ اتنشر v13';document.getElementById('pubOk').style.display='block';toast('v13 بقى المنشور في المتجر')},900)});
+</script>
+</body>
+</html>
