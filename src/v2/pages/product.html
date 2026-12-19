@@ -1,8 +1,8 @@
 {{> head}}
 {{> three}}
 </head>
-<body>
-{{> header}}
+<body class="mz">
+{{> mzheader}}
 <main id="main" class="wrap">
   <nav aria-label="{{crumbL}}" style="padding-top:28px;font-size:14px" class="mut"><a href="{{@home}}">{{crumb1}}</a> / <a href="{{@catalog}}">{{nav1}}</a> / <span aria-current="page">{{p2}}</span></nav>
   <div class="pd">
@@ -69,7 +69,7 @@
     </div>
   </section>
 </main>
-{{> footer}}
+{{> mzfooter}}
 <script>
 (function(){
   var L={ar:{p:function(n){return n+' د.إ'},b:function(n){return 'أو 4 دفعات بقيمة '+(n/4).toFixed(2)+' د.إ مع تابي أو تمارا'}},en:{p:function(n){return 'AED '+n},b:function(n){return 'or 4 payments of AED '+(n/4).toFixed(2)+' with tabby or tamara'}}}[document.documentElement.lang];

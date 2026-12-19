@@ -1,9 +1,10 @@
 {{> head}}
+{{> three}}
 </head>
-<body>
-{{> header}}
+<body class="mz">
+{{> mzheader}}
 <main id="main" class="wrap pg">
-<header class="ph"><span class="lab">⟦المتجر|The shop⟧</span><h1>⟦كل المنتجات|All products⟧</h1><p class="mut">⟦ابحثي بالاسم أو العلامة أو المكوّن، بالعربية أو الإنجليزية. البحث يتحمّل الأخطاء الإملائية والهمزات.|Search by name, brand or ingredient, in Arabic or English. Search tolerates typos and spelling variants.⟧</p>
+<header class="ph mzph"><div data-3d="ambient" class="scene phs" aria-hidden="true"></div><span class="lab">⟦المتجر|The shop⟧</span><h1>⟦كل المنتجات|All products⟧</h1><p class="mut">⟦ابحثي بالاسم أو العلامة أو المكوّن، بالعربية أو الإنجليزية. البحث يتحمّل الأخطاء الإملائية والهمزات.|Search by name, brand or ingredient, in Arabic or English. Search tolerates typos and spelling variants.⟧</p>
 <form class="searchbar" role="search" id="sf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><label class="sr" for="q">{{search}}</label><input id="q" type="search" placeholder="⟦مثال: سيروم، هيالورونيك، واقي شمس|e.g. serum, hyaluronic, sunscreen⟧"><button type="button" class="ic" aria-label="⟦بحث صوتي|Voice search⟧" data-toast="⟦البحث الصوتي يعمل بعد ربط مزوّد الذكاء الاصطناعي المعتمد|Voice search works once the approved AI provider is connected⟧"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form></header>
 <div class="pnote card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:18px 22px"><p style="font:400 20px var(--disp)">⟦أجري الاستشارة لتظهر نسبة توافق كل منتج مع بشرتكِ.|Take the consultation to see how well each product matches your skin.⟧</p><a class="btn p sm" href="{{@auth}}?from=quiz">⟦ابدئي الاستشارة|Begin the consultation⟧</a></div>
 <div class="layout">
@@ -21,7 +22,7 @@
 <p class="sample" style="margin-top:20px">⟦الأسماء والأسعار توضيحية حتى استلام الكتالوج.|Names and prices are samples until the catalogue arrives.⟧</p>
 </section></div>
 </main>
-{{> footer}}
+{{> mzfooter}}
 <script>
 (function(){
 var norm=function(s){return (s||'').toLowerCase().replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'').trim()};
