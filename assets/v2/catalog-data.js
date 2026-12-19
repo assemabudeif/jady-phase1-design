@@ -28,7 +28,7 @@ function card(p,href,o){o=o||{};var av=p.av||'ok';
  return '<a class="pc rise rv" href="'+href+'?id='+p.id+'" data-t="'+p.t.join(' ')+'" data-price="'+p.pr+'" data-av="'+av+'" data-cat="'+(p.cat==='body'?'skin':p.cat)+'" data-id="'+p.id+'">'+
  '<div class="im"><div class="fr"></div>'+(o.match?ring(o.match):'<span class="av '+av+'">'+(av==='ok'?(ar()?'متاح':'In stock'):(ar()?'كمية محدودة':'Limited'))+'</span>')+
  '<div class="btw">'+img(p,'','t1')+img(p,'b','t2')+'</div></div>'+
- '<span class="b">'+p.b+'</span><h3>'+p.n+'</h3><span class="pr">'+p.sz+' · '+aed(p.pr)+'</span></a>'}
+ '<span class="b">'+p.b+'</span><h3><bdi>'+p.n+'</bdi></h3><span class="pr">'+p.sz+' · '+aed(p.pr)+'</span></a>'}
 function byId(id){for(var i=0;i<P.length;i++)if(P[i].id==id)return P[i];return null}
 /* card tilt: the product rises out of its frame and follows the pointer */
 document.addEventListener('mousemove',function(e){if(window.JADY&&JADY.reduce())return;var c=e.target.closest&&e.target.closest('.pc.rise');

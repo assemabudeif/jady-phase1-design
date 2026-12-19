@@ -28,7 +28,7 @@
 <div class="drawer" id="drawer" role="dialog" aria-label="Menu"><button class="ic" data-menu="drawer" aria-label="Close" style="align-self:flex-end"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><a href="01-home-en.html">Home</a><a href="02-catalog-en.html">Skincare</a><a href="02-catalog-en.html">Haircare</a><a href="02-catalog-en.html">Vitamins & wellness</a><a href="04-auth-en.html?from=quiz">The Consultation</a><a href="09-consultations-en.html">My consultations</a><a href="15-loyalty-en.html">Points</a><a href="10-subscription-en.html">Membership</a><a href="14-help-en.html">Help</a></div>
 
 <main id="main" class="wrap">
-  <nav aria-label="Breadcrumb" style="padding-top:28px;font-size:14px" class="mut"><a href="01-home-en.html">Home</a> / <a href="02-catalog-en.html">Skincare</a> / <span aria-current="page" id="pc">Deep hydration serum</span></nav>
+  <nav aria-label="Breadcrumb" style="padding-top:28px;font-size:14px" class="mut"><a href="01-home-en.html">Home</a> / <a href="02-catalog-en.html">Skincare</a> / <span aria-current="page" id="pc">Minéral 89 Booster</span></nav>
   <div class="pd">
     <div class="gal">
       <div class="main">
@@ -50,7 +50,7 @@
 
     <div class="info">
       <span class="lab" id="pb">[BRAND] · Serum</span>
-      <h1 id="pn">Deep hydration serum</h1>
+      <h1 id="pn">Minéral 89 Booster</h1>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">Fragrance-free</span><span class="chip">Dry & sensitive skin</span><span class="chip">Step: targeted care</span><span class="chip">Gel texture</span></div>
       <div class="matchbox">
         <div class="ring" data-n="94"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="tr" cx="36" cy="36" r="32"/><circle class="pr" cx="36" cy="36" r="32"/></svg><b>94<small>%</small></b></div>
@@ -105,7 +105,7 @@
   var C=JADY_CAT,id=+(new URLSearchParams(location.search).get('id'))||5,p=C.byId(id)||C.byId(5),ar=document.documentElement.lang==='ar';
   document.getElementById('v3').dataset.id=p.id;document.getElementById('v3fb').src='assets/v2/img/p'+p.id+'b.webp';
   document.getElementById('th1').src='assets/v2/img/p'+p.id+'s.webp';document.getElementById('th2').src='assets/v2/img/p'+p.id+'.webp';
-  document.getElementById('pn').textContent=p.n;document.getElementById('pc').textContent=p.n;
+  document.getElementById('pn').innerHTML='<bdi></bdi>';document.getElementById('pn').firstChild.textContent=p.n;document.getElementById('pc').textContent=p.n;
   document.getElementById('pb').textContent=p.b+' · '+p.sz;document.title='JADY — '+p.n;
   var sz=document.getElementById('sizes');sz.innerHTML='<button aria-pressed="true" data-price="'+p.pr+'">'+p.sz+'</button><button aria-pressed="false" data-price="'+Math.round(p.pr*.45)+'">'+(ar?'حجم السفر':'Travel size')+'</button>';
   document.getElementById('price').textContent=C.aed(p.pr);document.getElementById('bnpl').textContent=ar?'أو 4 دفعات بقيمة '+(p.pr/4).toFixed(2)+' د.إ مع تابي أو تمارا':'or 4 payments of AED '+(p.pr/4).toFixed(2)+' with tabby or tamara';
