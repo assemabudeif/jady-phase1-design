@@ -1,0 +1,66 @@
+{{> head}}
+</head>
+<body class="admin">
+<a class="sr" href="#main">{{skip}}</a>
+<div class="adm">
+  <nav aria-label="{{navA}}">
+    <span class="wm" style="align-items:flex-start;padding:6px 12px 18px"><b style="margin:0;font-size:22px">JADY</b></span>
+    <a href="{{self}}" aria-current="page">{{a1}}</a><a href="{{@admin-products}}">{{a2}}</a><a href="{{@admin-orders}}">{{a3}}</a><a href="{{@admin-customers}}">{{a4}}</a><a href="{{@admin-ai}}">{{a5}}</a><a href="{{@admin-products}}">{{a6}}</a><a href="{{@admin-publish}}">{{a7}}</a><a href="{{@admin-settings}}">{{a8}}</a><a href="{{@admin-settings}}">{{a9}}</a>
+  </nav>
+  <main id="main">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div><h1 style="font-size:36px">{{h1}}</h1><p class="sample">{{sampleA}}</p></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="av ok">{{mfa}}</span><span class="tag" style="border-color:var(--ln)">{{role}}</span><a class="lang" href="{{other}}" lang="{{otherLang}}" style="display:inline-grid;place-items:center;border:1px solid var(--ln)">{{otherLabel}}</a></div>
+    </div>
+    <div class="card" style="padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+      <div role="group" aria-label="{{period}}" data-group id="presets" style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="chip" aria-pressed="false" data-f=".04">{{pr1}}</button><button class="chip" aria-pressed="false" data-f=".25">{{pr2}}</button><button class="chip" aria-pressed="true" data-f="1">{{pr3}}</button><button class="chip" aria-pressed="false" data-f="11">{{pr4}}</button><button class="chip" aria-pressed="false" data-f=".24">{{pr5}}</button><button class="chip" aria-pressed="false" data-f=".95">{{pr6}}</button><button class="chip" aria-pressed="false" data-f="1">{{pr7}}</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label for="emf" style="font-size:13px">{{emirate}}</label><select id="emf" class="fld" style="min-height:40px;width:auto;font-size:13px"><option>{{all}}</option><option>{{e1}}</option><option>{{e2}}</option><option>{{e3}}</option></select><button class="btn p sm" data-toast="{{exportT}}">{{export}}</button></div>
+    </div>
+    <div class="g g4">
+      <div class="card kpi"><span class="mut" style="font-size:13px">{{k1}}</span><b data-base="184200">184,200</b><span style="font-size:12px;color:var(--ok-fg)">{{k1d}}</span></div>
+      <div class="card kpi"><span class="mut" style="font-size:13px">{{k2}}</span><b data-base="1260">1,260</b><span style="font-size:12px;color:var(--ok-fg)">{{k2d}}</span></div>
+      <div class="card kpi"><span class="mut" style="font-size:13px">{{k3}}</span><b>38%</b><span style="font-size:12px;color:var(--bad-fg)">{{k3d}}</span></div>
+      <div class="card kpi"><span class="mut" style="font-size:13px">{{k4}}</span><b data-base="2150">2,150</b><span class="mut" style="font-size:12px">{{k4d}}</span></div>
+    </div>
+    <div class="g g2">
+      <section class="card" style="display:flex;flex-direction:column;gap:14px;padding:20px"><h2 style="font-size:24px">{{byEm}}</h2>
+        <div style="display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:10px 12px;align-items:center;font-size:14px">
+          <span>{{e1}}</span><div class="bar"><i data-w="100%"></i></div><span data-base="81048" style="text-align:end">81,048</span>
+          <span>{{e2}}</span><div class="bar"><i data-w="50%"></i></div><span data-base="40524" style="text-align:end">40,524</span>
+          <span>{{e3}}</span><div class="bar"><i data-w="43%"></i></div><span data-base="34998" style="text-align:end">34,998</span>
+          <span>{{e4}}</span><div class="bar"><i data-w="20%"></i></div><span data-base="16578" style="text-align:end">16,578</span>
+          <span>{{e5}}</span><div class="bar"><i data-w="14%"></i></div><span data-base="11052" style="text-align:end">11,052</span>
+        </div></section>
+      <section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2 style="font-size:24px">{{alerts}}</h2><span class="mut" style="font-size:12px">{{channels}}</span></div>
+        <div style="display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--ln);padding-top:12px"><span class="dot" style="background:#B23A1E"></span><div><p style="font-size:14px">{{al1}}</p><p class="mut" style="font-size:12px">{{al1s}}</p></div><button class="btn sm" data-ack>{{ack}}</button></div>
+        <div style="display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--ln);padding-top:12px"><span class="dot" style="background:#B98E52"></span><div><p style="font-size:14px">{{al2}}</p><p class="mut" style="font-size:12px">{{al2s}}</p></div><button class="btn sm" data-ack>{{ack}}</button></div>
+        <div style="display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--ln);padding-top:12px"><span class="dot" style="background:#B98E52"></span><div><p style="font-size:14px">{{al3}}</p><p class="mut" style="font-size:12px">{{al3s}}</p></div><button class="btn sm" data-ack>{{ack}}</button></div>
+      </section>
+    </div>
+    <section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px"><h2 style="font-size:24px">{{top}}</h2>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th scope="col" style="width:36%">{{c1}}</th><th scope="col" style="width:16%">{{c2}}</th><th scope="col" style="width:18%">{{c3}}</th><th scope="col" style="width:15%">{{c4}}</th><th scope="col" style="width:15%">{{c5}}</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight:400">{{p2}}</th><td>412</td><td>{{e1}}</td><td>86</td><td><span class="av ok">{{ok}}</span></td></tr>
+          <tr><th scope="row" style="font-weight:400">{{p3}}</th><td>355</td><td>{{e2}}</td><td>14</td><td><span class="av lim">{{low}}</span></td></tr>
+          <tr><th scope="row" style="font-weight:400">{{p1}}</th><td>298</td><td>{{e1}}</td><td>120</td><td><span class="av ok">{{ok}}</span></td></tr>
+          <tr><th scope="row" style="font-weight:400">{{p4}}</th><td>241</td><td>{{e3}}</td><td>0</td><td><span class="av bad">{{out}}</span></td></tr>
+        </tbody></table></div></section>
+    <section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px"><h2 style="font-size:24px">{{appr}}</h2>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:12px"><div><p style="font-size:14px">{{ap1}}</p><p class="mut" style="font-size:12px">{{ap1s}}</p></div><div style="display:flex;gap:8px"><a class="btn sm" href="{{@admin-publish}}">{{diff}}</a><a class="btn p sm" href="{{@admin-publish}}">{{approve}}</a></div></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:12px"><div><p style="font-size:14px">{{ap2}}</p><p class="mut" style="font-size:12px">{{ap2s}}</p></div><div style="display:flex;gap:8px"><a class="btn sm" href="{{@admin-products}}">{{diff}}</a><a class="btn p sm" href="{{@admin-products}}">{{approve}}</a></div></div>
+      <p class="mut" style="font-size:12px">{{apprNote}}</p>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  document.getElementById('presets').addEventListener('jady:pick',function(e){var f=+e.detail.getAttribute('data-f');document.querySelectorAll('[data-base]').forEach(function(el){el.textContent=Math.round(+el.getAttribute('data-base')*f).toLocaleString('en-US')})});
+  document.querySelectorAll('[data-ack]').forEach(function(b){b.addEventListener('click',function(){b.textContent='{{acked}}';b.disabled=true})});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+"title":{"ar":"JADY — الاستشارة الذكية","en":"JADY — AI consultation"},
+"desc":{"ar":"ثمانية أسئلة على الأكثر لاقتراح روتين يناسبكِ.","en":"Eight questions at most to suggest a routine that suits you."},
+"sofar":{"ar":"إجاباتكِ حتى الآن","en":"Your answers so far"},
+"privacy":{"ar":"إجاباتكِ ليست سجلًا طبيًا، ولا تُشارَك مع أي طرف.","en":"Your answers are not a medical record and are never shared."},
+"exit":{"ar":"احفظي واخرجي","en":"Save & exit"},
+"ff":{"ar":"خالٍ من العطور فقط","en":"Fragrance-free only"},
+"consent":{"ar":"أوافق على تحليل الصورة لاستخراج إشارات البشرة، وأعلم أنها تُحذف فور التحليل ولا تُحفظ.","en":"I agree to have the photo analysed for skin signals, and understand it is deleted right after analysis and never stored."},
+"upload":{"ar":"ارفعي صورة أو التقطيها","en":"Upload or take a photo"},
+"photoNote":{"ar":"اختياري تمامًا. يمكنكِ المتابعة دون صورة.","en":"Entirely optional. You can continue without a photo."},
+"photoDone":{"ar":"استُخرجت الإشارات وحُذفت الصورة.","en":"Signals extracted and the photo deleted."},
+"vitNote":{"ar":"أسئلة مسار الفيتامينات والعافية تُضبط من لوحة الأدمن. يعرض هذا النموذج أسئلة مسار البشرة.","en":"Vitamins & wellness questions are set from the admin. This prototype shows the skin path."},
+"backB":{"ar":"رجوع","en":"Back"},"next":{"ar":"متابعة","en":"Continue"},"finish":{"ar":"اكشفي روتيني","en":"Reveal my routine"},
+"doneH":{"ar":"روتينكِ جاهز.","en":"Your routine is ready."},
+"doneP":{"ar":"صنّفنا بشرتكِ واخترنا لكلِّ خطوة منتجًا أساسيًا وبدائل، مع نسبة مطابقة وسبب واضح.","en":"We profiled your skin and chose a main product and alternatives for each step, each with a match percent and a clear reason."},
+"reveal":{"ar":"اعرضي النتيجة","en":"See the result"},
+"credits":{"ar":"استُخدمت 1 من 3 استشارات مجانية.","en":"1 of 3 free consultations used."}
+}
