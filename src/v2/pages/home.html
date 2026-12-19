@@ -1,0 +1,91 @@
+{{> head}}
+{{> three}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+  <section class="hero">
+    <div data-3d="hero" class="scene" style="position:absolute;inset:0">
+      <svg class="arch-fallback" viewBox="0 0 600 700" aria-hidden="true"><path d="M300 30 C330 220 560 300 560 560 L560 700 L40 700 L40 560 C40 300 270 220 300 30Z" fill="none" stroke="#C9B48A" stroke-width="2"/><path d="M300 90 C326 250 520 320 520 560 L520 700 L80 700 L80 560 C80 320 274 250 300 90Z" fill="none" stroke="#C9B48A" stroke-width="1" opacity=".6"/></svg>
+    </div>
+    <div class="shade"></div>
+    <div class="wrap" style="width:100%">
+      <div class="tx">
+        <span class="ai rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>{{aiBadge}}</span>
+        <h1 class="rv">{{heroH}}</h1>
+        <p class="rv">{{heroP}}</p>
+        <div class="cta rv"><a class="btn cr" href="{{@auth}}?from=quiz">{{begin}}</a><a class="btn lt" href="{{@catalog}}">{{shop}}</a></div>
+        <div class="lights rv" role="group" aria-label="{{light}}"><button data-light-set="morning" aria-pressed="false">{{lm}}</button><button data-light-set="maghrib" aria-pressed="false">{{lg}}</button><button data-light-set="night" aria-pressed="false">{{ln}}</button><span style="opacity:.75">{{lightNote}}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap g g2">
+      <a class="path dark rv" href="{{@auth}}?from=quiz"><span class="lab">{{p1k}}</span><h2>{{p1h}}</h2><p style="opacity:.9;max-width:440px">{{p1p}}</p><span class="go">{{p1c}} {{fwd}}</span></a>
+      <a class="path card rv" href="{{@catalog}}"><span class="lab">{{p2k}}</span><h2>{{p2h}}</h2><p class="mut" style="max-width:440px">{{p2p}}</p><span class="go">{{p2c}} {{fwd}}</span></a>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--sf);border-block:1px solid var(--ln)">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
+      <div style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center"><span class="lab">{{s1k}}</span><h2 class="sh">{{s1h}}</h2></div>
+      <div class="g g3">
+        <div class="step rv"><span class="n">{{n1}}</span><h3>{{st1h}}</h3><p class="mut">{{st1p}}</p></div>
+        <div class="step rv"><span class="n">{{n2}}</span><h3>{{st2h}}</h3><p class="mut">{{st2p}}</p></div>
+        <div class="step rv"><span class="n">{{n3}}</span><h3>{{st3h}}</h3><p class="mut">{{st3p}}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band">
+    <div class="wrap g g2" style="align-items:center;gap:48px">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <span class="lab">{{nk}}</span>
+        <blockquote class="rv" style="margin:0;font:400 clamp(32px,3.6vw,50px)/1.25 var(--disp)">{{nq}}</blockquote>
+        <p style="opacity:.85">{{np}}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="rk rv"><svg width="40" height="64" viewBox="0 0 40 64" aria-hidden="true"><rect x="10" y="2" width="20" height="10" rx="2" fill="#1F2A2E"/><rect x="4" y="12" width="32" height="50" rx="6" fill="#DDE3E2"/><rect x="9" y="30" width="22" height="14" fill="#EADDC2" opacity=".7"/></svg><div style="display:flex;flex-direction:column"><small style="color:#D8C08F">{{brand}}</small><span class="n">{{p2}}</span><small>{{r1}}</small></div><span class="m">94<small>%</small></span></div>
+        <div class="rk rv"><svg width="40" height="64" viewBox="0 0 40 64" aria-hidden="true"><rect x="10" y="2" width="20" height="10" rx="2" fill="#C9B48A"/><rect x="4" y="12" width="32" height="50" rx="6" fill="#F3EEE6"/><rect x="9" y="30" width="22" height="14" fill="#EADDC2" opacity=".7"/></svg><div style="display:flex;flex-direction:column"><small style="color:#D8C08F">{{brand}}</small><span class="n">{{p3}}</span><small>{{r2}}</small></div><span class="m">87<small>%</small></span></div>
+        <div class="rk rv"><svg width="40" height="64" viewBox="0 0 40 64" aria-hidden="true"><rect x="10" y="2" width="20" height="10" rx="2" fill="#B98E52"/><rect x="4" y="12" width="32" height="50" rx="6" fill="#F0E6D2"/><rect x="9" y="30" width="22" height="14" fill="#EADDC2" opacity=".7"/></svg><div style="display:flex;flex-direction:column"><small style="color:#D8C08F">{{brand}}</small><span class="n">{{p4}}</span><small>{{r3}}</small></div><span class="m">81<small>%</small></span></div>
+        <span class="sample" style="color:inherit;opacity:.75">{{sample}}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><h2 class="sh">{{trH}}</h2><p class="mut">{{trP}}</p></div>
+      <div class="g g4 keep2">
+        <a class="track rv" href="{{@auth}}?from=quiz" style="background:#4E5934">{{> archmark}}<span class="lab">{{tr1k}}</span><h3>{{tr1}}</h3></a>
+        <a class="track rv" href="{{@catalog}}" style="background:#5F6B40">{{> archmark}}<span class="lab">{{tr2k}}</span><h3>{{tr2}}</h3></a>
+        <a class="track rv" href="{{@auth}}?from=quiz" style="background:#6B5A3A">{{> archmark}}<span class="lab">{{tr1k}}</span><h3>{{tr3}}</h3></a>
+        <a class="track rv" href="{{@catalog}}" style="background:#343B22">{{> archmark}}<span class="lab">{{tr4k}}</span><h3>{{tr4}}</h3></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--sf);border-block:1px solid var(--ln)">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+      <h2 class="sh" style="text-align:center">{{prH}}</h2>
+      <div class="g g4 keep2">
+        <a class="pc rv" href="{{@product}}"><div class="im"><span class="av ok">{{ok}}</span><svg class="bt" width="96" height="170" viewBox="0 0 60 106" aria-hidden="true"><rect x="20" y="2" width="20" height="16" rx="2" fill="#E7E2D8"/><rect x="8" y="18" width="44" height="86" rx="9" fill="#F5F1EA"/><rect x="14" y="48" width="32" height="26" fill="#FBF8F1" opacity=".75"/></svg></div><span class="b">{{brand}}</span><h3>{{p1}}</h3><span class="pr">{{pr89}}</span></a>
+        <a class="pc rv" href="{{@product}}"><div class="im"><span class="av ok">{{ok}}</span><svg class="bt" width="96" height="170" viewBox="0 0 60 106" aria-hidden="true"><rect x="20" y="2" width="20" height="16" rx="2" fill="#1F2A2E"/><rect x="8" y="18" width="44" height="86" rx="9" fill="#DDE3E2"/><rect x="14" y="48" width="32" height="26" fill="#FBF8F1" opacity=".75"/></svg></div><span class="b">{{brand}}</span><h3>{{p2}}</h3><span class="pr">{{pr145}}</span></a>
+        <a class="pc rv" href="{{@product}}"><div class="im"><span class="av lim">{{lim}}</span><svg class="bt" width="96" height="170" viewBox="0 0 60 106" aria-hidden="true"><rect x="20" y="2" width="20" height="16" rx="2" fill="#C9B48A"/><rect x="8" y="18" width="44" height="86" rx="9" fill="#F3EEE6"/><rect x="14" y="48" width="32" height="26" fill="#FBF8F1" opacity=".75"/></svg></div><span class="b">{{brand}}</span><h3>{{p3}}</h3><span class="pr">{{pr79}}</span></a>
+        <a class="pc rv" href="{{@product}}"><div class="im"><span class="av no">{{no}}</span><svg class="bt" width="96" height="170" viewBox="0 0 60 106" aria-hidden="true"><rect x="20" y="2" width="20" height="16" rx="2" fill="#4E5934"/><rect x="8" y="18" width="44" height="86" rx="9" fill="#EDEBE6"/><rect x="14" y="48" width="32" height="26" fill="#FBF8F1" opacity=".75"/></svg></div><span class="b">{{brand}}</span><h3>{{p5}}</h3><span class="pr">{{pr98}}</span></a>
+      </div>
+      <p class="sample" style="text-align:center">{{prNote}}</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap g g2">
+      <div class="card rv" style="display:flex;flex-direction:column;gap:10px"><span class="lab">{{lk}}</span><h3 style="font-size:32px">{{lh}}</h3><p class="mut">{{lp}}</p><a href="{{@loyalty}}" style="margin-top:8px;font-size:14px">{{more}} {{fwd}}</a></div>
+      <div class="card rv" style="display:flex;flex-direction:column;gap:10px"><span class="lab">{{ck}}</span><h3 style="font-size:32px">{{chh}}</h3><p class="mut">{{cp}}</p><a href="{{@coaching}}" style="margin-top:8px;font-size:14px">{{more}} {{fwd}}</a></div>
+    </div>
+  </section>
+</main>
+{{> footer}}
+</body>
+</html>

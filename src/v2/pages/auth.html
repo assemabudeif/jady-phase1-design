@@ -1,0 +1,71 @@
+{{> head}}
+{{> three}}
+</head>
+<body>
+<main id="main" class="split">
+  <aside class="art">
+    <div data-3d="ambient" class="scene" style="position:absolute;inset:0;z-index:0"><svg class="arch-fallback" viewBox="0 0 600 700" aria-hidden="true" style="inset-inline-end:10%"><path d="M300 30 C330 220 560 300 560 560 L560 700 L40 700 L40 560 C40 300 270 220 300 30Z" fill="none" stroke="#C9B48A" stroke-width="2"/></svg></div>
+    <a href="{{@home}}" class="wm" style="align-items:flex-start;color:var(--chl)"><b style="margin:0">JADY</b></a>
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:420px">
+      <span class="lab" style="color:#D8C08F">{{whyK}}</span>
+      <p style="font:400 26px/1.4 var(--disp)">{{whyP}}</p>
+      <p style="font-size:13px;opacity:.8">{{privacy}}</p>
+    </div>
+  </aside>
+  <div class="q">
+    <div class="prog"><a href="{{@home}}" style="font-size:14px;min-height:44px;display:inline-flex;align-items:center">{{back}} {{home}}</a><i aria-hidden="true"></i><a class="lang" href="{{other}}" lang="{{otherLang}}">{{otherLabel}}</a></div>
+
+    <form class="qbox" id="s-phone" novalidate>
+      <span class="lab">{{gateK}}</span>
+      <h1 id="gateH">{{gateH}}</h1>
+      <p class="mut" id="gateP">{{gateP}}</p>
+      <label for="ph" style="font-size:14px">{{phone}}</label>
+      <div style="display:flex;gap:8px;direction:ltr"><span class="fld" style="width:auto;display:inline-flex;align-items:center">+971</span><input id="ph" class="fld" inputmode="tel" autocomplete="tel-national" placeholder="50 123 4567" aria-describedby="phErr" required></div>
+      <p id="phErr" role="alert" style="color:var(--bad-fg);font-size:14px" hidden>{{phErr}}</p>
+      <p class="mut" style="font-size:13px">{{terms}}</p>
+      <button class="btn p wide" type="submit">{{send}}</button>
+      <p class="note">{{devNote}}</p>
+    </form>
+
+    <form class="qbox" id="s-otp" hidden novalidate>
+      <span class="lab">{{otpK}}</span>
+      <h1>{{otpH}}</h1>
+      <p class="mut">{{otpP}} <span dir="ltr" id="masked">+971 •• ••• ••••</span></p>
+      <div class="otp" role="group" aria-label="{{otpH}}">
+        <input inputmode="numeric" maxlength="1" aria-label="1" autocomplete="one-time-code"><input inputmode="numeric" maxlength="1" aria-label="2"><input inputmode="numeric" maxlength="1" aria-label="3"><input inputmode="numeric" maxlength="1" aria-label="4"><input inputmode="numeric" maxlength="1" aria-label="5"><input inputmode="numeric" maxlength="1" aria-label="6">
+      </div>
+      <p id="otpErr" role="alert" style="color:var(--bad-fg);font-size:14px" hidden>{{otpErr}}</p>
+      <p class="mut" style="font-size:13px" aria-live="polite"><span id="cd">{{resendIn}} 0:60</span><button type="button" id="resend" hidden style="text-decoration:underline;min-height:44px">{{resend}}</button></p>
+      <button class="btn p wide" type="submit">{{verify}}</button>
+      <button class="btn wide" type="button" id="change">{{changeNum}}</button>
+      <p class="note">{{otpNote}}</p>
+    </form>
+
+    <div class="qbox" id="s-ok" hidden>
+      <svg width="96" height="96" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="50" fill="none" stroke="var(--ch)" stroke-width="1.2"/><path d="M36 56l13 13 25-27" fill="none" stroke="var(--ch)" stroke-width="2"/></svg>
+      <h1>{{okH}}</h1><p class="mut">{{okP}}</p>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var from=new URLSearchParams(location.search).get('from')||'quiz';
+  var ar=document.documentElement.lang==='ar';
+  var dest={quiz:'{{@questionnaire}}',checkout:'{{@checkout}}',agent:'{{@agent}}',subscription:'{{@subscription}}'}[from]||'{{@questionnaire}}';
+  if(from==='checkout'){document.getElementById('gateH').textContent='{{gateHco}}';document.getElementById('gateP').textContent='{{gatePco}}'}
+  var $=function(id){return document.getElementById(id)},show=function(id){['s-phone','s-otp','s-ok'].forEach(function(x){$(x).hidden=x!==id});var f=$(id).querySelector('input,button');f&&f.focus()};
+  var t=0,timer;function countdown(){t=60;$('resend').hidden=true;$('cd').hidden=false;clearInterval(timer);timer=setInterval(function(){t--;$('cd').textContent='{{resendIn}} 0:'+String(t).padStart(2,'0');if(t<=0){clearInterval(timer);$('cd').hidden=true;$('resend').hidden=false}},1000)}
+  $('s-phone').addEventListener('submit',function(e){e.preventDefault();var v=$('ph').value.replace(/\D/g,'');if(!/^5\d{8}$/.test(v)){$('phErr').hidden=false;$('ph').setAttribute('aria-invalid','true');return}
+    $('phErr').hidden=true;$('ph').removeAttribute('aria-invalid');$('masked').textContent='+971 '+v.slice(0,2)+' ••• '+v.slice(-4);show('s-otp');countdown()});
+  var boxes=[].slice.call(document.querySelectorAll('.otp input'));
+  boxes.forEach(function(b,i){b.addEventListener('input',function(){b.value=b.value.replace(/\D/g,'').slice(-1);if(b.value&&boxes[i+1])boxes[i+1].focus()});
+    b.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!b.value&&boxes[i-1])boxes[i-1].focus()});
+    b.addEventListener('paste',function(e){var d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(d.length===6){e.preventDefault();boxes.forEach(function(x,j){x.value=d[j]});boxes[5].focus()}})});
+  $('s-otp').addEventListener('submit',function(e){e.preventDefault();var code=boxes.map(function(b){return b.value}).join('');if(code.length<6){$('otpErr').hidden=false;return}
+    $('otpErr').hidden=true;clearInterval(timer);show('s-ok');setTimeout(function(){location.href=dest},1200)});
+  $('resend').addEventListener('click',function(){countdown();JADY.toast('{{resent}}')});
+  $('change').addEventListener('click',function(){clearInterval(timer);show('s-phone')});
+})();
+</script>
+</body>
+</html>

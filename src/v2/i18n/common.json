@@ -1,0 +1,218 @@
+{
+"skip": {
+"ar": "انتقلي إلى المحتوى",
+"en": "Skip to content"
+},
+"navL": {
+"ar": "القائمة الرئيسية",
+"en": "Main menu"
+},
+"nav1": {
+"ar": "العناية بالبشرة",
+"en": "Skincare"
+},
+"nav2": {
+"ar": "العناية بالشعر",
+"en": "Haircare"
+},
+"nav3": {
+"ar": "الفيتامينات والعافية",
+"en": "Vitamins & wellness"
+},
+"nav4": {
+"ar": "الاستشارة الذكية",
+"en": "AI consultation"
+},
+"menu": {
+"ar": "القائمة",
+"en": "Menu"
+},
+"close": {
+"ar": "إغلاق",
+"en": "Close"
+},
+"search": {
+"ar": "بحث",
+"en": "Search"
+},
+"account": {
+"ar": "حسابي",
+"en": "My account"
+},
+"bag": {
+"ar": "الحقيبة",
+"en": "Bag"
+},
+"otherLang": {
+"ar": "en",
+"en": "ar"
+},
+"otherLabel": {
+"ar": "EN",
+"en": "ع"
+},
+"fTag": {
+"ar": "دار عناية بالجمال · الإمارات",
+"en": "A house of beauty care · UAE"
+},
+"f1": {
+"ar": "الدار",
+"en": "The house"
+},
+"f1a": {
+"ar": "من نحن",
+"en": "About"
+},
+"f1b": {
+"ar": "وعد الحياد",
+"en": "Unbiased promise"
+},
+"f1c": {
+"ar": "الخصوصية",
+"en": "Privacy"
+},
+"f2": {
+"ar": "المساعدة",
+"en": "Help"
+},
+"f2a": {
+"ar": "التوصيل",
+"en": "Delivery"
+},
+"f2b": {
+"ar": "الإرجاع والاستبدال",
+"en": "Returns & exchange"
+},
+"f2c": {
+"ar": "تواصلي عبر واتساب",
+"en": "WhatsApp us"
+},
+"f3": {
+"ar": "طرق الدفع",
+"en": "Payment"
+},
+"cod": {
+"ar": "الدفع عند الاستلام حسب المنطقة",
+"en": "Cash on delivery by area"
+},
+"light": {
+"ar": "الضوء",
+"en": "Light"
+},
+"lm": {
+"ar": "الصباح",
+"en": "Morning"
+},
+"lg": {
+"ar": "المغرب",
+"en": "Maghrib"
+},
+"ln": {
+"ar": "الليل",
+"en": "Night"
+},
+"fNote": {
+"ar": "منتجات تجميل وعناية فقط. اقتراحاتنا لا تغني عن استشارة طبية.",
+"en": "Beauty and care products only. Our suggestions do not replace medical advice."
+},
+"sampleAll": {
+"ar": "الأسماء والأسعار والأرقام بيانات توضيحية",
+"en": "Names, prices and figures are sample data"
+},
+"sample": {
+"ar": "بيانات توضيحية",
+"en": "Sample data"
+},
+"brand": {
+"ar": "[العلامة]",
+"en": "[BRAND]"
+},
+"aiBadge": {
+"ar": "مدعوم بالذكاء الاصطناعي",
+"en": "Powered by AI"
+},
+"aed": {
+"ar": "د.إ",
+"en": "AED"
+},
+"ok": {
+"ar": "متاح",
+"en": "In stock"
+},
+"lim": {
+"ar": "كمية محدودة",
+"en": "Limited"
+},
+"no": {
+"ar": "غير متاح حاليًا",
+"en": "Unavailable"
+},
+"add": {
+"ar": "أضيفي",
+"en": "Add"
+},
+"addBag": {
+"ar": "أضيفي إلى الحقيبة",
+"en": "Add to bag"
+},
+"added": {
+"ar": "أُضيف إلى حقيبتكِ",
+"en": "Added to your bag"
+},
+"p1": {
+"ar": "منظّف لطيف للبشرة الحساسة",
+"en": "Gentle cleanser, sensitive skin"
+},
+"p2": {
+"ar": "سيروم الترطيب العميق",
+"en": "Deep hydration serum"
+},
+"p3": {
+"ar": "كريم حاجز البشرة",
+"en": "Barrier cream"
+},
+"p4": {
+"ar": "واقي شمس سائل SPF50",
+"en": "Fluid sunscreen SPF50"
+},
+"p5": {
+"ar": "شامبو فروة الرأس المتوازن",
+"en": "Balancing scalp shampoo"
+},
+"p6": {
+"ar": "رذاذ المياه المعدنية",
+"en": "Mineral water mist"
+},
+"pr89": {
+"ar": "89 د.إ",
+"en": "AED 89"
+},
+"pr145": {
+"ar": "145 د.إ",
+"en": "AED 145"
+},
+"pr79": {
+"ar": "79 د.إ",
+"en": "AED 79"
+},
+"pr135": {
+"ar": "135 د.إ",
+"en": "AED 135"
+},
+"pr98": {
+"ar": "98 د.إ",
+"en": "AED 98"
+},
+"pr59": {
+"ar": "59 د.إ",
+"en": "AED 59"
+},
+"fwd": {
+"ar": "←",
+"en": "→"
+},
+"back": {
+"ar": "→",
+"en": "←"
+}
+}
