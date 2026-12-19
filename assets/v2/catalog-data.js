@@ -24,15 +24,26 @@ var ar=function(){return document.documentElement.lang==='ar'};
 var aed=function(n){return ar()?n+' د.إ':'AED '+n};
 var img=function(p,v,cls){return '<img class="bt '+(cls||'')+'" src="assets/v2/img/p'+p.id+(v||'')+'.webp" alt="'+(v?'':p.b+' '+p.n)+'" loading="lazy" draggable="false">'};
 var ring=function(n){return '<div class="ring s" data-n="'+n+'"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="tr" cx="36" cy="36" r="32"/><circle class="pr" cx="36" cy="36" r="32"/></svg><b>'+n+'<small>%</small></b></div>'};
-function card(p,href,o){o=o||{};var av=p.av||'ok';
- return '<a class="pc rise rv" href="'+href+'?id='+p.id+'" data-t="'+p.t.join(' ')+'" data-price="'+p.pr+'" data-av="'+av+'" data-cat="'+(p.cat==='body'?'skin':p.cat)+'" data-id="'+p.id+'">'+
- '<div class="im"><div class="fr"></div>'+(o.match?ring(o.match):'<span class="av '+av+'">'+(av==='ok'?(ar()?'متاح':'In stock'):(ar()?'كمية محدودة':'Limited'))+'</span>')+
- '<div class="btw">'+img(p,'','t1')+img(p,'b','t2')+'</div></div>'+
- '<span class="b">'+p.b+'</span><h3><bdi>'+p.n+'</bdi></h3><span class="pr">'+p.sz+' · '+aed(p.pr)+'</span></a>'}
+var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+var CATN={skin:['العناية بالبشرة','Skincare'],hair:['العناية بالشعر','Haircare'],body:['الجسم','Body']};
+/* product card (layout after the client's reference): render rises above a soft card,
+   match chip + wishlist on top, status pill, meta line, italic name, price */
+function card(p,href,o){o=o||{};var av=p.av||'ok',L=ar()?0:1,u=href+'?id='+p.id;
+ var st=av==='ok'?(ar()?'متاح':'In stock'):av==='lim'?(ar()?'كمية محدودة':'Limited'):(ar()?'غير متاح':'Unavailable');
+ return '<div class="pk rv" data-t="'+p.t.join(' ')+'" data-price="'+p.pr+'" data-av="'+av+'" data-cat="'+(p.cat==='body'?'skin':p.cat)+'" data-id="'+p.id+'">'+
+ '<div class="pk-c">'+(o.match?'<span class="pk-m"><i aria-hidden="true">◆</i> '+o.match+'%</span>':'')+
+ '<button class="pk-h" type="button" data-toggle aria-pressed="false" aria-label="'+(ar()?'المفضلة':'Wishlist')+'">'+HEART+'</button>'+
+ '<a class="pk-i" href="'+u+'" tabindex="-1" aria-hidden="true">'+img(p,'','t1')+img(p,'b','t2')+'</a>'+
+ '<span class="pk-s '+av+'">'+st+'</span>'+
+ '<p class="pk-meta"><span dir="ltr">'+p.b+'</span><i>/</i><span dir="ltr">'+p.sz+'</span><i>/</i><span>'+CATN[p.cat][L]+'</span></p>'+
+ '<h3><a href="'+u+'" dir="auto">'+p.n+'</a></h3>'+
+ '<p class="pk-p">'+aed(p.pr)+(p.was?' <s>'+aed(p.was)+'</s> <b>'+Math.round((1-p.pr/p.was)*100)+'%</b>':'')+'</p>'+
+ '<button class="pk-a" type="button" data-toast="'+(ar()?'أُضيف إلى الحقيبة':'Added to your bag')+'">'+(ar()?'أضيفي إلى الحقيبة':'Add to bag')+'</button>'+
+ '</div></div>'}
 function byId(id){for(var i=0;i<P.length;i++)if(P[i].id==id)return P[i];return null}
 /* card tilt: the product rises out of its frame and follows the pointer */
-document.addEventListener('mousemove',function(e){if(window.JADY&&JADY.reduce())return;var c=e.target.closest&&e.target.closest('.pc.rise');
- document.querySelectorAll('.pc.rise .im').forEach(function(im){if(!c||!c.contains(im)){im.style.setProperty('--rx','0deg');im.style.setProperty('--ry','0deg')}});
- if(c){var im=c.querySelector('.im'),b=im.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;im.style.setProperty('--ry',x*16+'deg');im.style.setProperty('--rx',-y*12+'deg')}},{passive:true});
+document.addEventListener('mousemove',function(e){if(window.JADY&&JADY.reduce())return;var c=e.target.closest&&e.target.closest('.pk');
+ document.querySelectorAll('.pk .pk-c').forEach(function(im){if(!c||!c.contains(im)){im.style.setProperty('--rx','0deg');im.style.setProperty('--ry','0deg')}});
+ if(c){var im=c.querySelector('.pk-c'),b=im.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;im.style.setProperty('--ry',x*8+'deg');im.style.setProperty('--rx',-y*6+'deg')}},{passive:true});
 window.JADY_CAT={P:P,card:card,byId:byId,img:img,aed:aed};
 })();
