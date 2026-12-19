@@ -1,16 +1,11 @@
 {{> head}}
 </head>
 <body class="admin">
-<a class="sr" href="#main">{{skip}}</a>
-<div class="adm">
-  <nav aria-label="{{navA}}">
-    <span class="wm" style="align-items:flex-start;padding:6px 12px 18px"><b style="margin:0;font-size:22px">JADY</b></span>
-    <a href="{{self}}" aria-current="page">{{a1}}</a><a href="{{@admin-products}}">{{a2}}</a><a href="{{@admin-orders}}">{{a3}}</a><a href="{{@admin-customers}}">{{a4}}</a><a href="{{@admin-ai}}">{{a5}}</a><a href="{{@admin-products}}">{{a6}}</a><a href="{{@admin-publish}}">{{a7}}</a><a href="{{@admin-settings}}">{{a8}}</a><a href="{{@admin-settings}}">{{a9}}</a>
-  </nav>
+{{> adminnav}}
   <main id="main">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
       <div><h1 style="font-size:36px">{{h1}}</h1><p class="sample">{{sampleA}}</p></div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="av ok">{{mfa}}</span><span class="tag" style="border-color:var(--ln)">{{role}}</span><a class="lang" href="{{other}}" lang="{{otherLang}}" style="display:inline-grid;place-items:center;border:1px solid var(--ln)">{{otherLabel}}</a></div>
+      {{> adminbadges}}
     </div>
     <div class="card" style="padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
       <div role="group" aria-label="{{period}}" data-group id="presets" style="display:flex;gap:6px;flex-wrap:wrap">
@@ -55,12 +50,10 @@
       <p class="mut" style="font-size:12px">{{apprNote}}</p>
     </section>
   </main>
-</div>
 <script>
 (function(){
   document.getElementById('presets').addEventListener('jady:pick',function(e){var f=+e.detail.getAttribute('data-f');document.querySelectorAll('[data-base]').forEach(function(el){el.textContent=Math.round(+el.getAttribute('data-base')*f).toLocaleString('en-US')})});
   document.querySelectorAll('[data-ack]').forEach(function(b){b.addEventListener('click',function(){b.textContent='{{acked}}';b.disabled=true})});
 })();
 </script>
-</body>
-</html>
+{{> adminend}}

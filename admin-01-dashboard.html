@@ -14,14 +14,28 @@
 <body class="admin">
 <a class="sr" href="#main">انتقلي إلى المحتوى</a>
 <div class="adm">
-  <nav aria-label="قائمة الإدارة">
-    <span class="wm" style="align-items:flex-start;padding:6px 12px 18px"><b style="margin:0;font-size:22px">JADY</b></span>
-    <a href="admin-01-dashboard.html" aria-current="page">لوحة التحكم</a><a href="admin-02-products.html">المنتجات</a><a href="admin-04-orders.html">الطلبات والتوصيل</a><a href="admin-05-customers.html">العميلات</a><a href="admin-08-ai.html">إدارة الذكاء الاصطناعي</a><a href="admin-02-products.html">المخزون والتنبيهات</a><a href="admin-09-publish.html">النشر والإصدارات</a><a href="admin-11-settings.html">الإعدادات الديناميكية</a><a href="admin-11-settings.html">المشرفون والصلاحيات</a>
+  <nav aria-label="قائمة الإدارة" id="admnav">
+    <a href="index.html" class="wm" style="align-items:flex-start;padding:6px 12px 18px;min-height:0"><b style="margin:0;font-size:22px">JADY</b></a>
+    <a href="admin-01-dashboard.html">لوحة التحكم</a>
+    <a href="admin-02-products.html">المنتجات والمخزون</a>
+    <a href="admin-04-orders.html">الطلبات والتوصيل</a>
+    <a href="admin-05-customers.html">العميلات</a>
+    <a href="admin-06-discounts.html">الخصومات والحملات</a>
+    <a href="admin-07-subscriptions.html">الاشتراكات</a>
+    <a href="admin-08-ai.html">إدارة الذكاء الاصطناعي</a>
+    <a href="admin-09-publish.html">النشر والإصدارات</a>
+    <a href="admin-10-content.html">المحتوى والصفحات</a>
+    <a href="admin-12-loyalty.html">الولاء والنقاط</a>
+    <a href="admin-13-coaching.html">رسائل العناية</a>
+    <a href="admin-14-agent.html">الوكيل الذكي</a>
+    <a href="admin-11-settings.html">الإعدادات والصلاحيات</a>
   </nav>
+
   <main id="main">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
       <div><h1 style="font-size:36px">لوحة التحكم</h1><p class="sample">بيانات توضيحية للعرض فقط</p></div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="av ok">المصادقة الثنائية مفعّلة</span><span class="tag" style="border-color:var(--ln)">مشرف فرعي · المبيعات</span><a class="lang" href="admin-01-dashboard-en.html" lang="en" style="display:inline-grid;place-items:center;border:1px solid var(--ln)">EN</a></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="av ok">المصادقة الثنائية مفعّلة</span><span class="tag" style="border-color:var(--ln)">مشرف رئيسي</span><a class="lang" href="admin-01-dashboard-en.html" lang="en" style="display:inline-grid;place-items:center;border:1px solid var(--ln)">EN</a></div>
+
     </div>
     <div class="card" style="padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
       <div role="group" aria-label="الفترة" data-group id="presets" style="display:flex;gap:6px;flex-wrap:wrap">
@@ -66,12 +80,14 @@
       <p class="mut" style="font-size:12px">العمليات الحساسة تحتاج موافقة شخص ثانٍ وتحققًا إضافيًا، وتُسجّل في سجل التدقيق.</p>
     </section>
   </main>
-</div>
 <script>
 (function(){
   document.getElementById('presets').addEventListener('jady:pick',function(e){var f=+e.detail.getAttribute('data-f');document.querySelectorAll('[data-base]').forEach(function(el){el.textContent=Math.round(+el.getAttribute('data-base')*f).toLocaleString('en-US')})});
   document.querySelectorAll('[data-ack]').forEach(function(b){b.addEventListener('click',function(){b.textContent='تم الإقرار';b.disabled=true})});
 })();
 </script>
+</div>
+<script>(function(){var f=location.pathname.split('/').pop()||'';document.querySelectorAll('#admnav a').forEach(function(a){if(a.getAttribute('href')===f)a.setAttribute('aria-current','page')})})();</script>
 </body>
 </html>
+
