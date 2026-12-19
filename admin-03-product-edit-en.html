@@ -15,23 +15,27 @@
 
 </head>
 <body class="admin">
+<link rel="stylesheet" href="assets/v2/admin.css">
 <a class="sr" href="#main">Skip to content</a>
 <div class="adm">
   <nav aria-label="Admin menu" id="admnav">
-    <a href="01-home-en.html" class="wm" style="align-items:flex-start;padding:6px 12px 18px;min-height:0"><b style="margin:0;font-size:22px">JADY</b></a>
-    <a href="admin-01-dashboard-en.html">Dashboard</a>
-    <a href="admin-02-products-en.html">Products & stock</a>
-    <a href="admin-04-orders-en.html">Orders & delivery</a>
-    <a href="admin-05-customers-en.html">Customers</a>
-    <a href="admin-06-discounts-en.html">Discounts & campaigns</a>
-    <a href="admin-07-subscriptions-en.html">Subscriptions</a>
-    <a href="admin-08-ai-en.html">AI management</a>
-    <a href="admin-09-publish-en.html">Publish & versions</a>
-    <a href="admin-10-content-en.html">Content & pages</a>
-    <a href="admin-12-loyalty-en.html">Loyalty & points</a>
-    <a href="admin-13-coaching-en.html">Care messages</a>
-    <a href="admin-14-agent-en.html">AI agent</a>
-    <a href="admin-11-settings-en.html">Settings & roles</a>
+    <a href="admin-01-dashboard-en.html" class="alogo"><svg viewBox="30 3 140 205" aria-hidden="true"><path d="M100 8 C107.7 54.2 164 74 164 140 A64 64 0 0 1 36 140 C36 74 92.3 54.2 100 8 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M100 22 C106.7 63.3 156 81 156 140 A56 56 0 0 1 44 140 C44 81 93.3 63.3 100 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity=".7"/><path d="M90 100 H124 V103 H90 Z M106 103 H118 V150 C118 168 108 178 96 178 C89 178 85 175 82 171 L86 168 C88 171 91 172 94 172 C101 172 106 165 106 152 Z" fill="currentColor"/></svg><span><b>JADY</b><small>Maison admin</small></span></a>
+    <a href="admin-01-dashboard-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg>Overview</a>
+    <span class="grp">Commerce</span>
+    <a href="admin-04-orders-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Orders & delivery</a>
+    <a href="admin-02-products-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9zM7 6h10l-1 15H8z"/></svg>Products & stock</a>
+    <a href="admin-05-customers-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.6.7 2.6 2.4 3 4.7"/></svg>Customers</a>
+    <a href="admin-06-discounts-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>Discounts & campaigns</a>
+    <a href="admin-07-subscriptions-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16"/></svg>Subscriptions</a>
+    <span class="grp">AI & care</span>
+    <a href="admin-08-ai-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4zM18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>AI consultation</a>
+    <a href="admin-14-agent-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14v9H5zM12 9V5M9 13h.01M15 13h.01"/><circle cx="12" cy="4" r="1"/></svg>AI agent</a>
+    <a href="admin-12-loyalty-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>Loyalty & points</a>
+    <a href="admin-13-coaching-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Care messages</a>
+    <span class="grp">Content & control</span>
+    <a href="admin-09-publish-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Publish & versions</a>
+    <a href="admin-10-content-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Content & pages</a>
+    <a href="admin-11-settings-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings & roles</a>
   </nav>
 
   <main id="main">
@@ -39,7 +43,10 @@
 </div></div><div class="card" style="padding:14px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span><span class="av lim">Draft</span> Changes go through review then publish, with versioning, rollback and an audit log.</span><div style="display:flex;gap:8px"><a class="btn sm" href="admin-09-publish-en.html">View diff</a><button class="btn p sm" data-toast="Sent for review">Send for review</button></div></div><div class="g g2" style="align-items:start"><section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px"><h2 style="font-size:24px">Basics</h2><form class="form" onsubmit="event.preventDefault()"><label>Name (Arabic)<input class="fld" value="سيروم الترطيب العميق" dir="rtl"></label><label>Name (English)<input class="fld" value="Deep hydration serum" dir="ltr"></label><label>Brand<input class="fld" value="[BRAND]"></label><label>Category<select class="fld"><option>Serum</option></select></label><label class="full">Description (Arabic)<textarea class="fld ta" dir="rtl">سيروم خفيف يرطّب البشرة الجافة.</textarea></label><label class="full">Description (English)<textarea class="fld ta" dir="ltr">A light serum that hydrates dry skin.</textarea></label></form><p class="mut" style="font-size:12px">Wording check: no therapeutic terms ✓</p></section><section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px"><h2 style="font-size:24px">Media</h2><div class="g g3" style="gap:10px"><div class="slot card" style="aspect-ratio:1;display:grid;place-items:center"><img class="pimg x" src="assets/v2/img/p5.webp" alt="" width="50" height="90" loading="lazy"></div><div class="card" style="aspect-ratio:1;display:grid;place-items:center;font-size:13px">+ Image</div><div class="card" style="aspect-ratio:1;display:grid;place-items:center;font-size:13px;background:var(--noir);color:var(--chl)">Video 45 s</div></div><div class="list"><div><span>Arabic subtitles</span><span class="av ok">Uploaded</span></div><div><span>English subtitles</span><span class="av lim">Missing</span></div></div><p class="mut" style="font-size:12px">Video length 30–60 seconds.</p></section></div><section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px"><h2 style="font-size:24px">Variants & pricing</h2><div class="scroll"><table class="tbl"><thead><tr><th scope="col" style="width:17%">Size</th><th scope="col" style="width:17%">Barcode</th><th scope="col" style="width:17%">Retail</th><th scope="col" style="width:17%">Wholesale</th><th scope="col" style="width:17%">Cost</th><th scope="col" style="width:17%">Stock</th></tr></thead><tbody><tr><th scope="row" style="font-weight:400"><span dir="ltr">30 ml</span></th><td>[6291…01]</td><td>145</td><td><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Hidden</span></td><td><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Hidden</span></td><td>86</td></tr><tr><th scope="row" style="font-weight:400"><span dir="ltr">50 ml</span></th><td>[6291…02]</td><td>205</td><td><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Hidden</span></td><td><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Hidden</span></td><td>40</td></tr></tbody></table></div><p class="mut" style="font-size:12px">Wholesale and cost show only with permission. Automatic warning if price falls below cost.</p></section><section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px"><h2 style="font-size:24px">Recommendation data</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip on">Dryness</span><span class="chip on">Sensitive skin</span><span class="chip on">Step: targeted care</span><span class="chip on">Fragrance-free</span><span class="chip on">Hyaluronic</span><button class="chip">+ Add</button></div><p class="mut" style="font-size:12px">These attributes feed the rules engine only; margins never affect ranking.</p></section>
   </main>
 </div>
-<script>(function(){var f=location.pathname.split('/').pop()||'';document.querySelectorAll('#admnav a').forEach(function(a){if(a.getAttribute('href')===f)a.setAttribute('aria-current','page')})})();</script>
+<script src="assets/v2/charts.js"></script>
+<script src="assets/v2/admin-data.js"></script>
+<script src="assets/v2/admin-dash.js"></script>
+<script>(function(){var f=location.pathname.split('/').pop()||'';document.querySelectorAll('#admnav a:not(.alogo)').forEach(function(a){if(a.getAttribute('href')===f)a.setAttribute('aria-current','page')})})();</script>
 </body>
 </html>
 

@@ -15,34 +15,41 @@
 
 </head>
 <body class="admin">
+<link rel="stylesheet" href="assets/v2/admin.css">
 <a class="sr" href="#main">انتقلي إلى المحتوى</a>
 <div class="adm">
   <nav aria-label="قائمة الإدارة" id="admnav">
-    <a href="index.html" class="wm" style="align-items:flex-start;padding:6px 12px 18px;min-height:0"><b style="margin:0;font-size:22px">JADY</b></a>
-    <a href="admin-01-dashboard.html">لوحة التحكم</a>
-    <a href="admin-02-products.html">المنتجات والمخزون</a>
-    <a href="admin-04-orders.html">الطلبات والتوصيل</a>
-    <a href="admin-05-customers.html">العميلات</a>
-    <a href="admin-06-discounts.html">الخصومات والحملات</a>
-    <a href="admin-07-subscriptions.html">الاشتراكات</a>
-    <a href="admin-08-ai.html">إدارة الذكاء الاصطناعي</a>
-    <a href="admin-09-publish.html">النشر والإصدارات</a>
-    <a href="admin-10-content.html">المحتوى والصفحات</a>
-    <a href="admin-12-loyalty.html">الولاء والنقاط</a>
-    <a href="admin-13-coaching.html">رسائل العناية</a>
-    <a href="admin-14-agent.html">الوكيل الذكي</a>
-    <a href="admin-11-settings.html">الإعدادات والصلاحيات</a>
+    <a href="admin-01-dashboard.html" class="alogo"><svg viewBox="30 3 140 205" aria-hidden="true"><path d="M100 8 C107.7 54.2 164 74 164 140 A64 64 0 0 1 36 140 C36 74 92.3 54.2 100 8 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M100 22 C106.7 63.3 156 81 156 140 A56 56 0 0 1 44 140 C44 81 93.3 63.3 100 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity=".7"/><path d="M90 100 H124 V103 H90 Z M106 103 H118 V150 C118 168 108 178 96 178 C89 178 85 175 82 171 L86 168 C88 171 91 172 94 172 C101 172 106 165 106 152 Z" fill="currentColor"/></svg><span><b>JADY</b><small>لوحة الإدارة</small></span></a>
+    <a href="admin-01-dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg>نظرة عامة</a>
+    <span class="grp">التجارة</span>
+    <a href="admin-04-orders.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>الطلبات والتوصيل</a>
+    <a href="admin-02-products.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9zM7 6h10l-1 15H8z"/></svg>المنتجات والمخزون</a>
+    <a href="admin-05-customers.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.6.7 2.6 2.4 3 4.7"/></svg>العميلات</a>
+    <a href="admin-06-discounts.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>الخصومات والحملات</a>
+    <a href="admin-07-subscriptions.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16"/></svg>الاشتراكات</a>
+    <span class="grp">الذكاء والعناية</span>
+    <a href="admin-08-ai.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4zM18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>الاستشارة الذكية</a>
+    <a href="admin-14-agent.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14v9H5zM12 9V5M9 13h.01M15 13h.01"/><circle cx="12" cy="4" r="1"/></svg>الوكيل الذكي</a>
+    <a href="admin-12-loyalty.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>الولاء والنقاط</a>
+    <a href="admin-13-coaching.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>رسائل العناية</a>
+    <span class="grp">المحتوى والإدارة</span>
+    <a href="admin-09-publish.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M4 15v5h16v-5"/></svg>النشر والإصدارات</a>
+    <a href="admin-10-content.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>المحتوى والصفحات</a>
+    <a href="admin-11-settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>الإعدادات والصلاحيات</a>
   </nav>
 
   <main id="main">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1 style="font-size:36px">الخصومات والحملات</h1><p class="sample">بيانات توضيحية للعرض فقط</p></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn p sm" id="nd">خصم جديد</button><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="av ok">المصادقة الثنائية مفعّلة</span><span class="tag" style="border-color:var(--ln)">مشرف رئيسي</span><a class="lang" href="admin-06-discounts-en.html" lang="en" style="display:inline-grid;place-items:center;border:1px solid var(--ln)">EN</a></div>
-</div></div><section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px"><h2 style="font-size:24px">الأكواد والعروض</h2><div class="scroll"><table class="tbl"><thead><tr><th scope="col" style="width:20%">الرمز</th><th scope="col" style="width:20%">النوع</th><th scope="col" style="width:20%">النطاق</th><th scope="col" style="width:20%">الاستخدام</th><th scope="col" style="width:20%">الحالة</th></tr></thead><tbody><tr><th scope="row" style="font-weight:400">JADY10</th><td>نسبة 10%</td><td>أول طلب</td><td>120 / 500</td><td><span class="av ok">فعّال</span></td></tr><tr><th scope="row" style="font-weight:400">[BUNDLE]</th><td>حزمة روتين</td><td>الكل</td><td>34 / —</td><td><span class="av ok">فعّال</span></td></tr><tr><th scope="row" style="font-weight:400">[BOGO]</th><td>اشترِ واحدًا واحصلي على الثاني</td><td>الشعر</td><td>—</td><td><span class="av lim">بانتظار الموافقة</span></td></tr><tr><th scope="row" style="font-weight:400">[FREESHIP]</th><td>توصيل مجاني فوق مبلغ</td><td>الكل</td><td>—</td><td><span class="av no">منتهٍ</span></td></tr></tbody></table></div></section><section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px" id="create"><h2 style="font-size:24px">إنشاء خصم</h2><form class="form" onsubmit="event.preventDefault();JADY.toast(this.dataset.ok)" data-ok="حُفظ كمسودة"><label>الرمز<input class="fld" placeholder="[CODE]"></label><label>النوع<select class="fld"><option>نسبة</option><option>مبلغ ثابت</option><option>اشترِ واحدًا واحصلي على الثاني</option><option>حزمة</option><option>توصيل مجاني فوق مبلغ</option><option>خصم أول طلب</option><option>قسيمة</option></select></label><label>القيمة<input class="fld" inputmode="decimal"></label><label>حد الاستخدام<input class="fld" inputmode="numeric"></label><label>يبدأ<input class="fld" type="date"></label><label>ينتهي<input class="fld" type="date"></label><button class="btn p full" style="width:fit-content">حفظ كمسودة</button></form><p class="mut" style="font-size:12px">الخصومات فوق الحد المعتمد تحتاج موافقة مشرف ثانٍ. العروض لا تؤثر أبدًا في ترتيب الترشيحات.</p></section>
+</div><div data-dash="discounts" style="display:flex;flex-direction:column;gap:14px"></div><h2 class="mgr-h" style="font-size:28px;margin-top:18px;padding-top:22px;border-top:1px solid var(--ln)">الإدارة والتشغيل</h2></div><section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px"><h2 style="font-size:24px">الأكواد والعروض</h2><div class="scroll"><table class="tbl"><thead><tr><th scope="col" style="width:20%">الرمز</th><th scope="col" style="width:20%">النوع</th><th scope="col" style="width:20%">النطاق</th><th scope="col" style="width:20%">الاستخدام</th><th scope="col" style="width:20%">الحالة</th></tr></thead><tbody><tr><th scope="row" style="font-weight:400">JADY10</th><td>نسبة 10%</td><td>أول طلب</td><td>120 / 500</td><td><span class="av ok">فعّال</span></td></tr><tr><th scope="row" style="font-weight:400">[BUNDLE]</th><td>حزمة روتين</td><td>الكل</td><td>34 / —</td><td><span class="av ok">فعّال</span></td></tr><tr><th scope="row" style="font-weight:400">[BOGO]</th><td>اشترِ واحدًا واحصلي على الثاني</td><td>الشعر</td><td>—</td><td><span class="av lim">بانتظار الموافقة</span></td></tr><tr><th scope="row" style="font-weight:400">[FREESHIP]</th><td>توصيل مجاني فوق مبلغ</td><td>الكل</td><td>—</td><td><span class="av no">منتهٍ</span></td></tr></tbody></table></div></section><section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px" id="create"><h2 style="font-size:24px">إنشاء خصم</h2><form class="form" onsubmit="event.preventDefault();JADY.toast(this.dataset.ok)" data-ok="حُفظ كمسودة"><label>الرمز<input class="fld" placeholder="[CODE]"></label><label>النوع<select class="fld"><option>نسبة</option><option>مبلغ ثابت</option><option>اشترِ واحدًا واحصلي على الثاني</option><option>حزمة</option><option>توصيل مجاني فوق مبلغ</option><option>خصم أول طلب</option><option>قسيمة</option></select></label><label>القيمة<input class="fld" inputmode="decimal"></label><label>حد الاستخدام<input class="fld" inputmode="numeric"></label><label>يبدأ<input class="fld" type="date"></label><label>ينتهي<input class="fld" type="date"></label><button class="btn p full" style="width:fit-content">حفظ كمسودة</button></form><p class="mut" style="font-size:12px">الخصومات فوق الحد المعتمد تحتاج موافقة مشرف ثانٍ. العروض لا تؤثر أبدًا في ترتيب الترشيحات.</p></section>
   </main>
 <script>
 document.getElementById('nd').addEventListener('click',function(){document.getElementById('create').scrollIntoView({behavior:'smooth'})});
 </script>
 </div>
-<script>(function(){var f=location.pathname.split('/').pop()||'';document.querySelectorAll('#admnav a').forEach(function(a){if(a.getAttribute('href')===f)a.setAttribute('aria-current','page')})})();</script>
+<script src="assets/v2/charts.js"></script>
+<script src="assets/v2/admin-data.js"></script>
+<script src="assets/v2/admin-dash.js"></script>
+<script>(function(){var f=location.pathname.split('/').pop()||'';document.querySelectorAll('#admnav a:not(.alogo)').forEach(function(a){if(a.getAttribute('href')===f)a.setAttribute('aria-current','page')})})();</script>
 </body>
 </html>
 

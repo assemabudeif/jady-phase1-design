@@ -1,18 +1,22 @@
+<link rel="stylesheet" href="assets/v2/admin.css">
 <a class="sr" href="#main">{{skip}}</a>
 <div class="adm">
   <nav aria-label="⟦قائمة الإدارة|Admin menu⟧" id="admnav">
-    <a href="{{@home}}" class="wm" style="align-items:flex-start;padding:6px 12px 18px;min-height:0"><b style="margin:0;font-size:22px">JADY</b></a>
-    <a href="{{@admin}}">⟦لوحة التحكم|Dashboard⟧</a>
-    <a href="{{@admin-products}}">⟦المنتجات والمخزون|Products & stock⟧</a>
-    <a href="{{@admin-orders}}">⟦الطلبات والتوصيل|Orders & delivery⟧</a>
-    <a href="{{@admin-customers}}">⟦العميلات|Customers⟧</a>
-    <a href="{{@admin-discounts}}">⟦الخصومات والحملات|Discounts & campaigns⟧</a>
-    <a href="{{@admin-subscriptions}}">⟦الاشتراكات|Subscriptions⟧</a>
-    <a href="{{@admin-ai}}">⟦إدارة الذكاء الاصطناعي|AI management⟧</a>
-    <a href="{{@admin-publish}}">⟦النشر والإصدارات|Publish & versions⟧</a>
-    <a href="{{@admin-content}}">⟦المحتوى والصفحات|Content & pages⟧</a>
-    <a href="{{@admin-loyalty}}">⟦الولاء والنقاط|Loyalty & points⟧</a>
-    <a href="{{@admin-coaching}}">⟦رسائل العناية|Care messages⟧</a>
-    <a href="{{@admin-agent}}">⟦الوكيل الذكي|AI agent⟧</a>
-    <a href="{{@admin-settings}}">⟦الإعدادات والصلاحيات|Settings & roles⟧</a>
+    <a href="{{@admin}}" class="alogo"><svg viewBox="30 3 140 205" aria-hidden="true"><path d="M100 8 C107.7 54.2 164 74 164 140 A64 64 0 0 1 36 140 C36 74 92.3 54.2 100 8 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M100 22 C106.7 63.3 156 81 156 140 A56 56 0 0 1 44 140 C44 81 93.3 63.3 100 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity=".7"/><path d="M90 100 H124 V103 H90 Z M106 103 H118 V150 C118 168 108 178 96 178 C89 178 85 175 82 171 L86 168 C88 171 91 172 94 172 C101 172 106 165 106 152 Z" fill="currentColor"/></svg><span><b>JADY</b><small>⟦لوحة الإدارة|Maison admin⟧</small></span></a>
+    <a href="{{@admin}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg>⟦نظرة عامة|Overview⟧</a>
+    <span class="grp">⟦التجارة|Commerce⟧</span>
+    <a href="{{@admin-orders}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>⟦الطلبات والتوصيل|Orders & delivery⟧</a>
+    <a href="{{@admin-products}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9zM7 6h10l-1 15H8z"/></svg>⟦المنتجات والمخزون|Products & stock⟧</a>
+    <a href="{{@admin-customers}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.6.7 2.6 2.4 3 4.7"/></svg>⟦العميلات|Customers⟧</a>
+    <a href="{{@admin-discounts}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>⟦الخصومات والحملات|Discounts & campaigns⟧</a>
+    <a href="{{@admin-subscriptions}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16"/></svg>⟦الاشتراكات|Subscriptions⟧</a>
+    <span class="grp">⟦الذكاء والعناية|AI & care⟧</span>
+    <a href="{{@admin-ai}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4zM18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>⟦الاستشارة الذكية|AI consultation⟧</a>
+    <a href="{{@admin-agent}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14v9H5zM12 9V5M9 13h.01M15 13h.01"/><circle cx="12" cy="4" r="1"/></svg>⟦الوكيل الذكي|AI agent⟧</a>
+    <a href="{{@admin-loyalty}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>⟦الولاء والنقاط|Loyalty & points⟧</a>
+    <a href="{{@admin-coaching}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>⟦رسائل العناية|Care messages⟧</a>
+    <span class="grp">⟦المحتوى والإدارة|Content & control⟧</span>
+    <a href="{{@admin-publish}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M4 15v5h16v-5"/></svg>⟦النشر والإصدارات|Publish & versions⟧</a>
+    <a href="{{@admin-content}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>⟦المحتوى والصفحات|Content & pages⟧</a>
+    <a href="{{@admin-settings}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>⟦الإعدادات والصلاحيات|Settings & roles⟧</a>
   </nav>

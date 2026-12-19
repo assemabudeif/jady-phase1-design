@@ -15,23 +15,27 @@
 
 </head>
 <body class="admin">
+<link rel="stylesheet" href="assets/v2/admin.css">
 <a class="sr" href="#main">Skip to content</a>
 <div class="adm">
   <nav aria-label="Admin menu" id="admnav">
-    <a href="01-home-en.html" class="wm" style="align-items:flex-start;padding:6px 12px 18px;min-height:0"><b style="margin:0;font-size:22px">JADY</b></a>
-    <a href="admin-01-dashboard-en.html">Dashboard</a>
-    <a href="admin-02-products-en.html">Products & stock</a>
-    <a href="admin-04-orders-en.html">Orders & delivery</a>
-    <a href="admin-05-customers-en.html">Customers</a>
-    <a href="admin-06-discounts-en.html">Discounts & campaigns</a>
-    <a href="admin-07-subscriptions-en.html">Subscriptions</a>
-    <a href="admin-08-ai-en.html">AI management</a>
-    <a href="admin-09-publish-en.html">Publish & versions</a>
-    <a href="admin-10-content-en.html">Content & pages</a>
-    <a href="admin-12-loyalty-en.html">Loyalty & points</a>
-    <a href="admin-13-coaching-en.html">Care messages</a>
-    <a href="admin-14-agent-en.html">AI agent</a>
-    <a href="admin-11-settings-en.html">Settings & roles</a>
+    <a href="admin-01-dashboard-en.html" class="alogo"><svg viewBox="30 3 140 205" aria-hidden="true"><path d="M100 8 C107.7 54.2 164 74 164 140 A64 64 0 0 1 36 140 C36 74 92.3 54.2 100 8 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M100 22 C106.7 63.3 156 81 156 140 A56 56 0 0 1 44 140 C44 81 93.3 63.3 100 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity=".7"/><path d="M90 100 H124 V103 H90 Z M106 103 H118 V150 C118 168 108 178 96 178 C89 178 85 175 82 171 L86 168 C88 171 91 172 94 172 C101 172 106 165 106 152 Z" fill="currentColor"/></svg><span><b>JADY</b><small>Maison admin</small></span></a>
+    <a href="admin-01-dashboard-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg>Overview</a>
+    <span class="grp">Commerce</span>
+    <a href="admin-04-orders-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Orders & delivery</a>
+    <a href="admin-02-products-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9zM7 6h10l-1 15H8z"/></svg>Products & stock</a>
+    <a href="admin-05-customers-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.6.7 2.6 2.4 3 4.7"/></svg>Customers</a>
+    <a href="admin-06-discounts-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>Discounts & campaigns</a>
+    <a href="admin-07-subscriptions-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16"/></svg>Subscriptions</a>
+    <span class="grp">AI & care</span>
+    <a href="admin-08-ai-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4zM18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>AI consultation</a>
+    <a href="admin-14-agent-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14v9H5zM12 9V5M9 13h.01M15 13h.01"/><circle cx="12" cy="4" r="1"/></svg>AI agent</a>
+    <a href="admin-12-loyalty-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>Loyalty & points</a>
+    <a href="admin-13-coaching-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Care messages</a>
+    <span class="grp">Content & control</span>
+    <a href="admin-09-publish-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Publish & versions</a>
+    <a href="admin-10-content-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Content & pages</a>
+    <a href="admin-11-settings-en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings & roles</a>
   </nav>
 
   <main id="main">
@@ -40,57 +44,18 @@
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="av ok">2FA on</span><span class="tag" style="border-color:var(--ln)">Main admin</span><a class="lang" href="admin-01-dashboard.html" lang="ar" style="display:inline-grid;place-items:center;border:1px solid var(--ln)">ع</a></div>
 
     </div>
-    <div class="card" style="padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-      <div role="group" aria-label="Period" data-group id="presets" style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="chip" aria-pressed="false" data-f=".04">Today</button><button class="chip" aria-pressed="false" data-f=".25">Week</button><button class="chip" aria-pressed="true" data-f="1">Month</button><button class="chip" aria-pressed="false" data-f="11">Year</button><button class="chip" aria-pressed="false" data-f=".24">Last week</button><button class="chip" aria-pressed="false" data-f=".95">Last month</button><button class="chip" aria-pressed="false" data-f="1">Custom</button>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label for="emf" style="font-size:13px">Emirate</label><select id="emf" class="fld" style="min-height:40px;width:auto;font-size:13px"><option>All emirates</option><option>Dubai</option><option>Sharjah</option><option>Abu Dhabi</option></select><button class="btn p sm" data-toast="Export started; a temporary link will arrive when ready">Export CSV / Excel</button></div>
-    </div>
-    <div class="g g4">
-      <div class="card kpi"><span class="mut" style="font-size:13px">Sales (AED)</span><b data-base="184200">184,200</b><span style="font-size:12px;color:var(--ok-fg)">▲ 8% vs previous</span></div>
-      <div class="card kpi"><span class="mut" style="font-size:13px">Orders</span><b data-base="1260">1,260</b><span style="font-size:12px;color:var(--ok-fg)">▲ 5%</span></div>
-      <div class="card kpi"><span class="mut" style="font-size:13px">Consultation → purchase</span><b>38%</b><span style="font-size:12px;color:var(--bad-fg)">▼ 2 pts</span></div>
-      <div class="card kpi"><span class="mut" style="font-size:13px">AI cost (AED)</span><b data-base="2150">2,150</b><span class="mut" style="font-size:12px">Within budget</span></div>
-    </div>
-    <div class="g g2">
-      <section class="card" style="display:flex;flex-direction:column;gap:14px;padding:20px"><h2 style="font-size:24px">Sales by emirate (AED)</h2>
-        <div style="display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:10px 12px;align-items:center;font-size:14px">
-          <span>Dubai</span><div class="bar"><i data-w="100%"></i></div><span data-base="81048" style="text-align:end">81,048</span>
-          <span>Sharjah</span><div class="bar"><i data-w="50%"></i></div><span data-base="40524" style="text-align:end">40,524</span>
-          <span>Abu Dhabi</span><div class="bar"><i data-w="43%"></i></div><span data-base="34998" style="text-align:end">34,998</span>
-          <span>Ajman</span><div class="bar"><i data-w="20%"></i></div><span data-base="16578" style="text-align:end">16,578</span>
-          <span>Ras Al Khaimah</span><div class="bar"><i data-w="14%"></i></div><span data-base="11052" style="text-align:end">11,052</span>
-        </div></section>
-      <section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2 style="font-size:24px">Inventory alerts</h2><span class="mut" style="font-size:12px">Sent outside the site: email · push</span></div>
-        <div style="display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--ln);padding-top:12px"><span class="dot" style="background:#B23A1E"></span><div><p style="font-size:14px">Fluid sunscreen SPF50 · out of stock</p><p class="mut" style="font-size:12px">12 min ago · sent by email and push</p></div><button class="btn sm" data-ack>Acknowledge</button></div>
-        <div style="display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--ln);padding-top:12px"><span class="dot" style="background:#B98E52"></span><div><p style="font-size:14px">Barrier cream · below alert level (14)</p><p class="mut" style="font-size:12px">1 h ago</p></div><button class="btn sm" data-ack>Acknowledge</button></div>
-        <div style="display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--ln);padding-top:12px"><span class="dot" style="background:#B98E52"></span><div><p style="font-size:14px">Batch [Batch no.] · expires within 60 days</p><p class="mut" style="font-size:12px">Today</p></div><button class="btn sm" data-ack>Acknowledge</button></div>
-      </section>
-    </div>
-    <section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px"><h2 style="font-size:24px">Most ordered</h2>
-      <div class="scroll"><table class="tbl">
-        <thead><tr><th scope="col" style="width:36%">Product</th><th scope="col" style="width:16%">Orders</th><th scope="col" style="width:18%">Top emirate</th><th scope="col" style="width:15%">Available</th><th scope="col" style="width:15%">Status</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" style="font-weight:400">Minéral 89 Booster</th><td>412</td><td>Dubai</td><td>86</td><td><span class="av ok">In stock</span></td></tr>
-          <tr><th scope="row" style="font-weight:400">Cicaplast Baume B5+</th><td>355</td><td>Sharjah</td><td>14</td><td><span class="av lim">Low</span></td></tr>
-          <tr><th scope="row" style="font-weight:400">Toleriane Hydrating Gentle Cleanser</th><td>298</td><td>Dubai</td><td>120</td><td><span class="av ok">In stock</span></td></tr>
-          <tr><th scope="row" style="font-weight:400">Anthelios UVMune 400 Fluid SPF50+</th><td>241</td><td>Abu Dhabi</td><td>0</td><td><span class="av bad">Out</span></td></tr>
-        </tbody></table></div></section>
+    <div data-dash="overview" style="display:flex;flex-direction:column;gap:14px"></div>
     <section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px"><h2 style="font-size:24px">Waiting for your approval</h2>
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:12px"><div><p style="font-size:14px">AI configuration draft · version [X]</p><p class="mut" style="font-size:12px">Updated skin-path recommendation rules · by [admin]</p></div><div style="display:flex;gap:8px"><a class="btn sm" href="admin-09-publish-en.html">View diff</a><a class="btn p sm" href="admin-09-publish-en.html">Review & approve</a></div></div>
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:12px"><div><p style="font-size:14px">Bulk price change · 24 products</p><p class="mut" style="font-size:12px">Discount above second-approval threshold · by [admin]</p></div><div style="display:flex;gap:8px"><a class="btn sm" href="admin-02-products-en.html">View diff</a><a class="btn p sm" href="admin-02-products-en.html">Review & approve</a></div></div>
       <p class="mut" style="font-size:12px">Sensitive actions need a second approver and a step-up check, and are written to the audit log.</p>
     </section>
   </main>
-<script>
-(function(){
-  document.getElementById('presets').addEventListener('jady:pick',function(e){var f=+e.detail.getAttribute('data-f');document.querySelectorAll('[data-base]').forEach(function(el){el.textContent=Math.round(+el.getAttribute('data-base')*f).toLocaleString('en-US')})});
-  document.querySelectorAll('[data-ack]').forEach(function(b){b.addEventListener('click',function(){b.textContent='Acknowledged';b.disabled=true})});
-})();
-</script>
 </div>
-<script>(function(){var f=location.pathname.split('/').pop()||'';document.querySelectorAll('#admnav a').forEach(function(a){if(a.getAttribute('href')===f)a.setAttribute('aria-current','page')})})();</script>
+<script src="assets/v2/charts.js"></script>
+<script src="assets/v2/admin-data.js"></script>
+<script src="assets/v2/admin-dash.js"></script>
+<script>(function(){var f=location.pathname.split('/').pop()||'';document.querySelectorAll('#admnav a:not(.alogo)').forEach(function(a){if(a.getAttribute('href')===f)a.setAttribute('aria-current','page')})})();</script>
 </body>
 </html>
 
