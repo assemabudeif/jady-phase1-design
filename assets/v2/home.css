@@ -98,3 +98,8 @@
 .camp .g>*{min-width:0}.jw a{min-width:0}.jw svg{max-width:100%}
 @media(max-width:860px){.camp .g{grid-template-columns:1fr}.camp .art{min-height:420px}}
 @media(max-width:520px){.jw{gap:10px}.jw svg{height:150px}.jw h4{font-size:15px}}
+/* real renders in the rank band and ritual */
+.rk2 img.bt{height:116px;width:auto;max-width:100%;margin:0 auto;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.25))}
+.jw img.bt{display:block;height:200px;width:auto;max-width:100%;object-fit:contain;margin:0 auto 10px;transition:transform .8s var(--e);filter:drop-shadow(0 22px 18px rgba(28,32,20,.18))}.jw a:hover img.bt{transform:translateY(-6px)}
+@media(max-width:600px){.rk2 img.bt{height:92px}.jw img.bt{height:150px}}
+.mz-hero{background:#2E3420}

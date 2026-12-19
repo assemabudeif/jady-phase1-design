@@ -88,3 +88,28 @@ body.mz{overflow-x:clip}
 .split .art .lm-mark{position:relative;z-index:2;color:var(--chl);align-items:flex-start}
 .split .art .lm-mark b{margin:0}
 .mega .ft svg.draw{position:absolute;inset:0;width:100%;height:100%}
+
+/* product cards from the proposed design: the render rises out of its frame (3D tilt) */
+.mz .pc.rise{perspective:1100px;display:block;position:relative}
+.mz .pc.rise .im{aspect-ratio:3/4;position:relative;overflow:visible;border:0;background:none;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--e);margin-top:18%}
+.mz .pc.rise .fr{position:absolute;inset:0;background:linear-gradient(165deg,var(--sf) 20%,var(--sand));border:1px solid var(--ln)}
+.mz .pc.rise .fr::after{content:"";position:absolute;inset:8px;border:1px solid rgba(201,180,138,.45)}
+.mz .pc.rise .btw{position:absolute;inset-inline:0;bottom:5%;height:110%;transform:translateZ(36px);transition:transform .8s var(--e);pointer-events:none;transform-style:preserve-3d}
+.mz .pc.rise:hover .btw{transform:translateZ(80px) translateY(-4%) scale(1.05)}
+.mz .pc.rise .btw .bt{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);transition:opacity .7s var(--e);filter:drop-shadow(0 26px 22px rgba(28,32,20,.18))}
+.mz .pc.rise .t2{opacity:0}.mz .pc.rise:hover .t1{opacity:0}.mz .pc.rise:hover .t2{opacity:1}
+.mz .pc.rise .ring,.mz .pc.rise .av{position:absolute;top:12px;inset-inline-end:12px;z-index:2;transform:translateZ(50px)}
+.mz .pc.rise .ring{width:54px;height:54px;background:var(--sf);border-radius:50%}.mz .pc.rise .ring b{font-size:15px}
+.mz .pc.rise .b{display:block;margin-top:16px;color:var(--mut);font:400 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+[dir=rtl] .mz .pc.rise .b{font-family:var(--sans);letter-spacing:0;font-size:12.5px}
+.mz .pc.rise h3{margin:4px 0;font:400 21px/1.2 var(--disp)}.mz .pc.rise .pr{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.mz .pc.rise h3{font-size:17px}}
+
+/* product gallery: live 3D from the proposed design + photo views */
+.mz .gal .main{background:radial-gradient(120% 90% at 50% 30%,var(--sf),var(--sand))}
+.mz .v3 canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab}.mz .v3 canvas:active{cursor:grabbing}
+.mz .v3 .fb{position:absolute;left:50%;bottom:6%;height:84%;transform:translateX(-50%);transition:opacity .8s}
+.mz .v3.live .fb{opacity:0}
+.mz .gal .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.mz .gal .still.cut{object-fit:contain;padding:8%}
+.mz .thumbs .ph-t{padding:0;overflow:hidden;position:relative}.mz .thumbs .ph-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
