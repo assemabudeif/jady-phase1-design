@@ -6,55 +6,40 @@
 <title>JADY — تفاصيل الطلب</title>
 <meta name="description" content="تتبع الطلب والفاتورة والإرجاع.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/v2/jady.css">
+<link rel="stylesheet" href="assets/v2/maison.css">
 <script src="assets/v2/jady.js"></script>
+<script src="assets/v2/maison.js" defer></script>
+<script src="assets/v2/catalog-data.js"></script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="assets/v2/jady-3d.js"></script>
 
 </head>
-<body>
+<body class="mz">
 <a class="sr" href="#main">انتقلي إلى المحتوى</a>
-<header class="hdr">
-  <div class="wrap in">
-    <nav aria-label="القائمة الرئيسية">
-      <a href="02-catalog.html">العناية بالبشرة</a><a href="02-catalog.html">العناية بالشعر</a><a href="02-catalog.html">الفيتامينات والعافية</a><a href="04-auth.html?from=quiz" style="color:var(--chT)">الاستشارة الذكية</a>
-    </nav>
-    <button class="ic menu-b" data-menu="drawer" aria-expanded="false" aria-controls="drawer" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
-    <a href="index.html" class="wm" aria-label="JADY"><b>JADY</b><small>جادي</small></a>
-    <div class="end">
-      <a class="ic hide-s" href="02-catalog.html" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></a>
-      <a class="ic hide-s" href="11-profile.html" aria-label="حسابي"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
-      <a class="ic" href="07-cart.html" aria-label="الحقيبة"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt">3</span></a>
-      <a class="lang" href="13-order-en.html" hreflang="en" lang="en">EN</a>
-    </div>
-  </div>
-</header>
-<div class="drawer" id="drawer" role="dialog" aria-label="القائمة">
-  <button class="ic" data-menu="drawer" aria-label="إغلاق" style="align-self:flex-end"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <a href="02-catalog.html">العناية بالبشرة</a><a href="02-catalog.html">العناية بالشعر</a><a href="02-catalog.html">الفيتامينات والعافية</a><a href="04-auth.html?from=quiz">الاستشارة الذكية</a><a href="11-profile.html">حسابي</a>
-</div>
+<div class="clim" id="clim" role="note"><span class="lab" id="climT"></span></div>
+<header class="mz-h over" id="hdr"><div class="wrap hd">
+<div class="s"><button class="ic menu-b" data-menu="drawer" aria-expanded="false" aria-controls="drawer" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button><a class="ic hide-s" href="02-catalog.html" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></a><a class="lang" href="13-order-en.html" lang="en">EN</a></div>
+<a href="13-order.html" aria-label="JADY" style="display:flex;justify-content:center"><span class="lm-mark "><svg viewBox="30 3 140 205" aria-hidden="true"><path d="M100 8 C107.7 54.2 164 74 164 140 A64 64 0 0 1 36 140 C36 74 92.3 54.2 100 8 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M100 22 C106.7 63.3 156 81 156 140 A56 56 0 0 1 44 140 C44 81 93.3 63.3 100 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity=".7"/><path d="M90 100 H124 V103 H90 Z M106 103 H118 V150 C118 168 108 178 96 178 C89 178 85 175 82 171 L86 168 C88 171 91 172 94 172 C101 172 106 165 106 152 Z" fill="currentColor"/></svg><b>JADY</b></span></a>
+<div class="s e"><a class="ic" href="11-profile.html" aria-label="حسابي"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a><a class="ic hide-s" href="12-favorites.html" aria-label="المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></a><a class="ic" href="07-cart.html" aria-label="الحقيبة"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt">3</span></a></div></div>
+<nav class="mn" id="mn" aria-label="القائمة الرئيسية"><a href="02-catalog.html" data-m="skin">العناية بالبشرة</a><a href="02-catalog.html" data-m="">العناية بالشعر</a><a href="02-catalog.html" data-m="">الفيتامينات والعافية</a><a href="04-auth.html?from=quiz" data-m="">الاستشارة</a><a href="02-catalog.html" data-m="">الأتيليه</a><a href="14-help.html" data-m="">الدار</a><a href="14-help.html" data-m="">حكايات</a><a href="10-subscription.html" data-m="">العضوية</a><i class="uline" id="ul"></i><div class="mega" id="mega"><div><h4>حسب الاحتياج</h4><a href="02-catalog.html">الجفاف</a><a href="02-catalog.html">الحساسية</a><a href="02-catalog.html">البقع الداكنة</a><a href="02-catalog.html">اللمعان والمسام</a></div><div><h4>حسب نوع البشرة</h4><a href="02-catalog.html">جافة</a><a href="02-catalog.html">دهنية</a><a href="02-catalog.html">مختلطة</a><a href="02-catalog.html">حساسة</a></div><div><h4>حسب الفئة</h4><a href="02-catalog.html">منظّفات</a><a href="02-catalog.html">سيروم</a><a href="02-catalog.html">مرطّبات</a><a href="02-catalog.html">واقي الشمس</a></div><div><h4>حسب خطوة الروتين</h4><a href="02-catalog.html">التنظيف</a><a href="02-catalog.html">العناية المركّزة</a><a href="02-catalog.html">الترطيب</a><a href="02-catalog.html">الحماية</a></div><a class="ft" href="04-auth.html?from=quiz"><img src="assets/v2/img/s1.webp" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="lab" style="position:absolute;bottom:12px;inset-inline-start:14px;color:var(--ol2)">ابدئي استشارتكِ ←</span></a></div></nav></header>
+<div class="drawer" id="drawer" role="dialog" aria-label="القائمة"><button class="ic" data-menu="drawer" aria-label="إغلاق" style="align-self:flex-end"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><a href="index.html">الرئيسية</a><a href="02-catalog.html">العناية بالبشرة</a><a href="02-catalog.html">العناية بالشعر</a><a href="02-catalog.html">الفيتامينات والعافية</a><a href="04-auth.html?from=quiz">الاستشارة</a><a href="09-consultations.html">استشاراتي</a><a href="15-loyalty.html">النقاط</a><a href="10-subscription.html">العضوية</a><a href="14-help.html">المساعدة</a></div>
 
 <main id="main" class="wrap pg">
-<header class="ph"><a href="11-profile.html" class="mut" style="font-size:14px">→ طلباتي</a><h1>الطلب [رقم الطلب]</h1><p class="mut">19 ديسمبر 2026 · توصيل إلى المنزل · دبي</p></header>
+<header class="ph mzph"><div data-3d="ambient" class="scene phs" aria-hidden="true"></div><a href="11-profile.html" class="mut" style="font-size:14px">→ طلباتي</a><h1>الطلب [رقم الطلب]</h1><p class="mut">19 ديسمبر 2026 · توصيل إلى المنزل · دبي</p></header>
 <div class="co" style="padding-top:0"><div style="display:flex;flex-direction:column;gap:24px">
 <section class="card"><h2 style="font-size:26px;margin-bottom:16px">حالة الطلب</h2><ol class="timeline"><li class="done"><b>تم الطلب</b><p class="mut" style="font-size:13px">12:40 م</p></li><li class="done"><b>قيد التجهيز</b><p class="mut" style="font-size:13px">1:10 م</p></li><li class="done"><b>مع السائق</b><p class="mut" style="font-size:13px">5:30 م · يصلكِ بين 6 و9 مساءً</p></li><li><b>تم التسليم</b><p class="mut" style="font-size:13px">يُؤكَّد برمز أو توقيع عند الاستلام</p></li></ol></section>
 <section class="card"><h2 style="font-size:26px;margin-bottom:8px">طلب إرجاع أو استبدال</h2><p class="mut" style="margin-bottom:12px">اختاري المنتج والسبب. نفحص المرتجع قبل الاسترداد، ويعود المبلغ لطريقة الدفع الأصلية أو كرصيد في حسابكِ. مدة الإرجاع: [المدة المعتمدة].</p>
 <form class="form" onsubmit="event.preventDefault();JADY.toast(this.dataset.ok)" data-ok="استلمنا طلب الإرجاع"><label>المنتج<select class="fld"><option>منظّف لطيف للبشرة الحساسة</option><option>سيروم الترطيب العميق</option><option>كريم حاجز البشرة</option></select></label><label>السبب<select class="fld"><option>سليم ومغلق</option><option>وصل تالفًا</option><option>مفتوح ولم يناسبني</option></select></label><button class="btn p full" style="width:fit-content">أرسلي الطلب</button></form></section></div>
 <aside class="card sum"><h2>المنتجات</h2><div class="li"><svg class="x" width="30" height="54" viewBox="0 0 60 106" aria-hidden="true"><rect x="20" y="2" width="20" height="16" rx="2" fill="#E7E2D8"/><rect x="8" y="18" width="44" height="86" rx="9" fill="#F5F1EA"/><rect x="14" y="48" width="32" height="26" fill="#FBF8F1" opacity=".75"/></svg><span style="font:400 17px/1.3 var(--disp)">منظّف لطيف للبشرة الحساسة</span><span>89 د.إ</span></div><div class="li"><svg class="x" width="30" height="54" viewBox="0 0 60 106" aria-hidden="true"><rect x="20" y="2" width="20" height="16" rx="2" fill="#1F2A2E"/><rect x="8" y="18" width="44" height="86" rx="9" fill="#DDE3E2"/><rect x="14" y="48" width="32" height="26" fill="#FBF8F1" opacity=".75"/></svg><span style="font:400 17px/1.3 var(--disp)">سيروم الترطيب العميق</span><span>145 د.إ</span></div><div class="li"><svg class="x" width="30" height="54" viewBox="0 0 60 106" aria-hidden="true"><rect x="20" y="2" width="20" height="16" rx="2" fill="#C9B48A"/><rect x="8" y="18" width="44" height="86" rx="9" fill="#F3EEE6"/><rect x="14" y="48" width="32" height="26" fill="#FBF8F1" opacity=".75"/></svg><span style="font:400 17px/1.3 var(--disp)">كريم حاجز البشرة</span><span>79 د.إ</span></div><div class="row"><span>المجموع</span><span>313 د.إ</span></div><div class="row mut"><span>التوصيل</span><span>مجاني</span></div><div class="row total"><span>الإجمالي</span><span>313 د.إ</span></div><p class="mut" style="font-size:13px">Apple Pay · شامل الضريبة</p><button class="btn wide" data-toast="الفاتورة متاحة في حسابكِ">تنزيل الفاتورة الضريبية</button><a class="btn p wide" href="07-cart.html">إعادة الطلب</a><a class="btn wide" href="14-help.html">تواصلي معنا</a></aside></div>
 </main>
-<footer class="ftr">
-  <div class="wrap">
-    <div class="g g4">
-      <div><div class="wm" style="align-items:flex-start"><b style="margin:0">JADY</b></div><p style="opacity:.8;margin-top:10px">دار عناية بالجمال · الإمارات</p></div>
-      <div><h5>الدار</h5><a href="14-help.html">من نحن</a><a href="14-help.html">وعد الحياد</a><a href="14-help.html">الخصوصية</a></div>
-      <div><h5>المساعدة</h5><a href="14-help.html">التوصيل</a><a href="14-help.html">الإرجاع والاستبدال</a><a href="14-help.html">تواصلي عبر واتساب</a></div>
-      <div><h5>طرق الدفع</h5><p>Apple Pay · Google Pay · tabby · tamara</p><p>الدفع عند الاستلام حسب المنطقة</p>
-        <h5 style="margin-top:18px">الضوء</h5>
-        <div class="lights" role="group" aria-label="الضوء"><button data-light-set="morning" aria-pressed="false">الصباح</button><button data-light-set="maghrib" aria-pressed="false">المغرب</button><button data-light-set="night" aria-pressed="false">الليل</button></div>
-      </div>
-    </div>
-    <div class="bt"><span>منتجات تجميل وعناية فقط. اقتراحاتنا لا تغني عن استشارة طبية.</span><span>© 2026 JADY · الأسماء والأسعار والأرقام بيانات توضيحية</span></div>
-  </div>
-</footer>
+<footer class="mzf"><div class="wrap"><div class="g"><div><span class="lm-mark "><svg viewBox="30 3 140 205" aria-hidden="true"><path d="M100 8 C107.7 54.2 164 74 164 140 A64 64 0 0 1 36 140 C36 74 92.3 54.2 100 8 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M100 22 C106.7 63.3 156 81 156 140 A56 56 0 0 1 44 140 C44 81 93.3 63.3 100 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity=".7"/><path d="M90 100 H124 V103 H90 Z M106 103 H118 V150 C118 168 108 178 96 178 C89 178 85 175 82 171 L86 168 C88 171 91 172 94 172 C101 172 106 165 106 152 Z" fill="currentColor"/></svg><b>JADY</b></span><h5 style="margin-top:28px">تصلكِ رسائلنا</h5><form id="nf"><label class="sr" for="nfe">بريدكِ الإلكتروني</label><input id="nfe" type="email" placeholder="بريدكِ الإلكتروني"></form><div class="pm"><span>Apple Pay</span><span>Google Pay</span><span>tabby</span><span>tamara</span><span>VISA</span><span>الدفع عند الاستلام</span></div></div>
+<div><h5>الدار</h5><a href="14-help.html">حكايتنا</a><a href="14-help.html">وعد الحياد</a><a href="14-help.html">الخصوصية</a></div><div><h5>العناية</h5><a href="14-help.html">التوصيل</a><a href="14-help.html">الإرجاع</a><a href="14-help.html">قسّميها على 4 مع تابي</a><a href="14-help.html">تواصلي معنا</a></div><div><h5>اكتشفي</h5><a href="02-catalog.html">الأتيليه</a><a href="14-help.html">حكايات</a><a href="10-subscription.html">العضوية</a></div></div>
+<div class="fb"><span>منتجات تجميلية فقط. نصيحتنا لا تغني عن استشارة طبية.</span><div><span class="lab" style="color:#D8C08F">الضوء</span><div class="lights" style="margin-top:8px"><button data-light-set="morning" aria-pressed="false">الصباح</button><button data-light-set="maghrib" aria-pressed="false">المغرب</button><button data-light-set="night" aria-pressed="false">الليل</button></div></div><span>© 2026 JADY Health &amp; Beauty · دبي</span></div></div></footer>
+<div class="grain" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
 
 </body>
 </html>

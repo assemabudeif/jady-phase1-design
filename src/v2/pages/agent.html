@@ -1,9 +1,10 @@
 {{> head}}
+{{> three}}
 </head>
-<body>
-{{> header}}
+<body class="mz">
+{{> mzheader}}
 <main id="main" class="wrap pg">
-<header class="ph"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>{{aiBadge}}</span><h1>⟦مساعدة JADY الذكية|JADY AI assistant⟧</h1><p class="mut">⟦تحدّثي بكلماتكِ. تقترح المساعدة من المنتجات المتاحة فقط، وتأتي النسب والأسعار من محرك القواعد، ولا تدفع أو تؤكد طلبًا نيابة عنكِ.|Talk in your own words. Suggestions come only from available products; percents and prices come from the rules engine, and it never pays or places an order for you.⟧</p></header>
+<header class="ph mzph"><div data-3d="ambient" class="scene phs" aria-hidden="true"></div><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>{{aiBadge}}</span><h1>⟦مساعدة JADY الذكية|JADY AI assistant⟧</h1><p class="mut">⟦تحدّثي بكلماتكِ. تقترح المساعدة من المنتجات المتاحة فقط، وتأتي النسب والأسعار من محرك القواعد، ولا تدفع أو تؤكد طلبًا نيابة عنكِ.|Talk in your own words. Suggestions come only from available products; percents and prices come from the rules engine, and it never pays or places an order for you.⟧</p></header>
 <section class="card" style="display:flex;flex-direction:column;gap:18px">
 <div class="msgs" id="msgs" aria-live="polite">
 <div class="bub ai">⟦أهلًا! أخبريني عن بشرتكِ أو ما تبحثين عنه.|Hello! Tell me about your skin or what you’re looking for.⟧</div>
@@ -16,7 +17,7 @@
 <form id="cf" style="display:flex;gap:8px"><label class="sr" for="m">⟦رسالتكِ|Your message⟧</label><input id="m" class="fld" placeholder="⟦اكتبي رسالتكِ…|Type your message…⟧" autocomplete="off"><button class="btn p">⟦إرسال|Send⟧</button></form>
 <p class="mut" style="font-size:12px">⟦المحادثات تُراجع لضمان الجودة وتُحفظ حسب سياسة الاحتفاظ المعتمدة. لا مصطلحات علاجية ولا تشخيص.|Chats are reviewed for quality and kept per the approved retention policy. No therapeutic terms or diagnosis.⟧</p></section>
 </main>
-{{> footer}}
+{{> mzfooter}}
 <script>
 (function(){var ar=document.documentElement.lang==='ar',box=document.getElementById('msgs');
 function add(cls,txt){var d=document.createElement('div');d.className='bub '+cls;d.textContent=txt;box.appendChild(d);d.scrollIntoView({block:'nearest'})}

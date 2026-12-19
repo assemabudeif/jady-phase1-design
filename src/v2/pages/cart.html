@@ -1,9 +1,10 @@
 {{> head}}
+{{> three}}
 </head>
-<body>
-{{> header}}
+<body class="mz">
+{{> mzheader}}
 <main id="main" class="wrap pg">
-<header class="ph"><h1>⟦حقيبتكِ|Your bag⟧</h1><p class="mut">⟦السلة محفوظة على أجهزتكِ. التصفح والسلة متاحان للزائرة، وإتمام الطلب بعد التحقق برقم الهاتف.|Your bag is saved across devices. Guests can browse and fill the bag; checkout needs phone verification.⟧</p></header>
+<header class="ph mzph"><div data-3d="ambient" class="scene phs" aria-hidden="true"></div><h1>⟦حقيبتكِ|Your bag⟧</h1><p class="mut">⟦السلة محفوظة على أجهزتكِ. التصفح والسلة متاحان للزائرة، وإتمام الطلب بعد التحقق برقم الهاتف.|Your bag is saved across devices. Guests can browse and fill the bag; checkout needs phone verification.⟧</p></header>
 <div class="co" style="padding-top:0">
 <section><div id="rows"><div class="li" style="grid-template-columns:64px minmax(0,1fr) auto auto;padding:16px 0" data-p="89"><svg class="x" width="40" height="70" viewBox="0 0 60 106" aria-hidden="true"><rect x="20" y="2" width="20" height="16" rx="2" fill="#E7E2D8"/><rect x="8" y="18" width="44" height="86" rx="9" fill="#F5F1EA"/><rect x="14" y="48" width="32" height="26" fill="#FBF8F1" opacity=".75"/></svg><div><span class="b mut" style="font-size:12px">{{brand}}</span><h3 style="font-size:20px">⟦منظّف لطيف للبشرة الحساسة|Gentle cleanser, sensitive skin⟧</h3><span class="av ok" style="margin-top:6px">⟦متاح|In stock⟧</span></div><div class="qty"><button aria-label="⟦إنقاص|Decrease⟧" data-d="-1">−</button><span>1</span><button aria-label="⟦زيادة|Increase⟧" data-d="1">+</button></div><span class="lp" style="min-width:80px;text-align:end">⟦89 د.إ|AED 89⟧</span></div><div class="li" style="grid-template-columns:64px minmax(0,1fr) auto auto;padding:16px 0" data-p="145"><svg class="x" width="40" height="70" viewBox="0 0 60 106" aria-hidden="true"><rect x="20" y="2" width="20" height="16" rx="2" fill="#1F2A2E"/><rect x="8" y="18" width="44" height="86" rx="9" fill="#DDE3E2"/><rect x="14" y="48" width="32" height="26" fill="#FBF8F1" opacity=".75"/></svg><div><span class="b mut" style="font-size:12px">{{brand}}</span><h3 style="font-size:20px">⟦سيروم الترطيب العميق|Deep hydration serum⟧</h3><span class="av ok" style="margin-top:6px">⟦متاح|In stock⟧</span></div><div class="qty"><button aria-label="⟦إنقاص|Decrease⟧" data-d="-1">−</button><span>1</span><button aria-label="⟦زيادة|Increase⟧" data-d="1">+</button></div><span class="lp" style="min-width:80px;text-align:end">⟦145 د.إ|AED 145⟧</span></div><div class="li" style="grid-template-columns:64px minmax(0,1fr) auto auto;padding:16px 0" data-p="79"><svg class="x" width="40" height="70" viewBox="0 0 60 106" aria-hidden="true"><rect x="20" y="2" width="20" height="16" rx="2" fill="#C9B48A"/><rect x="8" y="18" width="44" height="86" rx="9" fill="#F3EEE6"/><rect x="14" y="48" width="32" height="26" fill="#FBF8F1" opacity=".75"/></svg><div><span class="b mut" style="font-size:12px">{{brand}}</span><h3 style="font-size:20px">⟦كريم حاجز البشرة|Barrier cream⟧</h3><span class="av lim" style="margin-top:6px">⟦كمية محدودة|Limited⟧</span></div><div class="qty"><button aria-label="⟦إنقاص|Decrease⟧" data-d="-1">−</button><span>1</span><button aria-label="⟦زيادة|Increase⟧" data-d="1">+</button></div><span class="lp" style="min-width:80px;text-align:end">⟦79 د.إ|AED 79⟧</span></div></div>
 <div class="card" style="margin-top:24px;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:24px">⟦أكملي روتينكِ|Complete your routine⟧</h2><div class="mini"><svg class="x" width="30" height="54" viewBox="0 0 60 106" aria-hidden="true"><rect x="20" y="2" width="20" height="16" rx="2" fill="#B98E52"/><rect x="8" y="18" width="44" height="86" rx="9" fill="#F0E6D2"/><rect x="14" y="48" width="32" height="26" fill="#FBF8F1" opacity=".75"/></svg><span>⟦واقي شمس سائل SPF50|Fluid sunscreen SPF50⟧ · ⟦135 د.إ|AED 135⟧</span><button class="btn sm" data-toast="{{added}}">{{add}}</button></div></div></section>
@@ -17,7 +18,7 @@
 <a class="btn p wide" href="{{@auth}}?from=checkout">⟦إتمام الطلب|Checkout⟧</a>
 <p class="sample">{{sample}}</p></aside></div>
 </main>
-{{> footer}}
+{{> mzfooter}}
 <script>
 (function(){var ar=document.documentElement.lang==='ar';
 function calc(){var s=0;document.querySelectorAll('#rows .li').forEach(function(r){var q=+r.querySelector('.qty span').textContent,p=+r.dataset.p;s+=p*q;r.querySelector('.lp').textContent=ar?(p*q)+' د.إ':'AED '+(p*q)});

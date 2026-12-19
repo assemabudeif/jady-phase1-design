@@ -1,0 +1,23 @@
+export const PROD = {
+1:{b:"La Roche-Posay",n:"Cicaplast Baume B5+",sub:"Soothing repairing balm",sz:"40 ml",ty:"tube",g:"#F4F2EE",c:"#F1EEE8",lb:"#1F5FA8"},
+2:{b:"La Roche-Posay",n:"Toleriane Hydrating Cleanser",sub:"Gentle face cleanser",sz:"200 ml",ty:"pump",g:"#F3F1EC",c:"#EEEBE4",lb:"#1F5FA8"},
+3:{b:"La Roche-Posay",n:"Anthelios UVMune 400",sub:"Invisible fluid SPF50+",sz:"50 ml",ty:"tube",g:"#F6F3EC",c:"#E39A2B",lb:"#D9821E"},
+4:{b:"La Roche-Posay",n:"Mela B3 Serum",sub:"Dark spot serum",sz:"30 ml",ty:"drop",g:"#F4F1EC",liq:"#F4EEE1",att:"#ffffff",c:"#1d1b18",capBlack:1,lb:"#6B4A2E"},
+5:{b:"Vichy",n:"Minéral 89 Booster",sub:"Hyaluronic acid booster",sz:"50 ml",ty:"drop",g:"#EEF2F3",liq:"#EDF3F5",att:"#ffffff",c:"#22262a",capBlack:1,lb:"#2B3135"},
+6:{b:"Avène",n:"Cicalfate+ Cream",sub:"Restorative protective cream",sz:"40 ml",ty:"tube",g:"#F5F3EF",c:"#F2EFEA",lb:"#4F7EAA"},
+7:{b:"CeraVe",n:"Moisturising Cream",sub:"Dry to very dry skin",sz:"340 g",ty:"jar",g:"#F7F5F0",c:"#2E64A0",lb:"#2E64A0"},
+8:{b:"Bioderma",n:"Sensibio H2O",sub:"Micellar water",sz:"250 ml",ty:"bottle",clear:1,g:"#F7ECEF",liq:"#F3E1E7",att:"#F3D5DE",c:"#E3B3C1",lb:"#B0647A"},
+9:{b:"SVR",n:"Sebiaclear Serum",sub:"Gluconolactone 14%",sz:"30 ml",ty:"drop",g:"#F2F5F0",liq:"#F1F5EE",att:"#ffffff",c:"#1d1b18",capBlack:1,lb:"#2E4A3A"},
+10:{b:"CeraVe",n:"Foaming Facial Cleanser",sub:"Normal to oily skin",sz:"236 ml",ty:"pump",g:"#F5F3EE",c:"#2E64A0",lb:"#2E64A0"},
+11:{b:"Vichy",n:"Liftactiv Hyalu B5 Serum",sub:"Hyaluronic acid serum",sz:"30 ml",ty:"drop",g:"#F3F1EB",liq:"#F2EEE5",att:"#ffffff",c:"#22262a",capBlack:1,lb:"#2B3135"},
+12:{b:"La Roche-Posay",n:"Retinol B3 Serum",sub:"Pure retinol serum",sz:"30 ml",ty:"drop",g:"#C8894A",att:"#8A4E1A",ad:.9,liq:"#E8BD80",c:"#1d1b18",capBlack:1,lb:"#6B4A2E"},
+13:{b:"Nuxe",n:"Huile Prodigieuse",sub:"Multi-purpose dry oil",sz:"100 ml",ty:"spray",g:"#F6E9C4",att:"#D9A440",ad:.8,liq:"#E2B356",metalCap:"#C9A25A",lb:"#8A6A2E"},
+14:{b:"Vichy",n:"Dercos Anti-Dandruff Shampoo",sub:"Normal to oily hair",sz:"200 ml",ty:"pump",g:"#F2F0EB",c:"#22262a",lb:"#22262a"},
+15:{b:"Kérastase",n:"Nutritive Bain Satin",sub:"Hydrating shampoo",sz:"250 ml",ty:"pump",g:"#E2DCEA",c:"#D8D0E4",lb:"#5B4A7A"},
+16:{b:"Kérastase",n:"Elixir Ultime Huile",sub:"Beautifying hair oil",sz:"100 ml",ty:"drop",g:"#EDC879",att:"#C98A20",ad:.7,liq:"#E0A23A",metalCap:"#C9A25A",lb:"#6A4A1A"},
+17:{b:"Bioderma",n:"Atoderm Intensive Baume",sub:"Ultra-soothing balm",sz:"500 ml",ty:"pump",g:"#F3F1EC",c:"#EFECE6",lb:"#B8902E"},
+18:{b:"Avène",n:"Thermal Spring Water",sub:"Soothing mist",sz:"150 ml",ty:"spray",g:"#F1EEE8",lb:"#4F7EAA"},
+serum:{id:'serum',b:"JADY",n:"Serum N°1",sub:"The hydration ritual",sz:"30 ml",ty:"drop",g:"#C98A47",att:"#7A4415",ad:.9,liq:"#E5B06C",metalCap:"#C9B48A",lb:"#4E5934",paper:"#F4EEE2"},
+creme:{id:'creme',b:"JADY",n:"La Crème",sub:"Barrier cream",sz:"50 ml",ty:"jar",g:"#F2EDE3",c:"#C9B48A",metalLid:1,metalCap:"#C9B48A",lb:"#4E5934"},
+};
+Object.keys(PROD).forEach(k=>{if(!PROD[k].id)PROD[k].id=+k});

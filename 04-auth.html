@@ -6,19 +6,22 @@
 <title>JADY — تسجيل الدخول برقم الهاتف</title>
 <meta name="description" content="سجّلي الدخول برمز تحقق يصل إلى هاتفكِ، بدون كلمة مرور.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/v2/jady.css">
+<link rel="stylesheet" href="assets/v2/maison.css">
 <script src="assets/v2/jady.js"></script>
+<script src="assets/v2/maison.js" defer></script>
+<script src="assets/v2/catalog-data.js"></script>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="assets/v2/jady-3d.js"></script>
 
 </head>
-<body>
+<body class="mz">
 <main id="main" class="split">
   <aside class="art">
     <div data-3d="ambient" class="scene" style="position:absolute;inset:0;z-index:0"><svg class="arch-fallback" viewBox="0 0 600 700" aria-hidden="true" style="inset-inline-end:10%"><path d="M300 30 C330 220 560 300 560 560 L560 700 L40 700 L40 560 C40 300 270 220 300 30Z" fill="none" stroke="#C9B48A" stroke-width="2"/></svg></div>
-    <a href="index.html" class="wm" style="align-items:flex-start;color:var(--chl)"><b style="margin:0">JADY</b></a>
+    <a href="index.html" aria-label="JADY"><span class="lm-mark "><svg viewBox="30 3 140 205" aria-hidden="true"><path d="M100 8 C107.7 54.2 164 74 164 140 A64 64 0 0 1 36 140 C36 74 92.3 54.2 100 8 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M100 22 C106.7 63.3 156 81 156 140 A56 56 0 0 1 44 140 C44 81 93.3 63.3 100 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity=".7"/><path d="M90 100 H124 V103 H90 Z M106 103 H118 V150 C118 168 108 178 96 178 C89 178 85 175 82 171 L86 168 C88 171 91 172 94 172 C101 172 106 165 106 152 Z" fill="currentColor"/></svg><b>JADY</b></span></a>
     <div style="display:flex;flex-direction:column;gap:10px;max-width:420px">
       <span class="lab" style="color:#D8C08F">لماذا نطلب الدخول؟</span>
       <p style="font:400 26px/1.4 var(--disp)">لنحفظ إجاباتكِ وروتينكِ وسلتكِ، فتكملين من حيث توقفتِ على أي جهاز.</p>

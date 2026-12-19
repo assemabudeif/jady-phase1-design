@@ -1,13 +1,14 @@
 {{> head}}
+{{> three}}
 </head>
-<body>
-{{> header}}
+<body class="mz">
+{{> mzheader}}
 <main id="main" class="wrap pg">
-<header class="ph"><span class="lab">⟦رسائل العناية|Care messages⟧</span><h1>⟦تذكيرات لطيفة لروتينكِ|Gentle reminders for your routine⟧</h1><p class="mut">⟦رسائل تشجيع وروتين حسب تصنيفكِ، بلا أي صياغة علاجية.|Encouragement and routine tips for your profile, never therapeutic wording.⟧</p></header>
+<header class="ph mzph"><div data-3d="ambient" class="scene phs" aria-hidden="true"></div><span class="lab">⟦رسائل العناية|Care messages⟧</span><h1>⟦تذكيرات لطيفة لروتينكِ|Gentle reminders for your routine⟧</h1><p class="mut">⟦رسائل تشجيع وروتين حسب تصنيفكِ، بلا أي صياغة علاجية.|Encouragement and routine tips for your profile, never therapeutic wording.⟧</p></header>
 <div class="layout" style="grid-template-columns:minmax(0,1fr) 320px"><section style="display:flex;flex-direction:column;gap:14px"><div class="toolbar"><p class="mut">⟦رسالتان جديدتان|2 new messages⟧</p><button class="btn sm" id="ra">⟦تعليم الكل كمقروء|Mark all read⟧</button></div><article class="card unread" style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="font-size:22px">⟦صباح التكييف الطويل|A long AC morning⟧</h3><span class="badge-n">⟦جديدة|New⟧</span></div><p class="mut">⟦رذاذ خفيف من المياه المعدنية فوق المكياج يعيد الإحساس بالانتعاش.|A light mist of mineral water over make-up brings back a fresh feel.⟧</p></article><article class="card unread" style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="font-size:22px">⟦تذكير الحماية|Protection reminder⟧</h3><span class="badge-n">⟦جديدة|New⟧</span></div><p class="mut">⟦جدّدي واقي الشمس عند الظهيرة إن كنتِ في الخارج.|Reapply sunscreen at midday if you’re outdoors.⟧</p></article><article class="card" style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="font-size:22px">⟦روتين المساء|Evening routine⟧</h3></div><p class="mut">⟦نظّفي بلطف، ثم رطّبي البشرة وهي رطبة قليلًا.|Cleanse gently, then moisturise while skin is slightly damp.⟧</p></article></section>
 <aside class="card side" style="position:static"><h2 style="font-size:24px">⟦التفضيلات|Preferences⟧</h2><div class="list"><div><span>⟦تذكير يومي|Daily reminder⟧</span><button class="toggle" data-toggle aria-pressed="true" aria-label="⟦تذكير يومي|Daily reminder⟧"><i></i></button></div><div><label for="tm">⟦الموعد|Time⟧</label><input id="tm" type="time" value="09:00" class="fld" style="width:auto;min-height:40px"></div><div><label for="qh">⟦ساعات الراحة|Quiet hours⟧</label><select id="qh" class="fld" style="width:auto;min-height:40px"><option>22:00 – 07:00</option><option>23:00 – 08:00</option></select></div><div><label for="fq">⟦عدد الرسائل|Messages per day⟧</label><select id="fq" class="fld" style="width:auto;min-height:40px"><option>1</option><option>2</option><option>3</option></select></div></div></aside></div>
 </main>
-{{> footer}}
+{{> mzfooter}}
 <script>
 document.getElementById('ra').addEventListener('click',function(){document.querySelectorAll('.unread').forEach(function(a){a.classList.remove('unread');var b=a.querySelector('.badge-n');b&&b.remove()})});
 </script>
