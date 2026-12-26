@@ -1,0 +1,24 @@
+{{> head}}
+<link rel="stylesheet" href="assets/v2/admin.css">
+</head>
+<body class="admin">
+{{> logodefs}}
+<a class="sr" href="#main">{{skip}}</a>
+<div class="adm">
+  <nav aria-label="⟦قائمة الصيدلية|Pharmacy menu⟧" id="admnav">
+    <a href="{{self}}" class="alogo">{{> logo}}<small>⟦حساب الصيدلية|Pharmacy account⟧</small></a>
+    <button type="button" data-v="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9zM7 6h10l-1 15H8z"/></svg>⟦منتجات الصيدلية|Our products⟧</button>
+    <button type="button" data-v="form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>⟦إضافة منتج|Add a product⟧</button>
+    <button type="button" data-v="excel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>⟦رفع Excel|Upload Excel⟧</button>
+    <button type="button" data-v="team"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5"/></svg>⟦حسابات الموظفين|Staff accounts⟧</button>
+  </nav>
+  <main id="main" data-ph="portal">
+<div class="card" style="padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label for="pwho" style="font-size:13px">⟦للعرض فقط، الدخول كحساب|Demo only, sign in as⟧</label><select class="selbox" id="pwho"></select><a class="btn sm" href="{{@admin-pharmacies}}">⟦تغيير الصلاحيات من الإدارة|Change permissions in admin⟧</a><a class="lang" href="{{other}}" lang="{{otherLang}}" style="display:inline-grid;place-items:center;border:1px solid var(--line)">{{otherLabel}}</a></div>
+<div><p class="mut" style="font-size:13px"><bdi id="pname"></bdi> · <bdi id="pacc"></bdi></p><h1 style="font-size:28.8px" id="ph1" tabindex="-1"></h1><p class="sample">⟦مقترح للمرحلة الأولى بانتظار الموافقة المكتوبة · بيانات توضيحية محفوظة على هذا الجهاز فقط|Phase 1 proposal, waiting for written approval · sample data kept on this device only⟧</p></div>
+<p class="err" id="poff" role="status" hidden>⟦الصيدلية موقوفة من إدارة چادي؛ العرض متاح والإضافة متوقفة.|JADY has suspended this pharmacy; you can view items but not add any.⟧</p>
+<section class="card" id="pbody" style="display:flex;flex-direction:column;gap:14px;padding:20px"></section>
+  </main>
+</div>
+<script src="assets/v2/pharmacy.js"></script>
+</body>
+</html>
