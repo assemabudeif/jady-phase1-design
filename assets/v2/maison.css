@@ -139,12 +139,18 @@ body.mz{overflow-x:clip}
 .mz .pk:hover .pk-a,.mz .pk:focus-within .pk-a{opacity:1;transform:none}.mz .pk-a:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
 @media(hover:none){.mz .pk-a{opacity:1;transform:none}}
 @media(max-width:600px){.mz .pk-c{padding:0 10px 16px;border-radius:16px}.mz .pk-h{width:38px;height:38px;top:6px;inset-inline-end:6px}.mz .pk-m{top:8px;inset-inline-start:8px;font-size:12px;padding:4px 9px}.mz .pk-s{font-size:13px;padding:5px 12px}.mz .pk-meta{font-size:10px}.mz .pk-p{font-size:17px}}
-/* featured row (home) */
-.mz .featrow{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*22px)/4);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 8px;scrollbar-width:none}
+/* featured row (home): whole cards per page. The padding (cancelled by the margin) leaves room for the lifted pack and card shadow, which overflow would clip. */
+.mz .feat{position:relative}
+.mz .featrow{--n:4;--gp:22px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--n) - 1)*var(--gp))/var(--n));gap:var(--gp);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:44px 18px 60px;scroll-padding-inline:18px;margin:-24px -18px -34px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
 .mz .featrow::-webkit-scrollbar{display:none}.mz .featrow>*{scroll-snap-align:start}
-@media(max-width:1000px){.mz .featrow{grid-auto-columns:calc((100% - 2*18px)/3);gap:18px}}
-@media(max-width:700px){.mz .featrow{grid-auto-columns:calc((100% - 14px)/2);gap:14px}}
-.mz .dots{display:flex;justify-content:center;gap:10px;margin-top:26px}.mz .dots i{width:28px;height:3px;border-radius:2px;background:var(--line);transition:background .4s,width .4s}.mz .dots i.on{background:var(--text);width:42px}
+.mz .featrow.drag{scroll-snap-type:none;user-select:none}.mz .featrow.drag *{cursor:grabbing}
+.mz .featrow:focus-visible{outline:2px solid var(--primary);outline-offset:-6px;border-radius:18px}
+.mz .fa{position:absolute;top:58%;z-index:4;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--surface,#fff);color:var(--text);box-shadow:0 10px 26px -10px rgba(43,31,25,.4);transition:opacity .3s,transform .4s var(--e)}
+.mz .fa.p{inset-inline-start:-24px}.mz .fa.n{inset-inline-end:-24px}.mz .fa:hover{transform:scale(1.06)}.mz .fa[aria-disabled=true]{opacity:0;pointer-events:none}
+.mz .fdots{display:flex;justify-content:center;margin-top:22px}.mz .fdots button{padding:12px 5px;min-height:27px}.mz .fdots i{display:block;width:28px;height:3px;border-radius:2px;background:var(--line);transition:background .4s,width .4s}.mz .fdots [aria-current] i{background:var(--text);width:42px}
+@media(max-width:1000px){.mz .featrow{--n:3;--gp:18px}}
+@media(max-width:700px){.mz .featrow{--n:2;--gp:14px}}
+@media(hover:none),(max-width:1000px){.mz .fa{display:none}}
 .mz .btn-o{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 40px;border:1.5px solid var(--primary);border-radius:var(--r);font:500 15px var(--sans);color:var(--text);transition:background .4s,color .4s}
 .mz .btn-o:hover{background:var(--primary);color:var(--on-primary)}
 .mz .pk{display:flex;flex-direction:column}
