@@ -40,7 +40,7 @@ function card(p,href,o){o=o||{};var av=p.av||'ok',L=ar()?0:1,u=href+'?id='+p.id;
  '<p class="pk-meta"><span>'+p.b+'</span><i>/</i><span dir="ltr">'+p.sz+'</span><i>/</i><span>'+CATN[p.cat][L]+'</span></p>'+
  '<h3><a href="'+u+'" dir="auto">'+p.n+'</a></h3>'+
  '<p class="pk-p">'+aed(p.pr)+(p.was?' <s>'+aed(p.was)+'</s> <b>'+Math.round((1-p.pr/p.was)*100)+'%</b>':'')+'</p>'+
- '<button class="pk-a" type="button" data-toast="'+(ar()?'أُضيف إلى الحقيبة':'Added to your bag')+'">'+(ar()?'أضيفي إلى الحقيبة':'Add to bag')+'</button>'+
+ '<button class="pk-a" type="button" data-toast="'+(ar()?'أُضيف إلى الحقيبة':'Added to your bag')+'">'+(ar()?'إضافة إلى الحقيبة':'Add to bag')+'</button>'+
  '</div></div>'}
 function byId(id){for(var i=0;i<P.length;i++)if(P[i].id==id)return P[i];return null}
 /* card tilt: the product rises out of its frame and follows the pointer */

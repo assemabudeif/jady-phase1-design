@@ -33,7 +33,7 @@
     </section>
     <section class="qbox" id="busy" hidden role="status" style="align-items:center;text-align:center">
       <div class="fluid" aria-hidden="true"><svg class="f1" viewBox="0 0 150 120"><use href="#jarcs" x="10" y="36" width="115" height="52" transform="rotate(-62 68 62)"/></svg><svg class="f2" viewBox="0 0 150 120"><path transform="translate(22 10) rotate(-62 60 50) scale(1.25) translate(-164 -66)" fill="none" stroke="#C59061" stroke-width=".9" d="M187.28 85.86C177.34 93.63 171.17 104.85 166.07 116.37C182.01 100.59 202.88 93.63 225.06 99.32C236.25 102.34 245.43 108.16 253.76 116.12C247.31 101.73 239.71 87.93 225.27 81.35C220.28 79.08 215.04 77.96 209.87 77.96C201.84 77.96 193.94 80.65 187.28 85.86Z"/></svg></div>
-      <h1 id="busyH" tabindex="-1">⟦نطابق إجاباتكِ مع المنتجات…|Matching your answers to the products…⟧</h1>
+      <h1 id="busyH" tabindex="-1">⟦نطابق إجاباتك مع المنتجات…|Matching your answers to the products…⟧</h1>
     </section>
     <section class="qbox" id="done" hidden>
       <div class="ring" data-n="100" style="width:96px;height:96px"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="tr" cx="36" cy="36" r="32"/><circle class="pr" cx="36" cy="36" r="32"/></svg><b>100<small>%</small></b></div>
@@ -48,15 +48,15 @@
 (function(){
   var ar=document.documentElement.lang==='ar',L=ar?2:1;
   var CON=[['dry','Dryness','الجفاف'],['sens','Sensitivity','الحساسية'],['spots','Dark spots','البقع الداكنة'],['oily','Shine & pores','اللمعان والمسام'],['dand','Flaky scalp','قشرة فروة الرأس'],['hair','Dry, frizzy hair','الشعر الجاف والمتطاير']];
-  var FOL={dry:['Is the dryness with visible flaking?','هل يصاحب الجفافَ تقشّرٌ ظاهر؟',[['y','Yes, flaking','نعم، تقشّر'],['n','Just tightness','شدّ فقط']]],sens:['When does the redness appear?','متى يظهر الاحمرار؟',[['heat','With heat & sun','مع الحرارة والشمس'],['prod','With new products','مع المنتجات الجديدة']]],spots:['Where are the spots most visible?','أين تظهر البقع أكثر؟',[['cheek','Cheeks & forehead','الخدّان والجبهة'],['lip','Above the lip','فوق الشفة']]],oily:['When does the shine begin?','متى يبدأ اللمعان؟',[['noon','By midday','عند الظهر'],['early','Within an hour','خلال ساعة']]],dand:['How do the flakes look?','كيف تبدو القشور؟',[['dry','Small & dry','صغيرة وجافة'],['oil','Larger & oily','أكبر ودهنية']]],hair:['How is your hair styled?','كيف تعتنين بشعركِ؟',[['col','Coloured or straightened','مصبوغ أو مفرود'],['nat','Natural','طبيعي']]]};
-  var Q=[{id:'track',t:['Which path would you like?','أيّ مسار تفضّلين؟'],h:['Each path has its own short questions, eight at most.','لكل مسار أسئلته القصيرة الخاصة، ثمانية على الأكثر.'],o:[['skin','Skin & beauty','البشرة والجمال'],['vit','Vitamins & wellness','الفيتامينات والعافية']]},
-    {id:'feel',t:['Two hours after cleansing, your skin feels…','بعد ساعتين من غسل وجهكِ، تشعرين أن بشرتكِ…'],o:[['ok','Comfortable','مريحة'],['dry','Tight','مشدودة'],['oily','Shiny all over','لامعة في كل مكان'],['combo','Shiny in the T-zone','لامعة في منطقة T']]},
-    {id:'sens',t:['Do new products make your skin sting or redden?','هل تسبّب لكِ المنتجات الجديدة لسعًا أو احمرارًا؟'],o:[['often','Often','غالبًا'],['some','Sometimes','أحيانًا'],['rare','Rarely','نادرًا']]},
-    {id:'con',multi:1,t:['What would you love to change?','ما الذي تودّين تغييره؟'],h:['Choose up to three.','اختاري حتى ثلاثة.'],o:CON},
+  var FOL={dry:['Is the dryness with visible flaking?','هل يصاحب الجفافَ تقشّرٌ ظاهر؟',[['y','Yes, flaking','نعم، تقشّر'],['n','Just tightness','شدّ فقط']]],sens:['When does the redness appear?','متى يظهر الاحمرار؟',[['heat','With heat & sun','مع الحرارة والشمس'],['prod','With new products','مع المنتجات الجديدة']]],spots:['Where are the spots most visible?','أين تظهر البقع أكثر؟',[['cheek','Cheeks & forehead','الخدّان والجبهة'],['lip','Above the lip','فوق الشفة']]],oily:['When does the shine begin?','متى يبدأ اللمعان؟',[['noon','By midday','عند الظهر'],['early','Within an hour','خلال ساعة']]],dand:['How do the flakes look?','كيف تبدو القشور؟',[['dry','Small & dry','صغيرة وجافة'],['oil','Larger & oily','أكبر ودهنية']]],hair:['How is your hair styled?','كيف حال شعرك؟',[['col','Coloured or straightened','مصبوغ أو مفرود'],['nat','Natural','طبيعي']]]};
+  var Q=[{id:'track',t:['Which path would you like?','ما المسار المفضّل لديك؟'],h:['Each path has its own short questions, eight at most.','لكل مسار أسئلته القصيرة الخاصة، ثمانية على الأكثر.'],o:[['skin','Skin & beauty','البشرة والجمال'],['vit','Vitamins & wellness','الفيتامينات والعافية']]},
+    {id:'feel',t:['Two hours after cleansing, your skin feels…','بعد ساعتين من غسل الوجه، تكون بشرتك…'],o:[['ok','Comfortable','مريحة'],['dry','Tight','مشدودة'],['oily','Shiny all over','لامعة في كل مكان'],['combo','Shiny in the T-zone','لامعة في منطقة T']]},
+    {id:'sens',t:['Do new products make your skin sting or redden?','هل تسبّب لك المنتجات الجديدة لسعًا أو احمرارًا؟'],o:[['often','Often','غالبًا'],['some','Sometimes','أحيانًا'],['rare','Rarely','نادرًا']]},
+    {id:'con',multi:1,t:['What would you love to change?','ما الأولوية لديك؟'],h:['Choose up to three.','يمكن اختيار ثلاثة على الأكثر.'],o:CON},
     {id:'fol'},
-    {id:'ac',t:['Hours in air-conditioning each day','كم ساعة تقضين تحت التكييف يوميًا؟'],o:[['0','0–2 hours','0–2 ساعة'],['3','3–5 hours','3–5 ساعات'],['6','6–8 hours','6–8 ساعات'],['9','9 hours or more','9 ساعات فأكثر']]},
+    {id:'ac',t:['Hours in air-conditioning each day','كم ساعة تحت التكييف يوميًا؟'],o:[['0','0–2 hours','0–2 ساعة'],['3','3–5 hours','3–5 ساعات'],['6','6–8 hours','6–8 ساعات'],['9','9 hours or more','9 ساعات فأكثر']]},
     {id:'tex',t:['The texture you love','القوام الذي تحبّينه'],o:[['gel','Gel','جل'],['light','Light cream','كريم خفيف'],['rich','Rich cream','كريم غني']]},
-    {id:'photo',t:['Add a photo to refine the result?','هل تضيفين صورة لتحسين النتيجة؟'],h:['Optional.','اختياري.'],o:[]}];
+    {id:'photo',t:['Add a photo to refine the result?','إضافة صورة لتحسين النتيجة؟'],h:['Optional.','اختياري.'],o:[]}];
   var N=Q.length,i=0,a={con:[]},$=function(id){return document.getElementById(id)};
   try{var saved=JSON.parse(sessionStorage.getItem('jady.q')||'null');if(saved){a=saved.a;i=saved.i}}catch(e){}
   function save(){try{sessionStorage.setItem('jady.q',JSON.stringify({a:a,i:i}))}catch(e){}}
@@ -67,7 +67,7 @@
     var box=$('qo');box.innerHTML='';box.setAttribute('role','group');box.setAttribute('aria-label',title);
     optsOf(q).forEach(function(o){var b=document.createElement('button');b.type='button';b.className='op';var on=q.multi?a.con.indexOf(o[0])>=0:a[q.id]===o[0];b.setAttribute('aria-pressed',String(on));
       b.innerHTML='<span></span><span class="ck" aria-hidden="true"></span>';b.firstChild.textContent=o[L];
-      b.addEventListener('click',function(){if(q.multi){var k=a.con.indexOf(o[0]);if(k>=0)a.con.splice(k,1);else if(a.con.length<3)a.con.push(o[0]);else{JADY.toast(ar?'اختاري حتى ثلاثة':'Up to three');return}}else a[q.id]=o[0];save();render()});box.appendChild(b)});
+      b.addEventListener('click',function(){if(q.multi){var k=a.con.indexOf(o[0]);if(k>=0)a.con.splice(k,1);else if(a.con.length<3)a.con.push(o[0]);else{JADY.toast(ar?'يمكن اختيار ثلاثة على الأكثر':'Up to three');return}}else a[q.id]=o[0];save();render()});box.appendChild(b)});
     $('ff').hidden=q.id!=='tex';$('photo').hidden=q.id!=='photo';$('vitNote').hidden=!(q.id==='track'&&a.track==='vit');
     var can=q.id==='photo'||(q.multi?a.con.length>0:a[q.id]!==undefined);$('nx').disabled=!can;
     $('nx').textContent=i===N-1?'{{finish}}':'{{next}}';$('bk').style.visibility=i?'visible':'hidden';

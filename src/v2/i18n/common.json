@@ -1,7 +1,7 @@
 {
   "fontSub": {"ar": "arabic", "en": "latin"},
 "skip": {
-"ar": "انتقلي إلى المحتوى",
+"ar": "انتقال إلى المحتوى",
 "en": "Skip to content"
 },
 "navL": {
@@ -85,7 +85,7 @@
 "en": "Returns & exchange"
 },
 "f2c": {
-"ar": "تواصلي عبر واتساب",
+"ar": "تواصل عبر واتساب",
 "en": "WhatsApp us"
 },
 "f3": {
@@ -113,8 +113,8 @@
 "en": "Night"
 },
 "fNote": {
-"ar": "منتجات تجميل وعناية فقط. اقتراحاتنا لا تغني عن استشارة طبية.",
-"en": "Beauty and care products only. Our suggestions do not replace medical advice."
+"ar": "منتجات للعناية والتجميل فقط.",
+"en": "Beauty and care products only."
 },
 "sampleAll": {
 "ar": "الأسماء والأسعار والأرقام بيانات توضيحية",
@@ -149,15 +149,15 @@
 "en": "Unavailable"
 },
 "add": {
-"ar": "أضيفي",
+"ar": "إضافة",
 "en": "Add"
 },
 "addBag": {
-"ar": "أضيفي إلى الحقيبة",
+"ar": "إضافة إلى الحقيبة",
 "en": "Add to bag"
 },
 "added": {
-"ar": "أُضيف إلى حقيبتكِ",
+"ar": "أُضيف إلى حقيبتك",
 "en": "Added to your bag"
 },
 "p1": {

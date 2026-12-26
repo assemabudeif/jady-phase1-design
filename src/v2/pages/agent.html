@@ -4,24 +4,24 @@
 <body class="mz">
 {{> mzheader}}
 <main id="main" class="wrap pg">
-<header class="ph mzph"><div data-3d="ambient" class="scene phs" aria-hidden="true"></div><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>{{aiBadge}}</span><h1>⟦مساعدة JADY الذكية|JADY AI assistant⟧</h1><p class="mut">⟦تحدّثي بكلماتكِ. تقترح المساعدة من المنتجات المتاحة فقط، وتأتي النسب والأسعار من محرك القواعد، ولا تدفع أو تؤكد طلبًا نيابة عنكِ.|Talk in your own words. Suggestions come only from available products; percents and prices come from the rules engine, and it never pays or places an order for you.⟧</p></header>
+<header class="ph mzph"><div data-3d="ambient" class="scene phs" aria-hidden="true"></div><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>{{aiBadge}}</span><h1>⟦مساعدة چادي الذكية|JADY AI assistant⟧</h1><p class="mut">⟦المحادثة بكلماتك أنت. تقترح المساعدة من المنتجات المتاحة فقط، وتأتي النسب والأسعار من محرك القواعد، ولا تدفع أو تؤكد طلبًا نيابة عنك.|Talk in your own words. Suggestions come only from available products; percents and prices come from the rules engine, and it never pays or places an order for you.⟧</p></header>
 <section class="card" style="display:flex;flex-direction:column;gap:18px">
 <div class="msgs" id="msgs" aria-live="polite">
-<div class="bub ai">⟦أهلًا! أخبريني عن بشرتكِ أو ما تبحثين عنه.|Hello! Tell me about your skin or what you’re looking for.⟧</div>
+<div class="bub ai">⟦أهلًا! كيف أساعدك في العناية ببشرتك أو شعرك؟|Hello! Tell me about your skin or what you’re looking for.⟧</div>
 <div class="bub me">⟦بشرتي تشدّ بعد الدوام في المكتب، وأحتاج شيئًا خفيفًا.|My skin feels tight after a day in the office, and I need something light.⟧</div>
 <div class="steps-an"><b>⟦خطوات التحليل|Analysis steps⟧</b><span>1. ⟦إشارات مفهومة: جفاف، تكييف طويل، قوام خفيف|Signals: dryness, long AC hours, light texture⟧</span><span>2. ⟦أداة: ترشيح حسب التصنيف|Tool: classify and recommend⟧</span><span>3. ⟦التحقق: المنتجات والأسعار من الكتالوج فقط|Check: products and prices from the catalogue only⟧</span></div>
-<div class="bub ai">⟦هذا ما يناسب ما وصفتِه، مرتّبًا حسب المطابقة:|Here’s what fits what you described, ordered by match:⟧
+<div class="bub ai">⟦هذا ما يناسب وصفك، مرتّبًا حسب المطابقة:|Here’s what fits what you described, ordered by match:⟧
 <div class="mini"><img class="pimg x" src="assets/v2/img/p5.webp" alt="" width="30" height="54" loading="lazy"><span>⟦معزّز الترطيب|Hydrating booster⟧ · 94% · ⟦145 د.إ|AED 145⟧</span><button class="btn sm" data-confirm>{{add}}</button></div>
 <div class="mini"><img class="pimg x" src="assets/v2/img/p1.webp" alt="" width="30" height="54" loading="lazy"><span><bdi>⟦بلسم ملطّف|Soothing balm⟧</bdi> · 91% · ⟦79 د.إ|AED 79⟧</span><button class="btn sm" data-confirm>{{add}}</button></div></div>
 </div>
-<form id="cf" style="display:flex;gap:8px"><label class="sr" for="m">⟦رسالتكِ|Your message⟧</label><input id="m" class="fld" placeholder="⟦اكتبي رسالتكِ…|Type your message…⟧" autocomplete="off"><button class="btn p">⟦إرسال|Send⟧</button></form>
-<p class="mut" style="font-size:12px">⟦المحادثات تُراجع لضمان الجودة وتُحفظ حسب سياسة الاحتفاظ المعتمدة. لا مصطلحات علاجية ولا تشخيص.|Chats are reviewed for quality and kept per the approved retention policy. No therapeutic terms or diagnosis.⟧</p></section>
+<form id="cf" style="display:flex;gap:8px"><label class="sr" for="m">⟦رسالتك|Your message⟧</label><input id="m" class="fld" placeholder="⟦كتابة رسالة…|Type your message…⟧" autocomplete="off"><button class="btn p">⟦إرسال|Send⟧</button></form>
+<p class="mut" style="font-size:12px">⟦المحادثات تُراجع لضمان الجودة وتُحفظ حسب سياسة الاحتفاظ المعتمدة. الاقتراحات لمنتجات العناية فقط.|Chats are reviewed for quality and kept per the approved retention policy. Suggestions cover care products only.⟧</p></section>
 </main>
 {{> mzfooter}}
 <script>
 (function(){var ar=document.documentElement.lang==='ar',box=document.getElementById('msgs');
 function add(cls,txt){var d=document.createElement('div');d.className='bub '+cls;d.textContent=txt;box.appendChild(d);d.scrollIntoView({block:'nearest'})}
-box.addEventListener('click',function(e){var b=e.target.closest('[data-confirm]');if(!b)return;if(b.dataset.ok){JADY.toast(ar?'أُضيف إلى حقيبتكِ':'Added to your bag');b.disabled=true;return}b.dataset.ok=1;b.textContent=ar?'تأكيد الإضافة':'Confirm add'});
+box.addEventListener('click',function(e){var b=e.target.closest('[data-confirm]');if(!b)return;if(b.dataset.ok){JADY.toast(ar?'أُضيف إلى حقيبتك':'Added to your bag');b.disabled=true;return}b.dataset.ok=1;b.textContent=ar?'تأكيد الإضافة':'Confirm add'});
 document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('m');if(!m.value.trim())return;add('me',m.value);m.value='';
  setTimeout(function(){add('ai',ar?'في هذا النموذج لا تعمل المحادثة الحرة بعد؛ ستعمل بعد ربط خدمة الذكاء الاصطناعي المعتمدة داخل الإمارات.':'Free chat isn’t live in this prototype yet; it works once the approved UAE-hosted AI service is connected.')},500)})})();
 </script>
