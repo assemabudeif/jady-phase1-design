@@ -1,26 +1,28 @@
 /* JADY v2 — sample catalogue from the proposed design (img/pN.webp renders, models in prod3d.js).
-   Brands, names and prices are the proposal's samples until the real catalogue arrives. */
+   Neutral samples: brands are letters and names are product types, [ar, en], until the real catalogue
+   and written brand approvals arrive. */
 (function(){
 var P=[
-{id:1,b:"La Roche-Posay",n:"Cicaplast Baume B5+",sz:"40 ml",pr:79,cat:"skin",t:["dry","sens"]},
-{id:2,b:"La Roche-Posay",n:"Toleriane Hydrating Gentle Cleanser",sz:"200 ml",pr:89,cat:"skin",t:["dry","sens"]},
-{id:3,b:"La Roche-Posay",n:"Anthelios UVMune 400 Fluid SPF50+",sz:"50 ml",pr:135,cat:"skin",t:["sens","spots","dry","oily"]},
-{id:4,b:"La Roche-Posay",n:"Mela B3 Serum",sz:"30 ml",pr:230,cat:"skin",t:["spots"],av:"lim"},
-{id:5,b:"Vichy",n:"Minéral 89 Booster",sz:"50 ml",pr:145,cat:"skin",t:["dry","sens","oily"]},
-{id:6,b:"Avène",n:"Cicalfate+ Repairing Cream",sz:"40 ml",pr:72,cat:"skin",t:["sens","dry"]},
-{id:7,b:"CeraVe",n:"Moisturising Cream",sz:"340 g",pr:95,cat:"skin",t:["dry"]},
-{id:8,b:"Bioderma",n:"Sensibio H2O Micellar Water",sz:"250 ml",pr:69,cat:"skin",t:["sens"]},
-{id:9,b:"SVR",n:"Sebiaclear Serum",sz:"30 ml",pr:110,cat:"skin",t:["oily","spots"]},
-{id:10,b:"CeraVe",n:"Foaming Facial Cleanser",sz:"236 ml",pr:75,cat:"skin",t:["oily"]},
-{id:11,b:"Vichy",n:"Liftactiv Hyalu B5 Serum",sz:"30 ml",pr:189,cat:"skin",t:["dry"]},
-{id:12,b:"La Roche-Posay",n:"Retinol B3 Serum",sz:"30 ml",pr:210,cat:"skin",t:["spots","dry"],av:"lim"},
-{id:13,b:"Nuxe",n:"Huile Prodigieuse",sz:"100 ml",pr:155,cat:"body",t:["dry","hair"]},
-{id:14,b:"Vichy",n:"Dercos Anti-Dandruff Shampoo",sz:"200 ml",pr:98,cat:"hair",t:["dand"]},
-{id:15,b:"Kérastase",n:"Nutritive Bain Satin",sz:"250 ml",pr:165,cat:"hair",t:["hair"]},
-{id:16,b:"Kérastase",n:"Elixir Ultime L'Huile Originale",sz:"100 ml",pr:245,cat:"hair",t:["hair"]},
-{id:17,b:"Bioderma",n:"Atoderm Intensive Baume",sz:"500 ml",pr:109,cat:"body",t:["dry","sens"]},
-{id:18,b:"Avène",n:"Thermal Spring Water",sz:"150 ml",pr:59,cat:"skin",t:["sens"]}];
+{id:1,b:["علامة أ","Brand A"],n:["بلسم ملطّف","Soothing balm"],sz:"40 ml",pr:79,cat:"skin",t:["dry","sens"]},
+{id:2,b:["علامة أ","Brand A"],n:["منظّف مرطّب لطيف","Gentle hydrating cleanser"],sz:"200 ml",pr:89,cat:"skin",t:["dry","sens"]},
+{id:3,b:["علامة أ","Brand A"],n:["واقي شمس سائل SPF50+‎","Fluid sunscreen SPF50+"],sz:"50 ml",pr:135,cat:"skin",t:["sens","spots","dry","oily"]},
+{id:4,b:["علامة أ","Brand A"],n:["سيروم البقع الداكنة","Dark spot serum"],sz:"30 ml",pr:230,cat:"skin",t:["spots"],av:"lim"},
+{id:5,b:["علامة ب","Brand B"],n:["معزّز الترطيب","Hydrating booster"],sz:"50 ml",pr:145,cat:"skin",t:["dry","sens","oily"]},
+{id:6,b:["علامة ج","Brand C"],n:["كريم واقٍ","Protective cream"],sz:"40 ml",pr:72,cat:"skin",t:["sens","dry"]},
+{id:7,b:["علامة د","Brand D"],n:["كريم مرطّب","Moisturising cream"],sz:"340 g",pr:95,cat:"skin",t:["dry"]},
+{id:8,b:["علامة هـ","Brand E"],n:["ماء ميسيلار","Micellar water"],sz:"250 ml",pr:69,cat:"skin",t:["sens"]},
+{id:9,b:["علامة و","Brand F"],n:["سيروم منقٍّ","Clarifying serum"],sz:"30 ml",pr:110,cat:"skin",t:["oily","spots"]},
+{id:10,b:["علامة د","Brand D"],n:["منظّف رغوي","Foaming cleanser"],sz:"236 ml",pr:75,cat:"skin",t:["oily"]},
+{id:11,b:["علامة ب","Brand B"],n:["سيروم الهيالورونيك","Hyaluronic serum"],sz:"30 ml",pr:189,cat:"skin",t:["dry"]},
+{id:12,b:["علامة أ","Brand A"],n:["سيروم الريتينول","Retinol serum"],sz:"30 ml",pr:210,cat:"skin",t:["spots","dry"],av:"lim"},
+{id:13,b:["علامة ز","Brand G"],n:["زيت جاف متعدد الاستخدام","Multi-purpose dry oil"],sz:"100 ml",pr:155,cat:"body",t:["dry","hair"]},
+{id:14,b:["علامة ب","Brand B"],n:["شامبو لقشور فروة الرأس","Flaky scalp shampoo"],sz:"200 ml",pr:98,cat:"hair",t:["dand"]},
+{id:15,b:["علامة ح","Brand H"],n:["شامبو مرطّب","Hydrating shampoo"],sz:"250 ml",pr:165,cat:"hair",t:["hair"]},
+{id:16,b:["علامة ح","Brand H"],n:["زيت تجميل الشعر","Beautifying hair oil"],sz:"100 ml",pr:245,cat:"hair",t:["hair"]},
+{id:17,b:["علامة هـ","Brand E"],n:["بلسم للجسم","Body balm"],sz:"500 ml",pr:109,cat:"body",t:["dry","sens"]},
+{id:18,b:["علامة ج","Brand C"],n:["بخاخ ماء ملطّف","Soothing water mist"],sz:"150 ml",pr:59,cat:"skin",t:["sens"]}];
 var ar=function(){return document.documentElement.lang==='ar'};
+P.forEach(function(p){var i=ar()?0:1;p.b=p.b[i];p.n=p.n[i]});   // page language never changes after load
 var aed=function(n){return ar()?n+' د.إ':'AED '+n};
 var img=function(p,v,cls){return '<img class="bt '+(cls||'')+'" src="assets/v2/img/p'+p.id+(v||'')+'.webp" alt="'+(v?'':p.b+' '+p.n)+'" loading="lazy" draggable="false">'};
 var ring=function(n){return '<div class="ring s" data-n="'+n+'"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="tr" cx="36" cy="36" r="32"/><circle class="pr" cx="36" cy="36" r="32"/></svg><b>'+n+'<small>%</small></b></div>'};
@@ -35,7 +37,7 @@ function card(p,href,o){o=o||{};var av=p.av||'ok',L=ar()?0:1,u=href+'?id='+p.id;
  '<button class="pk-h" type="button" data-toggle aria-pressed="false" aria-label="'+(ar()?'المفضلة':'Wishlist')+'">'+HEART+'</button>'+
  '<a class="pk-i" href="'+u+'" tabindex="-1" aria-hidden="true">'+img(p,'','t1')+img(p,'b','t2')+'</a>'+
  '<span class="pk-s '+av+'">'+st+'</span>'+
- '<p class="pk-meta"><span dir="ltr">'+p.b+'</span><i>/</i><span dir="ltr">'+p.sz+'</span><i>/</i><span>'+CATN[p.cat][L]+'</span></p>'+
+ '<p class="pk-meta"><span>'+p.b+'</span><i>/</i><span dir="ltr">'+p.sz+'</span><i>/</i><span>'+CATN[p.cat][L]+'</span></p>'+
  '<h3><a href="'+u+'" dir="auto">'+p.n+'</a></h3>'+
  '<p class="pk-p">'+aed(p.pr)+(p.was?' <s>'+aed(p.was)+'</s> <b>'+Math.round((1-p.pr/p.was)*100)+'%</b>':'')+'</p>'+
  '<button class="pk-a" type="button" data-toast="'+(ar()?'أُضيف إلى الحقيبة':'Added to your bag')+'">'+(ar()?'أضيفي إلى الحقيبة':'Add to bag')+'</button>'+
