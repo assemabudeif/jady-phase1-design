@@ -1,4 +1,5 @@
-# Pictures from the proposed design (JADY Maison)
+# Pictures
 
-Copied as-is from the proposal's `img/` folder: hero (3 lights), consult, hydra, concerns `c_*`, stories `s1–s3`, banners `b_*`, and product renders `pN.webp` (scene `pNs`, cut-out `pNb`).
-The product renders carry the proposal's sample brand labels; replace them when the real catalogue and brand approvals arrive.
+Rendered from `assets/v2/models.js` + `prod3d.js` in the brand palette: run `python3 tools/render_images.py [name ...]`.
+Heroes (`hero_<light>`, mirrored `_rtl` for Arabic), `consult`, `hydra`, concerns `c_*`, stories `s1–s3`, and products `pN` (scene `pNs`, turned cut-out `pNb`).
+Packs are neutral samples with no third-party marks; replace them when the real catalogue and written brand approvals arrive.

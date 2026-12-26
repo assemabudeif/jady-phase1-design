@@ -28,7 +28,7 @@ All 17 customer screens and 14 admin screens use it (AR/EN, responsive). The old
 - Arc patterns: Soft Horizons (page headers, footer), Rhythmic Harmony (cards, empty states), Fluid Motion (3D panels, questionnaire analysis).
 - Pictures: rendered from `assets/v2/models.js` + `prod3d.js` with `python3 tools/render_images.py`. Packs are neutral samples without third-party marks.
 - Font: Alexandria is self-hosted (`assets/v2/fonts`, SIL OFL). three.js 0.170.0 still loads from jsDelivr; self-host before production (CSP).
-- All names, prices and figures are sample data.
+- Products and brands are neutral samples (Brand A–H, product types) in `assets/v2/catalog-data.js` and `src/v2`; prices and figures are sample data.
 
 ## Screens (AR)
 01 Home (index) · 02 Catalog · 03 Product · 04 Auth (gate) · 05 Questionnaire · 06 Result · 07 Cart · 08 Checkout (delivery or pickup) · 09 Smart AI Consultations · 10 Subscription · 11 Profile · 12 Favorites · 13 Order Details · 14 Help & Policies
