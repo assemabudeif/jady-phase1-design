@@ -1,0 +1,16 @@
+{{> head}}
+</head>
+<body class="admin">
+{{> adminnav}}
+  <main id="main" data-ph="admin">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1 style="font-size:28.8px">⟦الصيدليات|Pharmacies⟧</h1><p class="sample">⟦مقترح للمرحلة الأولى بانتظار الموافقة المكتوبة · بيانات توضيحية محفوظة على هذا الجهاز فقط|Phase 1 proposal, waiting for written approval · sample data kept on this device only⟧</p></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn p sm" data-newph aria-expanded="false" aria-controls="phn">⟦صيدلية جديدة|New pharmacy⟧</button><a class="btn sm" href="{{@pharmacy}}">⟦عرض حساب الصيدلية|View the pharmacy account⟧</a>{{> adminbadges}}</div></div>
+<form class="card form" id="phn" hidden style="padding:20px"><label>⟦اسم الصيدلية|Pharmacy name⟧ *<input class="fld" name="n" maxlength="80" required></label><label>⟦الإمارة|Emirate⟧<select class="fld" name="em"></select></label><label>⟦المنطقة|Area⟧<input class="fld" name="area" maxlength="80"></label><div style="display:flex;align-items:flex-end"><button class="btn p">⟦إضافة الصيدلية|Add pharmacy⟧</button></div></form>
+<div class="kgrid" id="phk"></div>
+<p class="insight">⟦الصيدلية مصدر للمنتج وليست فئة: المنتج الواحد قد يتوفر لدى أكثر من صيدلية بسعر واحد تحدده چادي. البيع في المرحلة الأولى من مخزن چادي فقط، والمصدر لا يؤثر في نسبة المطابقة.|A pharmacy is a source of a product, not a category: one product can have several pharmacies and one JADY price. In Phase 1 only JADY store stock is sold, and the source never affects the match score.⟧</p>
+<section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px"><h2 style="font-size:19.2px" id="phrh" tabindex="-1">⟦منتجات واردة للمراجعة|Incoming items for review⟧</h2><div id="phr"></div></section>
+<section class="card" style="display:flex;flex-direction:column;gap:12px;padding:20px"><h2 style="font-size:19.2px">⟦قائمة الصيدليات|All pharmacies⟧</h2><div id="phl"></div></section>
+<section class="card phd" id="phd"></section>
+<button class="btn sm" data-reset style="width:fit-content">⟦استرجاع البيانات التوضيحية|Restore sample data⟧</button>
+  </main>
+<script src="assets/v2/pharmacy.js"></script>
+{{> adminend}}

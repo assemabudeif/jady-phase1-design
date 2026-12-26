@@ -51,6 +51,8 @@ FILES = {
     "admin-loyalty": ("admin-12-loyalty.html", "admin-12-loyalty-en.html"),
     "admin-coaching": ("admin-13-coaching.html", "admin-13-coaching-en.html"),
     "admin-agent": ("admin-14-agent.html", "admin-14-agent-en.html"),
+    "admin-pharmacies": ("admin-15-pharmacies.html", "admin-15-pharmacies-en.html"),
+    "pharmacy": ("pharmacy-01-portal.html", "pharmacy-01-portal-en.html"),
 }
 LANGS = ("ar", "en")
 # old mobile mock-ups -> responsive page
