@@ -77,7 +77,7 @@
   document.getElementById('v3').dataset.id=p.id;document.getElementById('v3fb').src='assets/v2/img/p'+p.id+'b.webp';
   document.getElementById('th1').src='assets/v2/img/p'+p.id+'s.webp';document.getElementById('th2').src='assets/v2/img/p'+p.id+'.webp';
   document.getElementById('pn').innerHTML='<bdi></bdi>';document.getElementById('pn').firstChild.textContent=p.n;document.getElementById('pc').textContent=p.n;
-  document.getElementById('pb').textContent=p.b+' · '+p.sz;document.title='JADY — '+p.n;
+  document.getElementById('pb').textContent=p.b+' · '+p.sz;document.title='⟦چادي|JADY⟧ — '+p.n;
   var sz=document.getElementById('sizes');sz.innerHTML='<button aria-pressed="true" data-price="'+p.pr+'">'+p.sz+'</button><button aria-pressed="false" data-price="'+Math.round(p.pr*.45)+'">'+(ar?'حجم السفر':'Travel size')+'</button>';
   document.getElementById('price').textContent=C.aed(p.pr);document.getElementById('bnpl').textContent=ar?'أو 4 دفعات بقيمة '+(p.pr/4).toFixed(2)+' د.إ مع تابي أو تمارا':'or 4 payments of AED '+(p.pr/4).toFixed(2)+' with tabby or tamara';
   var cmp=C.P.filter(function(x){return x.cat===p.cat&&x.id!==p.id}).slice(0,4),m=[92,88,85,78];

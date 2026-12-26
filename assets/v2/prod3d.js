@@ -2,7 +2,7 @@
    Packs are neutral samples: product type only, no third-party brand marks, until brand approvals arrive.
    ids match catalog-data.js. */
 export const PROD = {
-1:{b:"Sample",n:"Baume",sub:"Repairing balm",sz:"40 ml",ty:"tube",g:"#F8F3EB",c:"#ECD5B8",lb:"#795D4F"},
+1:{b:"Sample",n:"Baume",sub:"Moisturising balm",sz:"40 ml",ty:"tube",g:"#F8F3EB",c:"#ECD5B8",lb:"#795D4F"},
 2:{b:"Sample",n:"Cleanser",sub:"Hydrating cleanser",sz:"200 ml",ty:"pump",g:"#F6EFE5",c:"#C59061",lb:"#795D4F"},
 3:{b:"Sample",n:"Sunscreen",sub:"Fluid SPF50+",sz:"50 ml",ty:"tube",g:"#FBF6EF",c:"#C59061",lb:"#A06A3C"},
 4:{b:"Sample",n:"Serum",sub:"Dark spot serum",sz:"30 ml",ty:"drop",g:"#F4F1EC",liq:"#F4EEE1",att:"#ffffff",c:"#2B1F19",capBlack:1,lb:"#6B4A2E"},

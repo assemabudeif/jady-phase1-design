@@ -5,7 +5,7 @@
 function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f)}
 ready(function(){
 var ar=document.documentElement.lang==='ar',$=function(s){return document.querySelector(s)},R=function(){return window.JADY&&JADY.reduce()};
-var W={morning:[31,62,9,ar?'قوامات أخف، وجدّدي واقي الشمس عند الواحدة':'lighter textures, reapply SPF at 1 PM'],maghrib:[29,68,3,ar?'ساعة المغرب — رطّبي بشرتكِ بعد ساعات التكييف':'golden hour — time to re-hydrate after the AC'],night:[26,74,0,ar?'روتين الليل — ترميم حاجز البشرة أثناء نومكِ':'night ritual — barrier repair while you sleep']};
+var W={morning:[31,62,9,ar?'قوامات أخف، مع تجديد واقي الشمس عند الواحدة':'lighter textures, reapply SPF at 1 PM'],maghrib:[29,68,3,ar?'ساعة المغرب — وقت ترطيب البشرة بعد ساعات التكييف':'golden hour — time to re-hydrate after the AC'],night:[26,74,0,ar?'روتين الليل — ترطيب عميق أثناء نومك':'night ritual — deep hydration while you sleep']};
 var ct=$('#climT');function clim(m){if(!ct)return;var w=W[m]||W.morning;ct.textContent=ar?('دبي · '+w[0]+'° · الرطوبة '+w[1]+'٪ · الأشعة '+w[2]+' — اليوم: '+w[3]+' · بيانات تجريبية'):('Dubai · '+w[0]+'°C · Humidity '+w[1]+'% · UV '+w[2]+' — Today: '+w[3]+' · sample')}
 if(window.JADY)clim(JADY.light());addEventListener('jady:light',function(e){clim(e.detail)});
 var hdr=$('#hdr'),home=!!$('#hero');
@@ -17,7 +17,7 @@ if(mn){mn.querySelectorAll(':scope > a').forEach(function(a){
   a.addEventListener('focus',function(){mg.classList.toggle('on',a.dataset.m==='skin')})});
  mn.addEventListener('mouseleave',function(){mg.classList.remove('on');ul.style.opacity=0});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')mg.classList.remove('on')})}
-var nf=$('#nf');if(nf)nf.addEventListener('submit',function(e){e.preventDefault();JADY.toast(ar?'شكرًا لكِ':'Thank you')});
+var nf=$('#nf');if(nf)nf.addEventListener('submit',function(e){e.preventDefault();JADY.toast(ar?'شكرًا لك':'Thank you')});
 /* scroll progress */
 var bar=document.createElement('i');bar.className='mz-prog';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
 function pr(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}addEventListener('scroll',pr,{passive:true});pr();

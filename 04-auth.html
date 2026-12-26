@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JADY — تسجيل الدخول برقم الهاتف</title>
-<meta name="description" content="سجّلي الدخول برمز تحقق يصل إلى هاتفكِ، بدون كلمة مرور.">
+<title>چادي — تسجيل الدخول برقم الهاتف</title>
+<meta name="description" content="تسجيل الدخول برمز تحقق يصل إلى هاتفك، بدون كلمة مرور.">
 <meta name="theme-color" content="#795D4F">
+<link rel="icon" href="assets/v2/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/v2/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/v2/brand/icon-180.png">
 <link rel="preload" href="assets/v2/fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/v2/fonts/alexandria.css">
 <link rel="stylesheet" href="assets/v2/jady.css">
@@ -26,8 +29,8 @@
     <a href="index.html" aria-label="JADY"><svg class="logo" viewBox="0 0 533.4 197.1" aria-hidden="true"><use href="#jlogo"/></svg></a>
     <div style="display:flex;flex-direction:column;gap:10px;max-width:420px">
       <span class="lab" style="color:var(--text-muted)">لماذا نطلب الدخول؟</span>
-      <p style="font:600 20.8px/1.4 var(--sans)">لنحفظ إجاباتكِ وروتينكِ وسلتكِ، فتكملين من حيث توقفتِ على أي جهاز.</p>
-      <p style="font-size:13px;opacity:.8">إجاباتكِ ليست سجلًا طبيًا، ولا تُشارَك مع أي طرف.</p>
+      <p style="font:600 20.8px/1.4 var(--sans)">لنحفظ إجاباتك وروتينك وسلتك، ونتابع من النقطة نفسها على أي جهاز.</p>
+      <p style="font-size:13px;opacity:.8">نستخدم إجاباتك لاختيار روتينك، ولا نشاركها مع أي طرف.</p>
     </div>
   </aside>
   <div class="q">
@@ -35,33 +38,33 @@
 
     <form class="qbox" id="s-phone" novalidate>
       <span class="lab">قبل أن نبدأ</span>
-      <h1 id="gateH">سجّلي الدخول برقم هاتفكِ</h1>
-      <p class="mut" id="gateP">الاستشارة تحتاج حسابًا. نحفظ إجاباتكِ وسلتكِ، ونعيدكِ إلى هذه النقطة تلقائيًا بعد التحقق. لا حاجة إلى كلمة مرور.</p>
+      <h1 id="gateH">تسجيل الدخول برقم الهاتف</h1>
+      <p class="mut" id="gateP">الاستشارة تحتاج حسابًا. نحفظ إجاباتك وسلتك، ونعيدك إلى هذه النقطة تلقائيًا بعد التحقق. لا حاجة إلى كلمة مرور.</p>
       <label for="ph" style="font-size:14px">رقم الهاتف</label>
       <div style="display:flex;gap:8px;direction:ltr"><span class="fld" style="width:auto;display:inline-flex;align-items:center">+971</span><input id="ph" class="fld" inputmode="tel" autocomplete="tel-national" placeholder="50 123 4567" aria-describedby="phErr" required></div>
-      <p id="phErr" role="alert" style="color:var(--bad-text);font-size:14px" hidden>أدخلي رقم هاتف إماراتي صحيحًا يبدأ بـ 5 ومكوّنًا من 9 أرقام.</p>
-      <p class="mut" style="font-size:13px">بالمتابعة توافقين على الشروط وسياسة الخصوصية.</p>
-      <button class="btn p wide" type="submit">أرسلي رمز التحقق</button>
+      <p id="phErr" role="alert" style="color:var(--bad-text);font-size:14px" hidden>يجب إدخال رقم هاتف إماراتي صحيح يبدأ بـ 5 ومكوّن من 9 أرقام.</p>
+      <p class="mut" style="font-size:13px">المتابعة تعني الموافقة على الشروط وسياسة الخصوصية.</p>
+      <button class="btn p wide" type="submit">إرسال رمز التحقق</button>
       <p class="note">بيئة التطوير والاختبار: الدخول بالبريد + الهاتف. عند الإطلاق: رمز الهاتف فقط.</p>
     </form>
 
     <form class="qbox" id="s-otp" hidden novalidate>
       <span class="lab">التحقق</span>
-      <h1>أدخلي الرمز المرسل إليكِ</h1>
+      <h1>إدخال الرمز المرسل إليك</h1>
       <p class="mut">أرسلنا رمزًا من 6 أرقام إلى <span dir="ltr" id="masked">+971 •• ••• ••••</span></p>
-      <div class="otp" role="group" aria-label="أدخلي الرمز المرسل إليكِ">
+      <div class="otp" role="group" aria-label="إدخال الرمز المرسل إليك">
         <input inputmode="numeric" maxlength="1" aria-label="1" autocomplete="one-time-code"><input inputmode="numeric" maxlength="1" aria-label="2"><input inputmode="numeric" maxlength="1" aria-label="3"><input inputmode="numeric" maxlength="1" aria-label="4"><input inputmode="numeric" maxlength="1" aria-label="5"><input inputmode="numeric" maxlength="1" aria-label="6">
       </div>
-      <p id="otpErr" role="alert" style="color:var(--bad-text);font-size:14px" hidden>أدخلي الأرقام الستة كاملة.</p>
-      <p class="mut" style="font-size:13px" aria-live="polite"><span id="cd">يمكنكِ طلب رمز جديد بعد 0:60</span><button type="button" id="resend" hidden style="text-decoration:underline;min-height:44px">أرسلي رمزًا جديدًا</button></p>
-      <button class="btn p wide" type="submit">تحقّقي وتابعي</button>
+      <p id="otpErr" role="alert" style="color:var(--bad-text);font-size:14px" hidden>يجب إدخال الأرقام الستة كاملة.</p>
+      <p class="mut" style="font-size:13px" aria-live="polite"><span id="cd">يمكنك طلب رمز جديد بعد 0:60</span><button type="button" id="resend" hidden style="text-decoration:underline;min-height:44px">إرسال رمز جديد</button></p>
+      <button class="btn p wide" type="submit">تحقق ومتابعة</button>
       <button class="btn wide" type="button" id="change">تغيير الرقم</button>
-      <p class="note">لأمانكِ: عدد المحاولات محدود، والرمز صالح لدقائق قليلة. في هذا النموذج يُقبل أي رمز من 6 أرقام.</p>
+      <p class="note">لأمانك: عدد المحاولات محدود، والرمز صالح لدقائق قليلة. في هذا النموذج يُقبل أي رمز من 6 أرقام.</p>
     </form>
 
     <div class="qbox" id="s-ok" hidden>
       <svg width="96" height="96" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="50" fill="none" stroke="var(--accent)" stroke-width="1.2"/><path d="M36 56l13 13 25-27" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>
-      <h1>تم التحقق.</h1><p class="mut">نعيدكِ الآن إلى حيث كنتِ…</p>
+      <h1>تم التحقق.</h1><p class="mut">نعيدك الآن إلى النقطة نفسها…</p>
     </div>
   </div>
 </main>
@@ -70,9 +73,9 @@
   var from=new URLSearchParams(location.search).get('from')||'quiz';
   var ar=document.documentElement.lang==='ar';
   var dest={quiz:'05-questionnaire.html',checkout:'08-checkout.html',agent:'17-agent.html',subscription:'10-subscription.html'}[from]||'05-questionnaire.html';
-  if(from==='checkout'){document.getElementById('gateH').textContent='سجّلي الدخول لإتمام الطلب';document.getElementById('gateP').textContent='سلتكِ محفوظة كما هي، وسنعيدكِ إلى إتمام الطلب مباشرة بعد التحقق.'}
+  if(from==='checkout'){document.getElementById('gateH').textContent='تسجيل الدخول لإتمام الطلب';document.getElementById('gateP').textContent='سلتك محفوظة كما هي، وسنعيدك إلى إتمام الطلب مباشرة بعد التحقق.'}
   var $=function(id){return document.getElementById(id)},show=function(id){['s-phone','s-otp','s-ok'].forEach(function(x){$(x).hidden=x!==id});var f=$(id).querySelector('input,button');f&&f.focus()};
-  var t=0,timer;function countdown(){t=60;$('resend').hidden=true;$('cd').hidden=false;clearInterval(timer);timer=setInterval(function(){t--;$('cd').textContent='يمكنكِ طلب رمز جديد بعد 0:'+String(t).padStart(2,'0');if(t<=0){clearInterval(timer);$('cd').hidden=true;$('resend').hidden=false}},1000)}
+  var t=0,timer;function countdown(){t=60;$('resend').hidden=true;$('cd').hidden=false;clearInterval(timer);timer=setInterval(function(){t--;$('cd').textContent='يمكنك طلب رمز جديد بعد 0:'+String(t).padStart(2,'0');if(t<=0){clearInterval(timer);$('cd').hidden=true;$('resend').hidden=false}},1000)}
   $('s-phone').addEventListener('submit',function(e){e.preventDefault();var v=$('ph').value.replace(/\D/g,'');if(!/^5\d{8}$/.test(v)){$('phErr').hidden=false;$('ph').setAttribute('aria-invalid','true');return}
     $('phErr').hidden=true;$('ph').removeAttribute('aria-invalid');$('masked').textContent='+971 '+v.slice(0,2)+' ••• '+v.slice(-4);show('s-otp');countdown()});
   var boxes=[].slice.call(document.querySelectorAll('.otp input'));
