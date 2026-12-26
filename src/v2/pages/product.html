@@ -12,14 +12,14 @@
         <div class="scene v3" id="v3" style="position:absolute;inset:0"><img class="fb" id="v3fb" src="assets/v2/img/p5b.webp" alt="" draggable="false"></div>
         <img class="still" id="still" alt="" hidden>
         <div class="vid" id="vid" role="region" aria-label="{{vid}}">
-          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#C9B48A" stroke-width="1.5"/><path d="M26 20l18 12-18 12z" fill="#C9B48A"/></svg>
-          <h2 style="font-size:24px">{{vidH}}</h2><p style="opacity:.85;max-width:420px">{{vidP}}</p>
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="var(--accent)" stroke-width="1.5"/><path d="M26 20l18 12-18 12z" fill="var(--accent)"/></svg>
+          <h2 style="font-size:19.2px">{{vidH}}</h2><p style="opacity:.85;max-width:420px">{{vidP}}</p>
           <span class="sub">{{vidSub}}</span>
         </div>
       </div>
       <div class="thumbs" data-group>
         <button aria-pressed="true" data-view="3d" aria-label="{{view3d}}">360°</button>
-        <button aria-pressed="false" data-view="vid" class="vb" aria-label="{{vid}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="#C9B48A"/></svg>{{vidLen}}</button>
+        <button aria-pressed="false" data-view="vid" class="vb" aria-label="{{vid}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="var(--accent)"/></svg>{{vidLen}}</button>
         <button aria-pressed="false" data-view="s" class="ph-t" aria-label="⟦صورة|Photo⟧"><img id="th1" src="assets/v2/img/p5s.webp" alt=""></button><button aria-pressed="false" data-view="b" class="ph-t" aria-label="⟦صورة|Photo⟧"><img id="th2" src="assets/v2/img/p5.webp" alt=""></button>
       </div>
     </div>
@@ -50,7 +50,7 @@
   </div>
 
   <section style="display:flex;flex-direction:column;gap:24px;padding-bottom:88px">
-    <h2 class="sh" style="font-size:40px">{{atH}}</h2>
+    <h2 class="sh" style="font-size:32px">{{atH}}</h2>
     <div class="g g3">
       <div class="card icard rv"><span class="lab">N°03</span><h3>{{i1}}</h3><p class="mut">{{i1d}}</p><p style="margin-top:auto;font-size:14px"><b style="font-weight:500">{{careL}}</b> {{i1c}}</p></div>
       <div class="card icard rv"><span class="lab">N°01</span><h3>{{i2}}</h3><p class="mut">{{i2d}}</p><p style="margin-top:auto;font-size:14px"><b style="font-weight:500">{{careL}}</b> {{i2c}}</p></div>
@@ -59,7 +59,7 @@
   </section>
 
   <section style="display:flex;flex-direction:column;gap:24px;padding-bottom:110px">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px"><h2 class="sh" style="font-size:40px">{{compH}}</h2><p class="mut" style="font-size:14px">{{compP}}</p></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px"><h2 class="sh" style="font-size:32px">{{compH}}</h2><p class="mut" style="font-size:14px">{{compP}}</p></div>
     <div class="g g4 keep2"><div id="comp" style="display:contents"></div></div>
   </section>
 </main>
@@ -99,7 +99,7 @@ const el=document.getElementById('v3');
 (async()=>{
   let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){return}
   try{await document.fonts.ready}catch(e){}
-  const K=makeModels(THREE,{serif:'"Bodoni Moda", Gelasio, serif',sans:'Jost, Inter, sans-serif'});
+  const K=makeModels(THREE,{serif:'Alexandria, sans-serif',sans:'Alexandria, sans-serif'});
   R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;R.shadowMap.type=THREE.VSMShadowMap;
   const S=new THREE.Scene(),pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.9;
   const o=K.build(PROD[+el.dataset.id]);S.add(o);const box=new THREE.Box3().setFromObject(o),c=box.getCenter(new THREE.Vector3()),h=box.getSize(new THREE.Vector3()).y;

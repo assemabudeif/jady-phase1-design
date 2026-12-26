@@ -1,11 +1,11 @@
-/* JADY v2 — tiny SVG chart kit for the admin (no dependencies).
+/* JADY v3 — tiny SVG chart kit for the admin (no dependencies).
    Forms: line (+ previous-period ghost), columns, ranked bars, segmented bar, heatmap, funnel, sparkline.
-   Palette validated with the dataviz validator on the admin surface #FBF8F1 (light only — the admin
-   stays on the morning palette): olive, blue, copper, plum, gold (gold < 3:1 → always direct-labelled).
+   Palette passes the dataviz validator on the white admin surface (light only — the admin stays on the
+   morning palette): cocoa-copper, blue, caramel, plum, green. Sequential ramp: sand → cocoa.
    Charts read left→right in both languages (time axis is not mirrored); labels follow the page language. */
 (function(){
 var NS='http://www.w3.org/2000/svg';
-var C={s1:'#5B7A1E',s2:'#2E6FC4',s3:'#C9702A',s4:'#A84C8C',s5:'#C9A227',ghost:'#B9B1A0',grid:'#E7DFCF',axis:'#8C8577',ink:'#1D1C16',mut:'#5F594D',seq:['#F1EEDC','#D9E0B5','#B4C77F','#86A64C','#5B7A1E','#3D5512']};
+var C={s1:'#A65A24',s2:'#1D74B0',s3:'#CC8325',s4:'#A0458F',s5:'#2B8A50',ghost:'#B59F8E',grid:'#EFE3D3',axis:'#6B5145',ink:'#2B1F19',mut:'#6B5145',seq:['#F9F1E6','#ECD5B8','#D9B088','#C59061','#795D4F','#4A362C']};
 var AR=function(){return document.documentElement.lang==='ar'};
 function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function nice(max){if(max<=0)return 1;var p=Math.pow(10,Math.floor(Math.log10(max))),n=max/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
@@ -21,7 +21,7 @@ function caption(box,o){if(o.table){var d=document.createElement('details');d.cl
 
 /* ---------- line / area with optional previous-period ghost ---------- */
 function line(box,o){clear(box);var S=size(box,o.h),m={t:14,r:14,b:28,l:48},W=S.w-m.l-m.r,H=S.h-m.t-m.b;
- var svg=el('svg',{viewBox:'0 0 '+S.w+' '+S.h,width:'100%',height:S.h,role:'img','aria-label':o.label||'',class:'jc-svg'},box);
+ var svg=el('svg',{viewBox:'0 0 '+S.w+' '+S.h,width:'100%',height:S.h,role:'img','aria-label':o.label||(AR()?'رسم بياني':'Chart'),class:'jc-svg'},box);
  var all=[];o.series.forEach(function(s){all=all.concat(s.values)});var max=nice(Math.max.apply(null,all.concat([0]))*1.05),n=o.labels.length;
  var X=function(i){return m.l+(n<2?W/2:i*W/(n-1))},Y=function(v){return m.t+H-v/max*H};
  for(var g=0;g<=4;g++){var v=max*g/4,y=Y(v);el('line',{x1:m.l,x2:m.l+W,y1:y,y2:y,stroke:C.grid,'stroke-width':1},svg);var t=el('text',{x:m.l-8,y:y+4,'text-anchor':'end',class:'jc-ax'},svg);t.textContent=(o.fmtAxis||short)(v)}
@@ -30,7 +30,7 @@ function line(box,o){clear(box);var S=size(box,o.h),m={t:14,r:14,b:28,l:48},W=S.
   if(s.area){el('path',{d:d+'L'+X(n-1)+' '+Y(0)+'L'+X(0)+' '+Y(0)+'Z',fill:s.color,'fill-opacity':.1},svg)}
   var p=el('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.ghost?1.5:2,'stroke-dasharray':s.ghost?'4 4':'','stroke-linejoin':'round','stroke-linecap':'round',class:s.ghost?'':'jc-draw'},svg);
   if(!s.ghost){try{var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;requestAnimationFrame(function(){p.style.transition='stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)';p.style.strokeDashoffset=0})}catch(e){}}});
- var vl=el('line',{y1:m.t,y2:m.t+H,stroke:C.axis,'stroke-width':1,opacity:0},svg),dots=o.series.map(function(s){return el('circle',{r:4,fill:'#FBF8F1',stroke:s.color,'stroke-width':2,opacity:0},svg)});
+ var vl=el('line',{y1:m.t,y2:m.t+H,stroke:C.axis,'stroke-width':1,opacity:0},svg),dots=o.series.map(function(s){return el('circle',{r:4,fill:'#fff',stroke:s.color,'stroke-width':2,opacity:0},svg)});
  var hit=el('rect',{x:m.l,y:m.t,width:W,height:H,fill:'transparent'},svg);
  function mv(e){var r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*S.w/r.width,i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/(W/(n-1||1)))));
   vl.setAttribute('x1',X(i));vl.setAttribute('x2',X(i));vl.setAttribute('opacity',1);
@@ -42,7 +42,7 @@ function line(box,o){clear(box);var S=size(box,o.h),m={t:14,r:14,b:28,l:48},W=S.
 
 /* ---------- vertical columns (single series or stacked) ---------- */
 function columns(box,o){clear(box);var S=size(box,o.h),m={t:14,r:10,b:28,l:44},W=S.w-m.l-m.r,H=S.h-m.t-m.b,n=o.labels.length;
- var svg=el('svg',{viewBox:'0 0 '+S.w+' '+S.h,width:'100%',height:S.h,role:'img','aria-label':o.label||'',class:'jc-svg'},box);
+ var svg=el('svg',{viewBox:'0 0 '+S.w+' '+S.h,width:'100%',height:S.h,role:'img','aria-label':o.label||(AR()?'رسم بياني':'Chart'),class:'jc-svg'},box);
  var tot=o.labels.map(function(_,i){return o.series.reduce(function(a,s){return a+s.values[i]},0)}),max=nice(Math.max.apply(null,tot)*1.05);
  var Y=function(v){return m.t+H-v/max*H},bw=W/n,gap=Math.max(2,bw*.28);
  for(var g=0;g<=4;g++){var y=Y(max*g/4);el('line',{x1:m.l,x2:m.l+W,y1:y,y2:y,stroke:C.grid},svg);el('text',{x:m.l-8,y:y+4,'text-anchor':'end',class:'jc-ax'},svg).textContent=(o.fmtAxis||short)(max*g/4)}

@@ -1,0 +1,50 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="../assets/v2/fonts/alexandria.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<body style="margin:0;font-family:Alexandria"><b style="font-weight:600">.</b><i style="font-weight:500">.</i>
+<script type="module">
+/* Renders every picture in assets/v2/img from models.js + prod3d.js in the brand palette.
+   Driven by tools/render_images.py, which calls window.shot(job) and saves the returned PNG as WebP. */
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {makeModels} from '../assets/v2/models.js';
+import {PROD} from '../assets/v2/prod3d.js';
+await document.fonts.load('600 20px Alexandria'); await document.fonts.load('500 20px Alexandria'); await document.fonts.load('400 20px Alexandria');
+const K = makeModels(THREE, {}), R = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
+document.body.append(R.domElement);
+R.toneMapping = THREE.NeutralToneMapping; R.outputColorSpace = THREE.SRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const C = x => new THREE.Color(x);
+/* arc from the logo, as a wall relief */
+function arc(){const P=[187.28,85.86,177.34,93.63,171.17,104.85,166.07,116.37,182.01,100.59,202.88,93.63,225.06,99.32,236.25,102.34,245.43,108.16,253.76,116.12,247.31,101.73,239.71,87.93,225.27,81.35,220.28,79.08,215.04,77.96,209.87,77.96,201.84,77.96,193.94,80.65,187.28,85.86],x=v=>(v-209.9)/43.85,y=v=>(116.4-v)/43.85,s=new THREE.Shape();s.moveTo(x(P[0]),y(P[1]));for(let i=2;i<P.length;i+=6)s.bezierCurveTo(x(P[i]),y(P[i+1]),x(P[i+2]),y(P[i+3]),x(P[i+4]),y(P[i+5]));return new THREE.ExtrudeGeometry(s,{depth:.05,bevelEnabled:true,bevelSize:.006,bevelThickness:.006,bevelSegments:3,curveSegments:48})}
+const LIGHT = {
+  morning:{wall:'#ECD5B8',stone:'#F1DFC8',floor:'#ECD5B8',arc:'#D3A57C',key:'#FFF1DC',ki:2.6,env:.55,exp:.9},
+  maghrib:{wall:'#DDBD98',stone:'#EBD4B6',floor:'#DFC2A0',arc:'#C08F66',key:'#FFDDB8',ki:2.7,env:.46,exp:.86},
+  cocoa:  {wall:'#8A6B5B',stone:'#D9BD9D',floor:'#8A6B5B',arc:'#C59061',key:'#FFE6C8',ki:2.7,env:.5,exp:.95},
+  night:  {wall:'#4A362C',stone:'#6B5145',floor:'#3A2A22',arc:'#8A6246',key:'#FFDDB5',ki:2.3,env:.34,exp:.9}};
+function dispose(s){s.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){[].concat(o.material).forEach(m=>{m.map&&m.map.dispose();m.dispose()})}})}
+window.shot = async j => {
+  const S = new THREE.Scene(); S.environment = env; R.setPixelRatio(1); R.setSize(j.w, j.h, false);
+  const cam = new THREE.PerspectiveCamera(j.fov || 24, j.w / j.h, .1, 100);
+  if (j.cut) {
+    R.setClearColor(0, 0); R.toneMappingExposure = .8; S.environmentIntensity = .8;
+    const o = K.build(PROD[j.id]); o.rotation.y = j.ry || 0; S.add(o);
+    const b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3()), z = b.getSize(new THREE.Vector3());
+    const k = new THREE.DirectionalLight('#fff4e2', 2.1); k.position.set(-3, 7, 5); S.add(k); const r = new THREE.DirectionalLight('#fff', 1.2); r.position.set(5, 4, -5); S.add(r);
+    const d = Math.max(z.y * 1.1, Math.max(z.x, z.z) * 1.16 / cam.aspect) / 2 / Math.tan(cam.fov * Math.PI / 360) + z.z / 2;
+    cam.position.set(c.x, c.y + d * .1, c.z + d); cam.lookAt(c);
+  } else {
+    const L = LIGHT[j.light || 'morning']; S.background = C(L.wall); S.environmentIntensity = L.env; R.toneMappingExposure = L.exp;
+    const pl = K.plaster(512, 512, L.wall); pl.repeat.set(5, 3); const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.MeshStandardMaterial({map:pl, roughness:.95})); wall.position.set(0, 6, -3.2); wall.receiveShadow = true; S.add(wall);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.MeshStandardMaterial({color:L.floor, roughness:.9})); fl.rotation.x = -Math.PI / 2; fl.position.y = -(j.ph ?? 1.1); fl.receiveShadow = true; S.add(fl);
+    (j.arcs || []).forEach(a => { const m = new THREE.Mesh(arc(), new THREE.MeshStandardMaterial({color:a.c || L.arc, roughness:.7})); m.scale.set(a.s, a.s, 3); m.position.set(a.x, a.y, a.z ?? -3.05); m.rotation.z = a.r || 0; m.castShadow = m.receiveShadow = true; S.add(m); });
+    const tv = K.travertine(1024, 1024, L.stone);
+    (j.stones || [{x:0, w:4.4, d:2.6}]).forEach(s => { const h = s.h ?? (j.ph ?? 1.1), g = s.round ? new THREE.CylinderGeometry(s.w / 2, s.w / 2, h, 128) : new THREE.BoxGeometry(s.w, h, s.d || 2.4); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({map:tv, roughness:.85})); m.position.set(s.x, (s.top || 0) - h / 2, s.z || 0); m.castShadow = m.receiveShadow = true; S.add(m); });
+    j.items.forEach(i => { const o = K.build(PROD[i.id]); o.position.set(i.x, i.y || 0, i.z || 0); o.rotation.y = i.ry || 0; o.scale.setScalar(i.s || 1); S.add(o); });
+    const k = new THREE.SpotLight(L.key, L.ki * 90, 0, .5, .45, 2); k.position.set(j.kx ?? -5, 7.5, 6.5); k.target.position.set(j.tx || 0, .6, -.5); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.radius = 5; k.shadow.bias = -.0004; k.map = K.leafGobo(j.seed || 5); S.add(k, k.target);
+    const f = new THREE.DirectionalLight('#fff', .5); f.position.set(5, 5, 6); S.add(f);
+    cam.position.set(...(j.cam || [0, 1.9, 9])); cam.lookAt(...(j.look || [0, .9, 0]));
+  }
+  R.render(S, cam); const u = R.domElement.toDataURL('image/png'); dispose(S); return u;
+};
+window.ready = true;
+</script>

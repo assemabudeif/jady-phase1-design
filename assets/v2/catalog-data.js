@@ -31,7 +31,7 @@ var CATN={skin:['العناية بالبشرة','Skincare'],hair:['العناي�
 function card(p,href,o){o=o||{};var av=p.av||'ok',L=ar()?0:1,u=href+'?id='+p.id;
  var st=av==='ok'?(ar()?'متاح':'In stock'):av==='lim'?(ar()?'كمية محدودة':'Limited'):(ar()?'غير متاح':'Unavailable');
  return '<div class="pk rv" data-t="'+p.t.join(' ')+'" data-price="'+p.pr+'" data-av="'+av+'" data-cat="'+(p.cat==='body'?'skin':p.cat)+'" data-id="'+p.id+'">'+
- '<div class="pk-c">'+(o.match?'<span class="pk-m"><i aria-hidden="true">◆</i> '+o.match+'%</span>':'')+
+ '<div class="pk-c">'+(o.match?'<span class="pk-m"><svg class="arc" viewBox="0 0 92 42" aria-hidden="true"><use href="#jarcs"/></svg>'+o.match+'%</span>':'')+
  '<button class="pk-h" type="button" data-toggle aria-pressed="false" aria-label="'+(ar()?'المفضلة':'Wishlist')+'">'+HEART+'</button>'+
  '<a class="pk-i" href="'+u+'" tabindex="-1" aria-hidden="true">'+img(p,'','t1')+img(p,'b','t2')+'</a>'+
  '<span class="pk-s '+av+'">'+st+'</span>'+

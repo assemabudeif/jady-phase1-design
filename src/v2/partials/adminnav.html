@@ -1,8 +1,9 @@
 <link rel="stylesheet" href="assets/v2/admin.css">
+{{> logodefs}}
 <a class="sr" href="#main">{{skip}}</a>
 <div class="adm">
   <nav aria-label="⟦قائمة الإدارة|Admin menu⟧" id="admnav">
-    <a href="{{@admin}}" class="alogo"><svg viewBox="30 3 140 205" aria-hidden="true"><path d="M100 8 C107.7 54.2 164 74 164 140 A64 64 0 0 1 36 140 C36 74 92.3 54.2 100 8 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M100 22 C106.7 63.3 156 81 156 140 A56 56 0 0 1 44 140 C44 81 93.3 63.3 100 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity=".7"/><path d="M90 100 H124 V103 H90 Z M106 103 H118 V150 C118 168 108 178 96 178 C89 178 85 175 82 171 L86 168 C88 171 91 172 94 172 C101 172 106 165 106 152 Z" fill="currentColor"/></svg><span><b>JADY</b><small>⟦لوحة الإدارة|Maison admin⟧</small></span></a>
+    <a href="{{@admin}}" class="alogo">{{> logo}}<small>⟦لوحة الإدارة|Admin⟧</small></a>
     <a href="{{@admin}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg>⟦نظرة عامة|Overview⟧</a>
     <span class="grp">⟦التجارة|Commerce⟧</span>
     <a href="{{@admin-orders}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>⟦الطلبات والتوصيل|Orders & delivery⟧</a>
