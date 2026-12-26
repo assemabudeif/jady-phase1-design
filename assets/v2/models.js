@@ -1,7 +1,7 @@
 // Procedural, physically-based product models for JADY. Works with three r170.
 export function makeModels(THREE, opts = {}) {
-  const SERIF = opts.serif || 'Gelasio, "Crimson Text", serif';
-  const SANS = opts.sans || 'Inter, sans-serif';
+  const SERIF = opts.serif || 'Alexandria, sans-serif';
+  const SANS = opts.sans || 'Alexandria, sans-serif';
   const V2 = (x, y) => new THREE.Vector2(x, y);
   const lathe = (pts, seg = 128) => new THREE.LatheGeometry(pts.map(p => V2(p[0], p[1])), seg);
   // smooth profile: body radius r, height h, bottom fillet f, shoulder to neck rn at hs..hn
@@ -23,15 +23,15 @@ export function makeModels(THREE, opts = {}) {
   };
   function labelTex(p, w = 2048, h = 1024, style = 'paper') {
     const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
-    if (style === 'paper') { g.fillStyle = p.paper || '#F7F3EA'; g.fillRect(0, 0, w, h); const n = g.createLinearGradient(0, 0, w, 0); n.addColorStop(0, 'rgba(0,0,0,.05)'); n.addColorStop(.5, 'rgba(255,255,255,0)'); n.addColorStop(1, 'rgba(0,0,0,.05)'); g.fillStyle = n; g.fillRect(0, 0, w, h); }
-    const ink = p.ink || '#2a2622', acc = p.lb;
+    if (style === 'paper') { g.fillStyle = p.paper || '#FBF6EF'; g.fillRect(0, 0, w, h); const n = g.createLinearGradient(0, 0, w, 0); n.addColorStop(0, 'rgba(0,0,0,.05)'); n.addColorStop(.5, 'rgba(255,255,255,0)'); n.addColorStop(1, 'rgba(0,0,0,.05)'); g.fillStyle = n; g.fillRect(0, 0, w, h); }
+    const ink = p.ink || '#4A362C', acc = p.lb;
     g.textAlign = 'center';
     g.fillStyle = acc; g.fillRect(w * .36, h * .14, w * .28, 4);
     g.font = `500 ${h * .062}px ${SANS}`; g.letterSpacing = `${h * .02}px`; g.fillStyle = acc; g.fillText(p.b.toUpperCase(), w / 2, h * .27);
     g.letterSpacing = '0px';
     const words = p.n.replace(/ (Serum|Cream|Cleanser|Shampoo|Water|Baume)/, '\n$1').split('\n');
-    g.fillStyle = ink; let fs = h * (words[0].length > 16 ? .1 : .13); g.font = `400 ${fs}px ${SERIF}`;
-    while (g.measureText(words[0]).width > w * .44 && fs > 30) { fs -= 4; g.font = `400 ${fs}px ${SERIF}`; }
+    g.fillStyle = ink; let fs = h * (words[0].length > 16 ? .1 : .13); g.font = `600 ${fs}px ${SERIF}`;
+    while (g.measureText(words[0]).width > w * .44 && fs > 30) { fs -= 4; g.font = `600 ${fs}px ${SERIF}`; }
     words.forEach((t, i) => g.fillText(t, w / 2, h * .46 + i * fs * 1.12));
     g.font = `400 ${h * .045}px ${SANS}`; g.fillStyle = ink; g.globalAlpha = .7; g.letterSpacing = `${h * .012}px`;
     g.fillText((p.sub || '').toUpperCase(), w / 2, h * .72); g.fillText(p.sz.toUpperCase(), w / 2, h * .86); g.globalAlpha = 1;
@@ -46,7 +46,7 @@ export function makeModels(THREE, opts = {}) {
 
   function build(p) {
     const G = new THREE.Group(), ty = p.id === 18 ? 'can' : p.ty;
-    const capMetal = mats.metal(p.metalCap || '#C9B48A', 0.25);
+    const capMetal = mats.metal(p.metalCap || '#C59061', 0.25);
     if (ty === 'drop') {
       const body = profile(.42, 1.2, .07, .15, 1.42, 1.52, false);
       G.add(M(lathe(body), mats.glass(p.g, p.att || p.g, p.ad || 1.6)));
@@ -102,14 +102,14 @@ export function makeModels(THREE, opts = {}) {
     return G;
   }
   // ---- environment pieces for still-life scenes ----
-  function travertine(w = 1024, h = 1024, base = '#E4D6BE') {
+  function travertine(w = 1024, h = 1024, base = '#E9D3B6') {
     const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, w, h);
     let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(${150 + rnd() * 40},${130 + rnd() * 30},${100 + rnd() * 30},${.05 + rnd() * .08})`; const y = rnd() * h; g.fillRect(0, y, w, 1 + rnd() * 6); }
     for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(120,95,60,${rnd() * .18})`; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 1 + rnd() * 9, .5 + rnd() * 1.6, 0, 0, 7); g.fill(); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
   }
-  function plaster(w = 512, h = 512, base = '#D9C6A6') {
+  function plaster(w = 512, h = 512, base = '#ECD5B8') {
     const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, w, h);
     let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < 4000; i++) { const v = rnd() > .5 ? 255 : 0; g.fillStyle = `rgba(${v},${v},${v},${rnd() * .05})`; g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 6, 2 + rnd() * 6); }
@@ -132,8 +132,8 @@ export function makeModels(THREE, opts = {}) {
     const G = new THREE.Group(); let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
     const leafShape = new THREE.Shape(); leafShape.moveTo(0, 0); leafShape.quadraticCurveTo(.09, .32, 0, .62); leafShape.quadraticCurveTo(-.09, .32, 0, 0);
     const lg = new THREE.ShapeGeometry(leafShape, 16); const lp = lg.attributes.position; for (let i = 0; i < lp.count; i++) { const y = lp.getY(i), x = lp.getX(i); lp.setZ(i, -Math.abs(x) * 0.6 + Math.sin(y * 4) * .02); } lg.computeVertexNormals();
-    const top = new THREE.MeshPhysicalMaterial({ color: '#56603a', roughness: .5, side: THREE.DoubleSide, sheen: .5, sheenColor: new THREE.Color('#9aa37c') });
-    const under = new THREE.MeshPhysicalMaterial({ color: '#9da283', roughness: .7, side: THREE.DoubleSide });
+    const top = new THREE.MeshPhysicalMaterial({ color: '#A98B72', roughness: .5, side: THREE.DoubleSide, sheen: .5, sheenColor: new THREE.Color('#ECD5B8') });
+    const under = new THREE.MeshPhysicalMaterial({ color: '#CDB398', roughness: .7, side: THREE.DoubleSide });
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(.8, .02, .15), new THREE.Vector3(1.6, .03, -.05), new THREE.Vector3(2.4, .02, .1)]);
     G.add(M(new THREE.TubeGeometry(curve, 40, .018, 8), new THREE.MeshStandardMaterial({ color: '#6b5a3e', roughness: .8 })));
     for (let i = 1; i < 15; i++) { const t = i / 15, pt = curve.getPoint(t); const l = M(lg, rnd() > .4 ? top : under); l.position.copy(pt); l.rotation.set(-Math.PI / 2 + (rnd() - .5) * .5, 0, (i % 2 ? 1 : -1) * (0.9 + rnd() * .4) - Math.PI / 2 * 0 + (i % 2 ? -1.2 : 1.2)); l.rotation.z = (i % 2 ? -1 : 1) * (0.7 + rnd() * .5) + Math.atan2(0, 1) - Math.PI / 2; l.scale.setScalar(.8 + rnd() * .4 - t * .3); G.add(l); }

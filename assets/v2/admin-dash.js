@@ -38,7 +38,7 @@ function pan(cls,title,hint){var s=E('<section class="card pan '+cls+'"><header>
 function grid(){var g=E('<div class="dgrid"></div>');body.appendChild(g);return g}
 function tiles(list,onPick){var w=E('<div class="kgrid"></div>');list.forEach(function(k){var t=E('<div class="card kt" role="button" tabindex="0" aria-pressed="'+(st.m===k.key)+'"><span class="kl">'+k.label+(k.tag?'<span>'+k.tag+'</span>':'')+'</span><span class="kv">'+k.fmt(k.cur)+'</span><span class="kd">'+(st.cmp&&k.prev!=null?delta(k.cur,k.prev,k.inv):'&nbsp;')+'</span><div class="sp"></div></div>');
   if(k.spark)JC.spark(t.querySelector('.sp'),k.spark,k.color||C.s1);else t.querySelector('.sp').remove();
-  if(onPick&&k.key){var go=function(){st.m=k.key;onPick(k)};t.addEventListener('click',go);t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}else t.removeAttribute('role');
+  if(onPick&&k.key){var go=function(){st.m=k.key;onPick(k)};t.addEventListener('click',go);t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}else{t.removeAttribute('role');t.removeAttribute('tabindex');t.removeAttribute('aria-pressed')}
   w.appendChild(t)});body.appendChild(w);return w}
 function insight(box,txt){box.appendChild(E('<p class="insight">'+txt+'</p>'))}
 function bucketKPI(f,fn){var b=f.to-f.from>120?7:1,out=[];for(var s=f.from;s<=f.to;s+=b){out.push(fn(Object.assign({},f,{from:s,to:Math.min(f.to,s+b-1)})))}return out}
@@ -68,8 +68,8 @@ function funnelPanel(g,f,cls){var s=pan(cls||'c6',T('مسار الاستشارة
  var names=[T('البدء','start'),T('الإكمال','completion'),T('عرض الروتين','routine view'),T('الإضافة للحقيبة','add to bag'),T('الشراء','purchase')];
  insight(b,T('أكبر فقد بين '+names[drop[0][0]]+' و'+names[drop[0][1]]+' ('+pct(drop[1]*100)+').','Biggest drop between '+names[drop[0][0]]+' and '+names[drop[0][1]]+' ('+pct(drop[1]*100)+').'))}
 function productsTable(g,f,cls,limit){var s=pan(cls||'c12',T('أداء المنتجات','Product performance'),T('مرتبة حسب صافي المبيعات · التغطية = المخزون ÷ متوسط البيع اليومي','Ranked by net sales · cover = stock ÷ average daily units'));g.appendChild(s);var b=s.querySelector('.pb'),rows=JD.products(f).slice(0,limit||10);
- b.innerHTML='<div class="scroll"><table class="tbl dtbl"><thead><tr><th>'+T('المنتج','Product')+'</th><th>'+T('الوحدات','Units')+'</th><th>'+T('صافي المبيعات','Net sales')+'</th><th>'+T('الإمارة الأعلى','Top emirate')+'</th><th>'+T('المخزون','Stock')+'</th><th>'+T('التغطية','Cover')+'</th><th class="spk">'+T('آخر 28 يومًا','Last 28 days')+'</th></tr></thead><tbody>'+
- rows.map(function(r){var c=r.cover,cs=r.stock===0?['#A2402E',T('نفد','Out')]:c<14?['#C9702A',Math.round(c)+T(' يومًا',' days')]:['#5B7A1E',c>365?'365+'+T(' يومًا',' days'):Math.round(c)+T(' يومًا',' days')];
+ b.innerHTML='<div class="scroll" tabindex="0"><table class="tbl dtbl"><thead><tr><th>'+T('المنتج','Product')+'</th><th>'+T('الوحدات','Units')+'</th><th>'+T('صافي المبيعات','Net sales')+'</th><th>'+T('الإمارة الأعلى','Top emirate')+'</th><th>'+T('المخزون','Stock')+'</th><th>'+T('التغطية','Cover')+'</th><th class="spk">'+T('آخر 28 يومًا','Last 28 days')+'</th></tr></thead><tbody>'+
+ rows.map(function(r){var c=r.cover,cs=r.stock===0?['#A32E24',T('نفد','Out')]:c<14?['#8A5A00',Math.round(c)+T(' يومًا',' days')]:['#1F6B45',c>365?'365+'+T(' يومًا',' days'):Math.round(c)+T(' يومًا',' days')];
   return '<tr><th scope="row" style="font-weight:400"><span class="pcell">'+thumb(r.p)+'<span><bdi>'+esc(r.p.n)+'</bdi><br><small class="mut">'+esc(r.p.b)+'</small></span></span></th><td>'+n0(r.units)+'</td><td>'+aed(r.net)+'</td><td>'+JD.nm(JD.EM[r.bestEm])+'</td><td>'+n0(r.stock)+'</td><td><span class="cov"><i style="background:'+cs[0]+'"></i>'+cs[1]+'</span></td><td class="spk"><div data-sp="'+r.spark.join(',')+'"></div></td></tr>'}).join('')+'</tbody></table></div>';
  b.querySelectorAll('[data-sp]').forEach(function(x){JC.spark(x,x.dataset.sp.split(',').map(Number),C.s1)});
  return rows}
@@ -117,7 +117,7 @@ PAGES.orders=function(f){var k=JD.kpis(f),p=JD.kpis(P(f)),all=JD.byCount(f,'st')
  tiles([{label:T('الطلبات','Orders'),cur:k.orders,prev:p.orders,fmt:n0,spark:JD.series(f,'orders').values,color:C.s2},{label:T('متوسط قيمة الطلب','Average order value'),cur:k.aov,prev:p.aov,fmt:aed},{label:T('قطع لكل طلب','Items per order'),cur:ipo,prev:pipo,fmt:function(v){return v.toFixed(2)}},{label:T('نسبة الإلغاء','Cancellation rate'),cur:cr,prev:pcr,fmt:pct,inv:true},{label:T('نسبة الإرجاع','Return rate'),cur:rr,prev:prr,fmt:pct,inv:true}]);
  var g=grid();trendPanel(g,f,M,'c8');
  var s=pan('c4',T('حالة الطلبات','Order status'),T('كل الطلبات في الفترة','All orders in the period'));g.appendChild(s);
- JC.stack(s.querySelector('.pb'),{items:JD.ST.map(function(x,i){return {label:JD.nm(x),value:all[i]||0,color:[C.s1,C.s2,C.s5,'#A2402E',C.s4][i]}})});
+ JC.stack(s.querySelector('.pb'),{items:JD.ST.map(function(x,i){return {label:JD.nm(x),value:all[i]||0,color:[C.s1,C.s2,C.s5,'#A32E24',C.s4][i]}})});
  var g2=grid();heatPanel(g2,f,'c7');
  var s2=pan('c5',T('الطلبات حسب الجهاز','Orders by device'),'');g2.appendChild(s2);var ser=JD.series(f,'orders'),b=ser.bucket,mob=[],desk=[];
  for(var i=0;i<ser.values.length;i++){var ff=Object.assign({},f,{from:f.from+i*b,to:Math.min(f.to,f.from+i*b+b-1)});var m=JD.byCount(ff,'dev');mob.push(m[0]||0);desk.push(m[1]||0)}
