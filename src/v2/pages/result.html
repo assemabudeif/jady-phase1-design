@@ -74,6 +74,11 @@
         <div class="act"><button class="btn p sm" data-toast="{{added}}">{{add}}</button><a class="btn sm" href="{{@product}}">{{details}}</a></div>
       </div>
     </section>
+    <section class="card" id="camfb" hidden style="display:flex;flex-direction:column;gap:12px" aria-labelledby="camq"><h2 style="font-size:19.2px" id="camq">⟦هل ساعدك تحليل الصورة؟|Did the photo analysis help?⟧</h2>
+      <div style="display:flex;flex-direction:column;gap:12px" id="cambody"><div style="display:flex;gap:8px;flex-wrap:wrap" data-group role="group" aria-label="⟦هل ساعدك تحليل الصورة؟|Did the photo analysis help?⟧"><button type="button" class="chip" aria-pressed="false" data-v="y">⟦نعم|Yes⟧</button><button type="button" class="chip" aria-pressed="false" data-v="s">⟦إلى حدٍّ ما|Somewhat⟧</button><button type="button" class="chip" aria-pressed="false" data-v="n">⟦لا|No⟧</button></div>
+      <div id="camwhy" hidden style="display:flex;flex-direction:column;gap:8px"><p class="mut" style="font-size:14px">⟦ما السبب؟ (اختياري)|What was the reason? (optional)⟧</p><div style="display:flex;gap:8px;flex-wrap:wrap" data-group role="group" aria-label="⟦ما السبب؟|What was the reason?⟧"><button type="button" class="chip" aria-pressed="false" data-v="a">⟦النتيجة لا تشبه بشرتي|Result doesn’t match my skin⟧</button><button type="button" class="chip" aria-pressed="false" data-v="b">⟦لم تُضف جديدًا للاستبيان|Added nothing to the questions⟧</button><button type="button" class="chip" aria-pressed="false" data-v="c">⟦النتيجة غير واضحة|Result was unclear⟧</button></div></div>
+      <button class="btn p sm" id="camsend" style="width:fit-content" disabled>⟦إرسال التقييم|Send rating⟧</button></div>
+      <p class="mut" style="font-size:13px" id="cammsg" role="status">⟦حُذفت الصورة بعد التحليل. نحفظ إجابتك هذه فقط.|The photo was deleted after analysis. Only this answer is kept.⟧</p></section>
     <section class="g g2">
       <div class="card" style="display:flex;gap:20px;align-items:center">
         <svg width="112" height="112" viewBox="0 0 21 21" role="img" aria-label="{{qrL}}" shape-rendering="crispEdges" style="flex:none"><rect width="21" height="21" fill="#fff"/><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" fill="#2B1F19"/><path d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z" fill="#fff"/><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h1v1h-1zM8 8h2v1H8zM12 9h2v2h-2zM9 11h1v2H9zM15 9h1v1h-1zM17 11h2v1h-2zM14 14h2v2h-2zM18 15h1v3h-1zM10 15h2v1h-2zM8 18h3v1H8zM15 18h2v2h-2zM12 12h1v1h-1z" fill="#2B1F19"/></svg>
@@ -89,6 +94,11 @@
 <script>
 (function(){
   var ar=document.documentElement.lang==='ar';
+  var cf=document.getElementById('camfb'),used=/[?&]cam=1/.test(location.search);try{used=used||sessionStorage.getItem('jady.cam')==='1'}catch(e){}
+  var cw=document.getElementById('camwhy');function why(on){cw.style.display=on?'flex':'none'}
+  if(used){cf.hidden=false;why(false);cf.querySelector('[data-group]').addEventListener('jady:pick',function(e){why(e.detail.dataset.v==='n');cw.hidden=false;document.getElementById('camsend').disabled=false});
+    document.getElementById('camsend').addEventListener('click',function(){document.getElementById('cambody').remove();document.getElementById('cammsg').textContent=ar?'وصل تقييمك، شكرًا لك.':'Your rating was received. Thank you.';try{sessionStorage.removeItem('jady.cam')}catch(e){}});
+    if(location.hash==='#camfb')setTimeout(function(){cf.scrollIntoView({block:'center'})},400)}else cf.style.display='none';
   function fmt(n){return ar?n+' د.إ':'AED '+n}
   function total(){var s=0;document.querySelectorAll('.srow .pp').forEach(function(p){s+=+p.getAttribute('data-v')});document.getElementById('tot').textContent=s}
   document.querySelectorAll('.srow [data-group]').forEach(function(g){g.addEventListener('jady:pick',function(e){var b=e.detail,row=g.closest('.srow');

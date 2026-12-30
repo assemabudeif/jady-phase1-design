@@ -5,7 +5,8 @@
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
   var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-  /* light follows Dubai time: 05–15 morning, 15–19 maghrib, else night */
+  /* light follows Dubai time: 05–15 Morning, 15–19 Afternoon, else Evening.
+     Internal keys stay "maghrib" and "night" (CSS, images, saved choices); only the labels changed. */
   function dubaiHour(){try{return +new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',hour:'numeric',hourCycle:'h23'}).format(new Date())}catch(e){return new Date().getUTCHours()+4}}
   function autoLight(){var h=dubaiHour();return h>=5&&h<15?'morning':h<19?'maghrib':'night'}
   function setLight(m,manual){

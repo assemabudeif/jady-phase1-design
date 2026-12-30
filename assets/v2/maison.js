@@ -5,7 +5,7 @@
 function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f)}
 ready(function(){
 var ar=document.documentElement.lang==='ar',$=function(s){return document.querySelector(s)},R=function(){return window.JADY&&JADY.reduce()};
-var W={morning:[31,62,9,ar?'قوامات أخف، مع تجديد واقي الشمس عند الواحدة':'lighter textures, reapply SPF at 1 PM'],maghrib:[29,68,3,ar?'ساعة المغرب — وقت ترطيب البشرة بعد ساعات التكييف':'golden hour — time to re-hydrate after the AC'],night:[26,74,0,ar?'روتين الليل — ترطيب عميق أثناء نومك':'night ritual — deep hydration while you sleep']};
+var W={morning:[31,62,9,ar?'قوامات أخف، مع تجديد واقي الشمس عند الواحدة':'lighter textures, reapply SPF at 1 PM'],maghrib:[29,68,3,ar?'بعد الظهر — وقت ترطيب البشرة بعد ساعات التكييف':'afternoon — time to re-hydrate after the AC'],night:[26,74,0,ar?'روتين المساء — ترطيب عميق أثناء نومك':'evening ritual — deep hydration while you sleep']};
 var ct=$('#climT');function clim(m){if(!ct)return;var w=W[m]||W.morning;ct.textContent=ar?('دبي · '+w[0]+'° · الرطوبة '+w[1]+'٪ · الأشعة '+w[2]+' — اليوم: '+w[3]+' · بيانات تجريبية'):('Dubai · '+w[0]+'°C · Humidity '+w[1]+'% · UV '+w[2]+' — Today: '+w[3]+' · sample')}
 if(window.JADY)clim(JADY.light());addEventListener('jady:light',function(e){clim(e.detail)});
 var hdr=$('#hdr'),home=!!$('#hero');
