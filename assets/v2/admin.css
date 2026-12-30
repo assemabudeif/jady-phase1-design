@@ -113,3 +113,6 @@
 .adm nav button{min-height:44px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:10px;font-size:14px;color:#fff;text-align:start;white-space:nowrap}.adm nav button[hidden]{display:none}
 .adm nav button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.3}.adm nav button:hover{background:rgba(43,31,25,.16)}.adm nav button[aria-current=page]{background:#fff;color:#5E463B;font-weight:600}
 .adm .scroll{position:relative}
+/* 2026-12-30: longer menu scrolls instead of squeezing the logo; seven KPI tiles sit 4 + 3 */
+.adm nav>*{flex:none}
+.kgrid.k7{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}

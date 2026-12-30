@@ -38,6 +38,19 @@ for(var i=0;i<DAYS;i++){var s=season(i),n=pois(34*s),sess=Math.round(n/(0.026+R(
 /* stock now */
 var stock=CAT.map(function(p,ix){var v=[960,690,110,0,520,180,72,1120,300,600,140,48,350,0,250,96,460,770][ix];return v==null?300:v;});
 
+/* ---------- added 2026-12-30 (client feedback). Own random stream, so every earlier sample figure stays the same ---------- */
+var seed2=20261230;function Q(){seed2=(seed2*48271)%2147483647;return seed2/2147483647}
+function pick2(w){var s=0,i;for(i=0;i<w.length;i++)s+=w[i];var r=Q()*s;for(i=0;i<w.length;i++){r-=w[i];if(r<=0)return i}return w.length-1}
+var VAT=1.05,COSTR=[.58,.55,.6,.48,.52,.57,.56,.61,.5,.6,.47,.45,.54,.58,.49,.46,.57,.55],COST={};
+CAT.forEach(function(p,ix){COST[p.id]=p.pr/VAT*(COSTR[ix]||.55)});           // sample unit cost, excl. VAT
+orders.forEach(function(o){var c=0;o.items.forEach(function(it){c+=it[1]*(COST[it[0]]||0)});o.margin=o.net/VAT-c});
+var carts=[],cams=[],revs=[],wells=[],gst=0;
+for(var i2=0;i2<DAYS;i2++){var z=season(i2),m2,nC=Math.round(34*z*(1.35+Q()*.4)),nM=Math.round(daily[i2].completed*(.24+Q()*.08)),nR=Math.round(34*z*(.1+Q()*.06)),nW=Math.round(30*z*(.8+Q()*.4));
+ for(m2=0;m2<nC;m2++){var its=[],val=0,cn=1+pick2([58,29,13]);for(var y=0;y<cn;y++){var cp=CAT[pick2(POP)];if(cp){its.push([cp.id,1,cp.pr]);val+=cp.pr}}carts.push({d:i2,em:pick2(EMW),dev:Q()<.74?0:1,who:Q()<.55?'g'+(gst++):'c'+Math.floor(Q()*Math.max(60,custSeq*(i2+60)/(DAYS+60))),items:its,val:val,stage:pick2([46,21,19,14])})}
+ for(m2=0;m2<nM;m2++){var ok2=Q()<.91,fb=ok2&&Q()<.38?pick2([68,21,11]):null;cams.push({d:i2,em:pick2(EMW),dev:Q()<.86?0:1,who:Math.floor(Q()*Math.max(90,(i2+80)*9)),ok:ok2,fail:ok2?null:pick2([52,27,21]),fb:fb,why:fb===2?pick2([41,33,26]):null})}
+ for(m2=0;m2<nR;m2++){var rp=CAT[pick2(POP)];if(rp)revs.push({d:i2,em:pick2(EMW),dev:Q()<.7?0:1,id:rp.id,cat:rp.cat,star:5-pick2([54,27,10,5,4]),st:i2>DAYS-4?(Q()<.7?0:1):Q()<.95?1:2})}
+ for(m2=0;m2<nW;m2++)wells.push({d:i2,em:pick2(EMW),dev:Q()<.88?0:1,who:Math.floor(Q()*Math.max(60,(i2+60)*1.4)),type:pick2([34,29,14,23])})}
+
 /* ---------- helpers ---------- */
 var L=function(){return document.documentElement.lang==='ar'?0:1};
 function nm(pair){return pair[L()]}
@@ -51,17 +64,21 @@ function kpis(f){var o=q(f),n=o.length,net=sum(o,function(x){return x.net}),days
  for(var i=f.from;i<=f.to;i++){sess+=daily[i].sess;st+=daily[i].started;co+=daily[i].completed;bought+=daily[i].consBought}
  var share=(f.em==null||f.em==='')?1:EMW[+f.em]/100;sess*=share;
  var cust={},ret=0;o.forEach(function(x){if(!cust[x.cust]){cust[x.cust]=1;if(x.ret)ret++}});var nc=Object.keys(cust).length;
- return {net:net,orders:n,aov:n?net/n:0,cr:sess?n/sess*100:0,sessions:sess,returning:nc?ret/nc*100:0,customers:nc,consConv:co?bought/co*100:0,consCompleted:co,units:sum(o,function(x){return sum(x.items,function(it){return it[1]})}),disc:sum(o,function(x){return x.disc})}}
+ return {net:net,margin:sum(o,function(x){return x.margin}),mpct:net?sum(o,function(x){return x.margin})/(net/VAT)*100:0,orders:n,aov:n?net/n:0,cr:sess?n/sess*100:0,sessions:sess,returning:nc?ret/nc*100:0,customers:nc,consConv:co?bought/co*100:0,consCompleted:co,units:sum(o,function(x){return sum(x.items,function(it){return it[1]})}),disc:sum(o,function(x){return x.disc})}}
 function series(f,metric,bucket){var out=[],labels=[],tips=[],b=bucket||(f.to-f.from>120?7:1);
- var o=q(f),idx={};o.forEach(function(x){var k=Math.floor((x.d-f.from)/b);idx[k]=(idx[k]||0)+(metric==='orders'?1:x.net)});
+ var o=q(f),idx={};o.forEach(function(x){var k=Math.floor((x.d-f.from)/b);idx[k]=(idx[k]||0)+(metric==='orders'?1:metric==='margin'?x.margin:x.net)});
  for(var k=0;k*b<=f.to-f.from;k++){out.push(idx[k]||0);labels.push(dlabel(f.from+k*b));tips.push(b>1?dlabel(f.from+k*b)+' – '+dlabel(Math.min(f.to,f.from+k*b+b-1)):dlabel(f.from+k*b))}
  return {values:out,labels:labels,tips:tips,bucket:b}}
 function by(f,key){var o=q(f),m={};o.forEach(function(x){var k=x[key];m[k]=(m[k]||0)+x.net});return m}
 function byCount(f,key){var o=q(Object.assign({},f,{ok:false})),m={};o.forEach(function(x){m[x[key]]=(m[x[key]]||0)+1});return m}
-function products(f){var o=q(f),m={};o.forEach(function(x){x.items.forEach(function(it){var r=m[it[0]]||(m[it[0]]={id:it[0],units:0,net:0,em:{},days:{}});r.units+=it[1];r.net+=it[1]*it[2];r.em[x.em]=(r.em[x.em]||0)+it[1];r.days[x.d]=(r.days[x.d]||0)+it[1]})});
+function products(f){var o=q(f),m={};o.forEach(function(x){x.items.forEach(function(it){var r=m[it[0]]||(m[it[0]]={id:it[0],units:0,net:0,cost:0,em:{},days:{}});r.units+=it[1];r.net+=it[1]*it[2];r.cost+=it[1]*(COST[it[0]]||0);r.em[x.em]=(r.em[x.em]||0)+it[1];r.days[x.d]=(r.days[x.d]||0)+it[1]})});
  return Object.keys(m).map(function(k){var r=m[k],ix=CAT.findIndex(function(p){return p.id==r.id}),best=Object.keys(r.em).sort(function(a,b){return r.em[b]-r.em[a]})[0],days=f.to-f.from+1,rate=r.units/days,st=stock[ix];
   var sp=[];for(var i=Math.max(f.from,f.to-27);i<=f.to;i++)sp.push(r.days[i]||0);
-  return {id:r.id,p:CAT[ix],units:r.units,net:r.net,bestEm:+best,stock:st,cover:rate?st/rate:Infinity,spark:sp}}).sort(function(a,b){return b.net-a.net})}
+  return {id:r.id,p:CAT[ix],units:r.units,net:r.net,margin:r.net/VAT-r.cost,mpct:r.net?(r.net/VAT-r.cost)/(r.net/VAT)*100:0,bestEm:+best,stock:st,cover:rate?st/rate:Infinity,spark:sp}}).sort(function(a,b){return b.net-a.net})}
+/* events (abandoned carts, camera analyses, reviews, wellness) filtered by the same bar */
+function ev(list,f){return list.filter(function(x){return x.d>=f.from&&x.d<=f.to&&(f.em==null||f.em===''||x.em==+f.em)&&(f.dev==null||f.dev===''||x.dev==+f.dev)&&(!f.cat||(x.cat?(x.cat==f.cat||(f.cat==='skin'&&x.cat==='body')):!x.items||x.items.some(function(it){var p=JADY_CAT.byId(it[0]);return p&&(p.cat==f.cat||(f.cat==='skin'&&p.cat==='body'))})))})}
+function people(a){var m={};a.forEach(function(x){m[x.who]=1});return Object.keys(m).length}
+function evSeries(a,f){var b=f.to-f.from>120?7:1,v=[],l=[],t=[];for(var k=0;k*b<=f.to-f.from;k++){v.push(0);l.push(dlabel(f.from+k*b));t.push(b>1?dlabel(f.from+k*b)+' – '+dlabel(Math.min(f.to,f.from+k*b+b-1)):dlabel(f.from+k*b))}a.forEach(function(x){v[Math.floor((x.d-f.from)/b)]++});return {values:v,labels:l,tips:t}}
 function heat(f){var o=q(f),g=[];for(var w=0;w<7;w++){g.push(new Array(24).fill(0))}o.forEach(function(x){g[dateOf(x.d).getUTCDay()][x.h]++});return g}
 function funnel(f){var a=[0,0,0,0,0];for(var i=f.from;i<=f.to;i++){var d=daily[i];a[0]+=d.started;a[1]+=d.completed;a[2]+=d.viewed;a[3]+=d.added;a[4]+=d.consBought}return a}
 function cohorts(){/* monthly first-purchase cohorts, % returning in month +k */
@@ -73,5 +90,5 @@ function monthly(fn){var out=[],labels=[];for(var m=0;m<12;m++){var y=2026,mo=m,
 function csv(rows){return rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\n')}
 function download(name,rows){var b=new Blob(['\ufeff'+csv(rows)],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 var aed=function(v){return L()?'AED '+Math.round(v).toLocaleString('en-US'):Math.round(v).toLocaleString('en-US')+' د.إ'};
-window.JD={orders:orders,daily:daily,stock:stock,EM:EM,EMW:EMW,SRC:SRC,DEV:DEV,ST:ST,DAYS:DAYS,dateOf:dateOf,dlabel:dlabel,nm:nm,range:range,q:q,kpis:kpis,series:series,by:by,byCount:byCount,products:products,heat:heat,funnel:funnel,cohorts:cohorts,monthly:monthly,download:download,aed:aed,R:R};
+window.JD={carts:carts,cams:cams,revs:revs,wells:wells,ev:ev,people:people,evSeries:evSeries,orders:orders,daily:daily,stock:stock,EM:EM,EMW:EMW,SRC:SRC,DEV:DEV,ST:ST,DAYS:DAYS,dateOf:dateOf,dlabel:dlabel,nm:nm,range:range,q:q,kpis:kpis,series:series,by:by,byCount:byCount,products:products,heat:heat,funnel:funnel,cohorts:cohorts,monthly:monthly,download:download,aed:aed,R:R};
 })();

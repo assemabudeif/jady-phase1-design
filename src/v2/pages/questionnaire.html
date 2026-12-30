@@ -49,7 +49,7 @@
   var ar=document.documentElement.lang==='ar',L=ar?2:1;
   var CON=[['dry','Dryness','الجفاف'],['sens','Sensitivity','الحساسية'],['spots','Dark spots','البقع الداكنة'],['oily','Shine & pores','اللمعان والمسام'],['dand','Flaky scalp','قشرة فروة الرأس'],['hair','Dry, frizzy hair','الشعر الجاف والمتطاير']];
   var FOL={dry:['Is the dryness with visible flaking?','هل يصاحب الجفافَ تقشّرٌ ظاهر؟',[['y','Yes, flaking','نعم، تقشّر'],['n','Just tightness','شدّ فقط']]],sens:['When does the redness appear?','متى يظهر الاحمرار؟',[['heat','With heat & sun','مع الحرارة والشمس'],['prod','With new products','مع المنتجات الجديدة']]],spots:['Where are the spots most visible?','أين تظهر البقع أكثر؟',[['cheek','Cheeks & forehead','الخدّان والجبهة'],['lip','Above the lip','فوق الشفة']]],oily:['When does the shine begin?','متى يبدأ اللمعان؟',[['noon','By midday','عند الظهر'],['early','Within an hour','خلال ساعة']]],dand:['How do the flakes look?','كيف تبدو القشور؟',[['dry','Small & dry','صغيرة وجافة'],['oil','Larger & oily','أكبر ودهنية']]],hair:['How is your hair styled?','كيف حال شعرك؟',[['col','Coloured or straightened','مصبوغ أو مفرود'],['nat','Natural','طبيعي']]]};
-  var Q=[{id:'track',t:['Which path would you like?','ما المسار المفضّل لديك؟'],h:['Each path has its own short questions, eight at most.','لكل مسار أسئلته القصيرة الخاصة، ثمانية على الأكثر.'],o:[['skin','Skin & beauty','البشرة والجمال'],['vit','Vitamins & wellness','الفيتامينات والعافية']]},
+  var Q=[{id:'track',t:['Which path would you like?','ما المسار المفضّل لديك؟'],h:['Each path has its own short questions, eight at most.','لكل مسار أسئلته القصيرة الخاصة، ثمانية على الأكثر.'],o:[['skin','Skin & beauty','البشرة والجمال'],['vit','Vitamins & supplements','الفيتامينات والمكمّلات']]},
     {id:'feel',t:['Two hours after cleansing, your skin feels…','بعد ساعتين من غسل الوجه، تكون بشرتك…'],o:[['ok','Comfortable','مريحة'],['dry','Tight','مشدودة'],['oily','Shiny all over','لامعة في كل مكان'],['combo','Shiny in the T-zone','لامعة في منطقة T']]},
     {id:'sens',t:['Do new products make your skin sting or redden?','هل تسبّب لك المنتجات الجديدة لسعًا أو احمرارًا؟'],o:[['often','Often','غالبًا'],['some','Sometimes','أحيانًا'],['rare','Rarely','نادرًا']]},
     {id:'con',multi:1,t:['What would you love to change?','ما الأولوية لديك؟'],h:['Choose up to three.','يمكن اختيار ثلاثة على الأكثر.'],o:CON},
@@ -80,7 +80,7 @@
   $('bk').addEventListener('click',function(){if(i>0){i--;save();render(true)}});
   $('ff').addEventListener('click',function(){var on=$('ff').getAttribute('aria-pressed')!=='true';$('ff').setAttribute('aria-pressed',String(on));a.ff=on;save()});
   $('consent').addEventListener('change',function(){var on=this.checked;$('file').disabled=!on;$('upl').setAttribute('aria-disabled',String(!on))});
-  $('file').addEventListener('change',function(){if(this.files&&this.files[0]){this.value='';$('photoMsg').textContent='{{photoDone}}'}});
+  $('file').addEventListener('change',function(){if(this.files&&this.files[0]){this.value='';$('photoMsg').textContent='{{photoDone}}';try{sessionStorage.setItem('jady.cam','1')}catch(e){}}});
   render();
 })();
 </script>

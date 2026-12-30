@@ -37,6 +37,7 @@ FILES = {
     "loyalty": ("15-loyalty.html", "15-loyalty-en.html"),
     "coaching": ("16-coaching.html", "16-coaching-en.html"),
     "agent": ("17-agent.html", "17-agent-en.html"),
+    "wellness": ("18-wellness.html", "18-wellness-en.html"),
     "admin": ("admin-01-dashboard.html", "admin-01-dashboard-en.html"),
     "admin-products": ("admin-02-products.html", "admin-02-products-en.html"),
     "admin-product-edit": ("admin-03-product-edit.html", "admin-03-product-edit-en.html"),
@@ -52,6 +53,9 @@ FILES = {
     "admin-coaching": ("admin-13-coaching.html", "admin-13-coaching-en.html"),
     "admin-agent": ("admin-14-agent.html", "admin-14-agent-en.html"),
     "admin-pharmacies": ("admin-15-pharmacies.html", "admin-15-pharmacies-en.html"),
+    "admin-camera": ("admin-16-camera.html", "admin-16-camera-en.html"),
+    "admin-reviews": ("admin-17-reviews.html", "admin-17-reviews-en.html"),
+    "admin-wellness": ("admin-18-wellness.html", "admin-18-wellness-en.html"),
     "pharmacy": ("pharmacy-01-portal.html", "pharmacy-01-portal-en.html"),
 }
 LANGS = ("ar", "en")

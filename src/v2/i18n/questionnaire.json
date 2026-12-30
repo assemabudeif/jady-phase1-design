@@ -9,7 +9,7 @@
 "upload":{"ar":"رفع صورة أو التقاطها","en":"Upload or take a photo"},
 "photoNote":{"ar":"اختياري تمامًا. يمكنك المتابعة دون صورة.","en":"Entirely optional. You can continue without a photo."},
 "photoDone":{"ar":"استُخرجت الإشارات وحُذفت الصورة.","en":"Signals extracted and the photo deleted."},
-"vitNote":{"ar":"أسئلة مسار الفيتامينات والعافية تُضبط من لوحة الأدمن. يعرض هذا النموذج أسئلة مسار البشرة.","en":"Vitamins & wellness questions are set from the admin. This prototype shows the skin path."},
+"vitNote":{"ar":"أسئلة مسار الفيتامينات والمكمّلات تُضبط من لوحة الأدمن. يعرض هذا النموذج أسئلة مسار البشرة.","en":"Vitamins & supplements questions are set from the admin. This prototype shows the skin path."},
 "backB":{"ar":"رجوع","en":"Back"},"next":{"ar":"متابعة","en":"Continue"},"finish":{"ar":"عرض روتيني","en":"Reveal my routine"},
 "doneH":{"ar":"روتينك جاهز.","en":"Your routine is ready."},
 "doneP":{"ar":"صنّفنا بشرتك واخترنا لكلِّ خطوة منتجًا أساسيًا وبدائل، مع نسبة مطابقة وسبب واضح.","en":"We profiled your skin and chose a main product and alternatives for each step, each with a match percent and a clear reason."},
